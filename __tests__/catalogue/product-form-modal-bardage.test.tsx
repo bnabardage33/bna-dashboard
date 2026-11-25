@@ -6,6 +6,15 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { createElement, act } from "react";
 import { createRoot, type Root } from "react-dom/client";
+
+vi.mock("@/lib/supabase", () => ({
+  supabase: {
+    from: () => ({
+      select: () => Promise.resolve({ data: [], error: null }),
+    }),
+  },
+}));
+
 import ProductFormModal from "@/components/catalogue/ProductFormModal";
 import type { ProductFormModalProps } from "@/components/catalogue/ProductFormModal";
 import {
@@ -230,9 +239,9 @@ describe("ProductFormModal — onglet Tarifs Bardage selon type_cout", () => {
       await cliquerOnglet("Tarifs");
 
       const texte = conteneur.textContent ?? "";
-      expect(texte).toContain("Marge brute estimée");
+      expect(texte).toContain("Marge :");
       expect(texte).toContain(fmtEuro(40)); // 100 - 60
-      expect(texte).toContain("(40.0%)");
+      expect(texte).toContain("(40.0 %)");
     });
 
     it("ne purge pas le fournisseur lors d'un aller-retour matiere → main-d'œuvre → matiere", async () => {

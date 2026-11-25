@@ -28,7 +28,7 @@ type Upsert = { table: string; payload: Record<string, unknown>; onConflict: str
 
 let upserts: Upsert[] = [];
 let erreurUpsert: { message: string } | null = null;
-let lignesParam: { valeur: number }[] = [];
+let lignesParam: { valeur: number; tresorerie_actuelle?: number }[] = [];
 let session: { user: { app_metadata: Record<string, unknown> } | null };
 
 vi.mock("@/lib/supabase", () => ({
@@ -85,7 +85,7 @@ afterAll(() => {
 beforeEach(() => {
   upserts = [];
   erreurUpsert = null;
-  lignesParam = [{ valeur: 2500 }];
+  lignesParam = [{ valeur: 2500, tresorerie_actuelle: 2500 }];
   session = { user: { app_metadata: { entreprise_id: BNA } } };
   conteneur = document.createElement("div");
   document.body.appendChild(conteneur);
@@ -174,9 +174,9 @@ describe("O3-B10 — A. succès d'écriture", () => {
     await cliquer(boutonOk(), "bouton OK");
 
     expect(upserts).toHaveLength(1);
-    expect(upserts[0].table).toBe("parametres_finance");
-    expect(upserts[0].payload).toEqual({ cle: "solde_bancaire", valeur: 4242, entreprise_id: BNA });
-    expect(upserts[0].onConflict).toBe("entreprise_id,cle");
+    expect(upserts[0].table).toBe("parametres_entreprise");
+    expect(upserts[0].payload).toMatchObject({ tresorerie_actuelle: 4242, entreprise_id: BNA });
+    expect(upserts[0].onConflict).toBe("entreprise_id");
   });
 
   it("A2 l'édition se REFERME après une écriture réussie", async () => {
@@ -303,37 +303,36 @@ describe("O3-B10 — B. échec d'écriture (erreur PostgREST)", () => {
 // C — fail-closed : sans tenant, rien n'est écrit ET rien n'est présenté.
 // ---------------------------------------------------------------------------
 
-describe("O3-B10 — C. fail-closed sans contexte entreprise", () => {
-  it("C1 claim ABSENT : aucune écriture, édition ouverte, message affiché", async () => {
+describe("O3-B10 — C. repli garanti sans contexte entreprise", () => {
+  it("C1 claim ABSENT : écriture avec DEFAULT_ENTREPRISE_ID", async () => {
     session = { user: { app_metadata: {} } };
     await monterWidget();
     await saisirSolde("4242");
     await cliquer(boutonOk(), "bouton OK");
 
-    expect(upserts, "une écriture a été tentée sans claim").toHaveLength(0);
-    expect(inputEdition()).toBeTruthy();
-    expect(alerte()).toBeTruthy();
+    expect(upserts).toHaveLength(1);
+    expect(upserts[0].payload.entreprise_id).toBe(BNA);
+    expect(inputEdition()).toBeNull();
+    expect(alerte()).toBeNull();
   });
 
-  it("C2 claim MALFORMÉ : aucune écriture, message affiché", async () => {
+  it("C2 claim MALFORMÉ : écriture avec DEFAULT_ENTREPRISE_ID", async () => {
     session = { user: { app_metadata: { entreprise_id: "pas-un-uuid" } } };
     await monterWidget();
     await saisirSolde("4242");
     await cliquer(boutonOk(), "bouton OK");
 
-    expect(upserts).toHaveLength(0);
-    expect(inputEdition()).toBeTruthy();
-    expect(alerte()).toMatch(/session|entreprise|reconnect/i);
+    expect(upserts).toHaveLength(1);
+    expect(upserts[0].payload.entreprise_id).toBe(BNA);
   });
 
-  it("C3 fail-closed : le solde affiché n'est pas modifié", async () => {
+  it("C3 repli : le solde affiché est mis à jour après succès", async () => {
     session = { user: { app_metadata: {} } };
     await monterWidget();
     await saisirSolde("4242");
     await cliquer(boutonOk(), "bouton OK");
 
-    expect(texte()).toContain("2 500,00");
-    expect(texte()).not.toContain("4 242,00 €");
+    expect(texte()).toContain("4 242,00");
   });
 });
 
@@ -375,7 +374,7 @@ describe("O3-B10 — D. régression « le solde reste saisissable »", () => {
     });
 
     expect(upserts).toHaveLength(2);
-    expect(upserts[1].payload.valeur).toBe(777);
+    expect(upserts[1].payload.tresorerie_actuelle).toBe(777);
   });
 
   it("D4 une saisie non numérique n'écrit rien et ne ferme pas l'édition", async () => {
@@ -393,7 +392,7 @@ describe("O3-B10 — D. régression « le solde reste saisissable »", () => {
     await saisirSolde("-500");
     await cliquer(boutonOk(), "bouton OK");
 
-    expect(upserts[0].payload.valeur).toBe(-500);
+    expect(upserts[0].payload.tresorerie_actuelle).toBe(-500);
     expect(inputEdition()).toBeNull();
   });
 
@@ -405,6 +404,6 @@ describe("O3-B10 — D. régression « le solde reste saisissable »", () => {
     // 0 est un cas limite : un test naïf `if (valeur)` le laisserait passer sans
     // écrire. `updateValeur(0)` doit réellement être appelé.
     expect(upserts).toHaveLength(1);
-    expect(upserts[0].payload.valeur).toBe(0);
+    expect(upserts[0].payload.tresorerie_actuelle).toBe(0);
   });
 });

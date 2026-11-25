@@ -20,7 +20,7 @@ describe("BNA-DASHBOARD — Harmonisation Visuelle Déplacements Bardage sur Ter
     it("comporte la carte principale Déplacements avec style blanc BNA et icône Car", () => {
       expect(bardageContent).toContain("Frais de Déplacement &amp; Trajets Associés");
       expect(bardageContent).toContain("<Car className=\"h-5 w-5\"");
-      expect(bardageContent).toContain("border-[#B85B2B]/20 bg-[#B85B2B]/10 text-[#B85B2B]");
+      expect(bardageContent).toContain("border-[#D96B27]/20 bg-[#D96B27]/10 text-[#D96B27]");
     });
 
     it("affiche le sous-titre explicatif aligné sur le métier bardage", () => {
@@ -38,9 +38,9 @@ describe("BNA-DASHBOARD — Harmonisation Visuelle Déplacements Bardage sur Ter
   });
 
   describe("2. Formulaire de calcul d'un trajet", () => {
-    it("utilise un conteneur clair structuré bg-[#F8F9FA]", () => {
+    it("utilise un conteneur structuré bg-[#120F0D]", () => {
       expect(bardageContent).toContain("Évaluer un trajet pour ce chantier");
-      expect(bardageContent).toContain("bg-[#F8F9FA]");
+      expect(bardageContent).toContain("bg-[#120F0D]");
     });
 
     it("comporte les champs Départ et Arrivée avec icône MapPin", () => {
@@ -78,7 +78,7 @@ describe("BNA-DASHBOARD — Harmonisation Visuelle Déplacements Bardage sur Ter
     });
 
     it("fournit un conteneur responsive avec overflow-x-auto et min-w-[600px] pour mobile", () => {
-      expect(bardageContent).toContain("overflow-x-auto rounded-xl border border-[#E5E5E5]");
+      expect(bardageContent).toContain("overflow-x-auto rounded-xl border border-white/10");
       expect(bardageContent).toContain("min-w-[600px]");
       expect(bardageContent).toContain("whitespace-nowrap");
     });
@@ -92,19 +92,18 @@ describe("BNA-DASHBOARD — Harmonisation Visuelle Déplacements Bardage sur Ter
     });
   });
 
-  describe("4. Suppression des blocs noirs et respect de la charte claire BNA", () => {
-    it("ne contient aucun bloc sombre de l'ancienne version (#252525)", () => {
+  describe("4. Respect de la charte sombre cuivrée BNA", () => {
+    it("ne contient aucun bloc de l'ancienne version (#252525)", () => {
       expect(bardageContent).not.toContain("bg-[#252525]");
       expect(bardageContent).not.toContain("bg-[#1a1a1a]");
       expect(bardageContent).not.toContain("bg-[#121212]");
-      expect(bardageContent).not.toContain("border-white/10");
     });
 
-    it("utilise les couleurs et styles de la charte BNA claire", () => {
-      expect(bardageContent).toContain("#B85B2B"); // cuivre BNA
-      expect(bardageContent).toContain("#23272B"); // anthracite BNA
-      expect(bardageContent).toContain("#E5E5E5"); // bordure BNA
-      expect(bardageContent).toContain("#F8F9FA"); // fond gris très léger
+    it("utilise les couleurs et styles de la charte BNA sombre cuivrée", () => {
+      expect(bardageContent).toContain("#D96B27"); // cuivre BNA
+      expect(bardageContent).toContain("#1B1511"); // surface BNA
+      expect(bardageContent).toContain("border-white/10"); // bordure BNA
+      expect(bardageContent).toContain("#120F0D"); // fond sombre BNA
     });
   });
 

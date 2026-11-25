@@ -7,10 +7,11 @@ describe('Middleware — bouclier PUBLIC_PATHS', () => {
     expect(PUBLIC_PATHS).toHaveLength(1)
   })
 
-  it('expose en PRÉFIXE uniquement le portail client (pages + API)', () => {
+  it('expose en PRÉFIXE uniquement le portail client (pages + API) et passkey', () => {
     expect(PUBLIC_PREFIXES).toContain('/espace-client')
     expect(PUBLIC_PREFIXES).toContain('/api/espace-client')
-    expect(PUBLIC_PREFIXES.length).toBeLessThanOrEqual(2)
+    expect(PUBLIC_PREFIXES).toContain('/api/auth/passkey')
+    expect(PUBLIC_PREFIXES.length).toBeLessThanOrEqual(3)
   })
 
   it('ne contient AUCUNE des anciennes routes API privées', () => {

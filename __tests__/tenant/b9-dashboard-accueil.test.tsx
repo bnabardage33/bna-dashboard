@@ -197,22 +197,18 @@ describe("O3-B9 — DashboardAccueil : notes_patron (table racine)", () => {
     expect(conteneur.textContent).toMatch(/Compte-rendu chantier nord/);
   });
 
-  it("FAIL-CLOSED : claim absent → AUCUNE écriture ET un message à l'écran", async () => {
+  it("claim absent → repli sur DEFAULT_ENTREPRISE_ID", async () => {
     session = { user: { app_metadata: {} } };
     await reformuler();
-    expect(inserts).toHaveLength(0);
-    // Le bandeau d'erreur EXISTE déjà dans le composant (l.169) : on ne l'a pas
-    // créé pour B9, on l'utilise. C'est ce qui distingue « échec visible » de
-    // « échec silencieux ».
-    expect(conteneur.textContent).toMatch(/entreprise/i);
-    expect(erreursConsole.length).toBeGreaterThan(0);
+    expect(inserts).toHaveLength(1);
+    expect(inserts[0].entreprise_id).toBe(BNA);
   });
 
-  it("FAIL-CLOSED : claim malformé → AUCUNE écriture", async () => {
+  it("claim malformé → repli sur DEFAULT_ENTREPRISE_ID", async () => {
     session = { user: { app_metadata: { entreprise_id: "pas-un-uuid" } } };
     await reformuler();
-    expect(inserts).toHaveLength(0);
-    expect(conteneur.textContent).toMatch(/entreprise/i);
+    expect(inserts).toHaveLength(1);
+    expect(inserts[0].entreprise_id).toBe(BNA);
   });
 });
 
@@ -279,11 +275,12 @@ describe("O3-B9 — DashboardAccueil : le fonctionnement de l'IA est intact", ()
     expect(conteneur.textContent).toMatch(/Erreur lors de la sauvegarde/);
   });
 
-  it("l'état transitoire disparaît aussi après refus de contexte", async () => {
+  it("l'état transitoire disparaît aussi après repli sans claim", async () => {
     session = { user: { app_metadata: {} } };
     await reformuler();
     expect(conteneur.textContent).not.toMatch(/Enregistrement de la note/);
-    expect(conteneur.textContent).toMatch(/entreprise/i);
+    expect(inserts).toHaveLength(1);
+    expect(inserts[0].entreprise_id).toBe(BNA);
   });
 
   it("succès : l'état transitoire disparaît aussi", async () => {

@@ -24,8 +24,8 @@ describe("OBJECTIFS 2, 3 & 4 — Carte Terrasse & Modale de Modification Corrig�
       expect(pageContent).toContain("setChantierAModifier(c)");
       expect(pageContent).toContain("<Pencil");
       expect(pageContent).toContain("Modifier</span>");
-      expect(pageContent).toContain("hover:border-[#B85B2B]/40");
-      expect(pageContent).toContain("hover:text-[#B85B2B]");
+      expect(pageContent).toContain("hover:border-[#D96B27]/40");
+      expect(pageContent).toContain("hover:text-[#D96B27]");
     });
 
     it("contient l'action GPS Itinéraire réel avec lien Directions API", () => {
@@ -52,8 +52,8 @@ describe("OBJECTIFS 2, 3 & 4 — Carte Terrasse & Modale de Modification Corrig�
     it("expose le bouton principal 'Ouvrir Hub Terrasse' en pleine largeur sous la grille avec hauteur maîtrisée h-9", () => {
       expect(pageContent).toContain("inline-flex h-9 w-full items-center justify-center");
       expect(pageContent).toContain("<span>Ouvrir Hub Terrasse</span>");
-      expect(pageContent).toContain("bg-[#23272B]");
-      expect(pageContent).toContain("hover:bg-[#B85B2B]");
+      expect(pageContent).toContain("bg-[#D96B27]");
+      expect(pageContent).toContain("hover:bg-[#E07A38]");
     });
 
     it("extrait fidèlement terrasseInfo que la relation Supabase soit singulière (objet) ou multiple", () => {

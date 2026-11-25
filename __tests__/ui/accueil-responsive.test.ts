@@ -93,8 +93,8 @@ describe("Accueil — le contenu est borne et centre", () => {
     }
   });
 
-  it("la racine publique redirige directement vers la météo ou le login", () => {
-    expect(PAGE).toMatch(/redirect\(['"]\/terrain\/meteo['"]\)/);
+  it("la racine publique redirige vers le login et rend DashboardAccueilBna si connecté", () => {
+    expect(PAGE).toContain("<DashboardAccueilBna");
     expect(PAGE).toMatch(/redirect\(['"]\/login['"]\)/);
   });
 

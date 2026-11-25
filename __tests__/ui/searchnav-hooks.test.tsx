@@ -174,7 +174,7 @@ describe("O3-B6 / SearchNav — Rules of Hooks", () => {
   it("rend la cloche et la recherche sur les pages bureau", async () => {
     await monter("/bureau/fournisseurs");
     expect(cloche()).not.toBeNull();
-    expect(conteneur.querySelector("input")?.getAttribute("placeholder")).toBe("Rechercher...");
+    expect(conteneur.querySelector("input")?.getAttribute("placeholder")).toBe("Rechercher (chantier, client, devis...)");
   });
 
   it("ne s'applique qu'aux préfixes client et login (garde non surchargée)", async () => {

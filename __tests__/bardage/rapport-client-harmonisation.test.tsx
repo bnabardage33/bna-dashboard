@@ -32,36 +32,36 @@ describe("BNA — Harmonisation visuelle du module Rapport Client (Hub Bardage)"
   const rapportClientSource = readFileSync(rapportClientPath, "utf-8");
   const wrapperSource = readFileSync(wrapperPath, "utf-8");
 
-  describe("1. Charte graphique claire BNA & Suppression du thème sombre", () => {
-    it("utilise les fonds et bordures de la charte claire BNA (#FFFFFF, #F8F9FA, #E5E5E5)", () => {
-      expect(rapportClientSource).toContain("bg-white");
-      expect(rapportClientSource).toContain("bg-[#F8F9FA]");
-      expect(rapportClientSource).toContain("border-[#E5E5E5]");
-      expect(rapportClientSource).toContain("text-[#23272B]");
-      expect(rapportClientSource).toContain("text-[#777777]");
-      expect(rapportClientSource).toContain("bg-[#B85B2B]");
+  describe("1. Charte graphique sombre cuivrée BNA", () => {
+    it("utilise les fonds et bordures de la charte BNA (#1B1511, #120F0D, border-white/10)", () => {
+      expect(rapportClientSource).toContain("bg-[#1B1511]");
+      expect(rapportClientSource).toContain("bg-[#120F0D]");
+      expect(rapportClientSource).toContain("border-white/10");
+      expect(rapportClientSource).toContain("text-[#F5EFEA]");
+      expect(rapportClientSource).toContain("text-[#B8A99E]");
+      expect(rapportClientSource).toContain("bg-[#D96B27]");
     });
 
-    it("ne contient plus les fonds noirs et sombres obsolètes (#1E1E1E, #121212)", () => {
+    it("ne contient plus les anciens fonds #1E1E1E / #121212", () => {
       expect(rapportClientSource).not.toContain("#1E1E1E");
       expect(rapportClientSource).not.toContain("#121212");
       expect(wrapperSource).not.toContain("#1E1E1E");
       expect(moduleSource).not.toContain("#1E1E1E");
     });
 
-    it("l'en-tête du module BardageRapportClientModule adopte la carte blanche BNA avec icône cuivre", () => {
-      expect(moduleSource).toContain("rounded-2xl sm:rounded-3xl border border-[#E5E5E5] bg-white");
-      expect(moduleSource).toContain("text-[#B85B2B]");
+    it("l'en-tête du module BardageRapportClientModule adopte la carte sombre BNA avec icône cuivre", () => {
+      expect(moduleSource).toContain("rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511]");
+      expect(moduleSource).toContain("text-[#D96B27]");
       expect(moduleSource).toContain("Compte-Rendu d&apos;Intervention &amp; Rapport Client");
       expect(moduleSource).toContain("Synthèse hebdomadaire Bardage");
     });
   });
 
   describe("2. Bloc de génération du rapport hebdomadaire", () => {
-    it("présente le bouton de génération en cuivre BNA #B85B2B avec icône RefreshCw", () => {
+    it("présente le bouton de génération en cuivre BNA #D96B27 avec icône RefreshCw", () => {
       expect(rapportClientSource).toContain("Rapport hebdomadaire client");
       expect(rapportClientSource).toContain("Générer le rapport de la semaine passée");
-      expect(rapportClientSource).toContain("bg-[#B85B2B]");
+      expect(rapportClientSource).toContain("bg-[#D96B27]");
       expect(rapportClientSource).toContain("hover:bg-[#9C4B23]");
       expect(rapportClientSource).toContain("<RefreshCw");
     });
@@ -74,17 +74,15 @@ describe("BNA — Harmonisation visuelle du module Rapport Client (Hub Bardage)"
   });
 
   describe("3. Historique des rapports existants", () => {
-    it("affiche chaque rapport dans une sous-carte claire et met en valeur le rapport actif", () => {
+    it("affiche chaque rapport dans une sous-carte et met en valeur le rapport actif", () => {
       expect(rapportClientSource).toContain("Rapports existants");
-      // Rapport sélectionné : accent cuivre et fond doux
-      expect(rapportClientSource).toContain("border-[#B85B2B]");
-      expect(rapportClientSource).toContain("bg-[#FFF7ED]/70");
-      expect(rapportClientSource).toContain("text-[#B85B2B]");
+      expect(rapportClientSource).toContain("border-[#D96B27]");
+      expect(rapportClientSource).toContain("text-[#D96B27]");
     });
 
     it("affiche des badges de statut conformes (Envoyé en vert discret, Brouillon en ambre)", () => {
-      expect(rapportClientSource).toContain("bg-emerald-50 border-emerald-200 text-emerald-800");
-      expect(rapportClientSource).toContain("bg-amber-50 border-amber-200 text-amber-800");
+      expect(rapportClientSource).toContain("bg-emerald-500/15 border-emerald-200 text-emerald-300");
+      expect(rapportClientSource).toContain("bg-amber-500/15 border-amber-200 text-amber-300");
       expect(rapportClientSource).toContain("Envoyé");
       expect(rapportClientSource).toContain("Brouillon");
     });
@@ -113,7 +111,7 @@ describe("BNA — Harmonisation visuelle du module Rapport Client (Hub Bardage)"
       expect(rapportClientSource).toContain("Avancement global");
       expect(rapportClientSource).toContain("Temps de la semaine");
       // Valeur d'avancement période en cuivre BNA
-      expect(rapportClientSource).toContain("text-[#B85B2B]");
+      expect(rapportClientSource).toContain("text-[#D96B27]");
       expect(rapportClientSource).toContain("font-black");
     });
   });
@@ -125,11 +123,11 @@ describe("BNA — Harmonisation visuelle du module Rapport Client (Hub Bardage)"
       expect(rapportClientSource).toContain("listeFacadesAffichees");
     });
 
-    it("applique le helper de style clair pour chaque état de façade", () => {
+    it("applique le helper de style pour chaque état de façade", () => {
       expect(rapportClientSource).toContain("statutFacadeClair");
-      expect(rapportClientSource).toContain("border-emerald-200 bg-emerald-50/70");
-      expect(rapportClientSource).toContain("border-amber-200 bg-amber-50/70");
-      expect(rapportClientSource).toContain("border-[#E5E5E5] bg-[#F8F9FA]");
+      expect(rapportClientSource).toContain("border-emerald-200 bg-emerald-500/15/70");
+      expect(rapportClientSource).toContain("border-amber-200 bg-amber-500/15/70");
+      expect(rapportClientSource).toContain("border-white/10 bg-[#120F0D]");
     });
   });
 
@@ -147,7 +145,7 @@ describe("BNA — Harmonisation visuelle du module Rapport Client (Hub Bardage)"
 
     it("fournit une zone de saisie du mot du patron avec focus cuivre et verrouillage post-envoi", () => {
       expect(rapportClientSource).toContain("Mot du patron pour le client");
-      expect(rapportClientSource).toContain("focus:border-[#B85B2B]");
+      expect(rapportClientSource).toContain("focus:border-[#D96B27]");
       expect(rapportClientSource).toContain("focus:ring-[#B85B2B]/30");
       expect(rapportClientSource).toContain("disabled={estEnvoye}");
       expect(rapportClientSource).toContain("Ce message est figé car le rapport a déjà été transmis au client.");

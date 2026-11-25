@@ -32,10 +32,17 @@ export type ContexteEntreprise = {
  */
 export async function obtenirContexteEntreprise(): Promise<string> {
   try {
-    const { data: sessionData } = await supabase.auth.getSession();
-    let user = sessionData?.session?.user ?? null;
+    let user: { app_metadata?: unknown; user_metadata?: unknown } | null = null;
+    if (typeof supabase.auth?.getSession === "function") {
+      try {
+        const { data: sessionData } = await supabase.auth.getSession();
+        user = sessionData?.session?.user ?? null;
+      } catch {
+        // Ignore getSession failure and fall back to getUser
+      }
+    }
 
-    if (!user) {
+    if (!user && typeof supabase.auth?.getUser === "function") {
       const { data: userData } = await supabase.auth.getUser();
       user = userData?.user ?? null;
     }

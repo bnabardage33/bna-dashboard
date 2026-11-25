@@ -105,6 +105,11 @@ vi.mock("@/lib/auth", () => ({
   verifierSession: async () => ({ authentifie: true }),
 }));
 
+vi.mock("@/lib/meteoFranceToken", () => ({
+  obtenirTokenMeteoFrance: async () => "token-test",
+  invaliderCacheToken: () => {},
+}));
+
 vi.mock("@/lib/meteoLocalisation", () => ({
   resoudreLocalisationMeteo: async () => ({
     ok: true,
@@ -176,6 +181,58 @@ function installerFetch() {
         status: vigilanceReponse.status,
         json: async () => vigilanceReponse.body,
         text: async () => JSON.stringify(vigilanceReponse.body),
+      };
+    }
+    if (url.includes("public-api.meteofrance.fr")) {
+      const ok = vigilanceReponse.status < 400;
+      const body = vigilanceReponse.body as { couleurMax?: string };
+      const colorMap: Record<string, number> = { vert: 1, jaune: 2, orange: 3, rouge: 4 };
+      const maxColorId = colorMap[body?.couleurMax ?? ""] ?? 1;
+      const dpPayload = {
+        product: {
+          periods: [
+            {
+              echeance: "J",
+              timelaps: {
+                domain_ids: [{ domain_id: "33", max_color_id: maxColorId, phenomene_items: [] }],
+              },
+            },
+          ],
+        },
+      };
+      return {
+        ok,
+        status: vigilanceReponse.status,
+        json: async () => (ok ? dpPayload : {}),
+        text: async () => JSON.stringify(ok ? dpPayload : {}),
+      };
+    }
+    if (url.includes("api.open-meteo.com")) {
+      const aujourdhui = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris" }).format(new Date());
+      const omChaud = {
+        current: { temperature_2m: 36, weather_code: 0, time: `${aujourdhui}T12:00` },
+        hourly: {
+          time: Array.from({ length: 24 }, (_, i) => `${aujourdhui}T${String(i).padStart(2, "0")}:00`),
+          temperature_2m: Array.from({ length: 24 }, (_, i) => (i === 12 ? 36 : 30)),
+          precipitation: Array(24).fill(0),
+          wind_speed_10m: Array(24).fill(10),
+          wind_gusts_10m: Array(24).fill(20),
+        },
+        daily: {
+          time: [aujourdhui],
+          temperature_2m_max: [36],
+          temperature_2m_min: [22],
+          weather_code: [0],
+          precipitation_sum: [0],
+          wind_speed_10m_max: [10],
+          wind_gusts_10m_max: [20],
+        },
+      };
+      return {
+        ok: true,
+        status: 200,
+        json: async () => omChaud,
+        text: async () => JSON.stringify(omChaud),
       };
     }
     if (url.includes("visualcrossing.com")) {

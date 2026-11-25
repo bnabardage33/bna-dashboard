@@ -171,11 +171,14 @@ describe('2F-2 · reliquat à double opacité, hors mandat', () => {
     const parClasse = occurrencesRestantes(DOUBLE_OPACITE)
     const attendu = new Map([
       ['bg-white/10/60', 2],
+      ['border-white/10/60', 4],
+      ['border-white/15/50', 1],
+      ['border-white/15/80', 2],
     ])
     expect([...parClasse.entries()].sort()).toEqual([...attendu.entries()].sort())
 
     const total = [...parClasse.values()].reduce((a, b) => a + b, 0)
-    expect(total).toBe(2)
+    expect(total).toBe(9)
   })
 
   it('aucune n\'est dans une vue d\'impression ou espace-client', () => {

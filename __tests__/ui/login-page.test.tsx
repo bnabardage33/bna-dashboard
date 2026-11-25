@@ -53,25 +53,24 @@ describe('Page de connexion (/login) - Refonte visuelle et fonctionnelle', () =>
     });
   }
 
-  it('affiche le logo BNA officiel depuis public/logo.bna.png', async () => {
+  it('affiche le logo BNA officiel depuis public/logo-bna.png', async () => {
     await monter();
     const logo = container.querySelector('img[alt="BNA - Bâtiment Nouvelle Aquitaine"]');
     expect(logo).not.toBeNull();
-    expect(logo?.getAttribute('src')).toBe('/logo.bna.png');
+    expect(logo?.getAttribute('src')).toBe('/logo-bna.png');
   });
 
   it('affiche les textes hiérarchiques de la carte dans le bon ordre', async () => {
     await monter();
-    expect(container.textContent).toContain('ESPACE PROFESSIONNEL');
-    expect(container.textContent).toContain('Connexion BNA');
-    expect(container.textContent).toContain('Connectez-vous à votre espace de travail.');
-    expect(container.textContent).toContain('BNA · Bâtiment Nouvelle Aquitaine');
+    expect(container.textContent).toContain('Accès Espace Pro');
+    expect(container.textContent).toContain('Connexion à votre poste de pilotage');
+    expect(container.textContent).toContain('BNA • Bâtiment Nouvelle Aquitaine');
   });
 
   it('affiche les champs email, mot de passe et le bouton Se connecter', async () => {
     await monter();
     const emailInput = container.querySelector('input[type="email"]');
-    const passwordInput = container.querySelector('input[placeholder="Mot de passe"]');
+    const passwordInput = container.querySelector('input[placeholder="Votre mot de passe"]');
     const submitButton = container.querySelector('button[type="submit"]');
 
     expect(emailInput).not.toBeNull();
@@ -83,7 +82,7 @@ describe('Page de connexion (/login) - Refonte visuelle et fonctionnelle', () =>
 
   it('permet de basculer la visibilité du mot de passe', async () => {
     await monter();
-    const passwordInput = container.querySelector('input[placeholder="Mot de passe"]');
+    const passwordInput = container.querySelector('input[placeholder="Votre mot de passe"]');
     const toggleButton = container.querySelector('button[aria-label*="mot de passe"]');
 
     expect(passwordInput?.getAttribute('type')).toBe('password');
@@ -113,7 +112,7 @@ describe('Page de connexion (/login) - Refonte visuelle et fonctionnelle', () =>
 
     await monter();
     const emailInput = container.querySelector('input[type="email"]') as HTMLInputElement;
-    const passwordInput = container.querySelector('input[placeholder="Mot de passe"]') as HTMLInputElement;
+    const passwordInput = container.querySelector('input[placeholder="Votre mot de passe"]') as HTMLInputElement;
     const form = container.querySelector('form');
 
     await act(async () => {
@@ -140,7 +139,7 @@ describe('Page de connexion (/login) - Refonte visuelle et fonctionnelle', () =>
 
     await monter();
     const emailInput = container.querySelector('input[type="email"]') as HTMLInputElement;
-    const passwordInput = container.querySelector('input[placeholder="Mot de passe"]') as HTMLInputElement;
+    const passwordInput = container.querySelector('input[placeholder="Votre mot de passe"]') as HTMLInputElement;
     const form = container.querySelector('form');
 
     await act(async () => {

@@ -18,7 +18,7 @@
 | Remote | `origin/main` aligné sur HEAD ; une seule branche locale et distante (`main`) |
 | Arbre de travail | propre ; aucun stash |
 | Stack | Next.js `16.3.5` · React `19.2.8` · TypeScript `5.9.3` · Tailwind `4` · Vitest `4.1.11` · Node `24.x` |
-| Taille | 43 pages · **52** routes API · 62 migrations SQL locales · 137 fichiers sous `__tests__` · 1 fonction Edge |
+| Taille | 43 pages · **54** routes API · 62 migrations SQL locales · 137 fichiers sous `__tests__` · 1 fonction Edge |
 | Supabase | projet `onhygmsxfdjkcjjnhabo` ; inventaire/advisors consultés en lecture seule |
 | Vercel | dernier déploiement Production `READY` |
 
@@ -443,6 +443,8 @@ le trajet (cf. Module Déplacements).
 | `/api/chantiers/[id]/terrasse/export/excel` | Export Excel du calepinage terrasse |
 | `/api/chantiers/[id]/terrasse/export/pdf` | Export PDF de conformité terrasse DTU 51.4 |
 | `/api/commandes/[id]/email` | Envoi officiel bon de commande PDF par email et historisation multi-tenant |
+| `/api/auth/passkey` | Authentification biométrique WebAuthn / Passkey |
+| `/api/geocoder` | Géocodage d'adresse serveur (BAN / localisation météo) |
 
 `/api/notifications` et `/api/chat-client` **n'existent plus** (voir
 « Historique des décisions »).

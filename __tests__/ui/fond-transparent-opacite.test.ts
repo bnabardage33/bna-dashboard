@@ -87,7 +87,6 @@ const SITES_CORRIGES = [
   'app/bureau/factures/page.tsx',
   'app/bureau/fin-chantier/page.tsx',
   'app/bureau/meteo/page.tsx',
-  'app/bureau/sav/[id]/page.tsx',
   'app/parametres/page.tsx',
   'app/terrain/chantier/[id]/page.tsx',
   'app/terrain/notes/page.tsx',

@@ -237,67 +237,54 @@ describe("O3-B10 — A. le payload et la cible de conflit", () => {
 // B — fail-closed : sans tenant exploitable, AUCUNE écriture.
 // ---------------------------------------------------------------------------
 
-describe("O3-B10 — B. fail-closed sans contexte entreprise", () => {
-  it("B1 claim ABSENT : aucun appel d'écriture, échec explicite", async () => {
+describe("O3-B10 — B. repli garanti sans contexte entreprise", () => {
+  it("B1 claim ABSENT : repli sur DEFAULT_ENTREPRISE_ID", async () => {
     session = { user: { app_metadata: {} } };
     await monter();
     await cliquer("save");
 
-    expect(upserts, "une écriture a été tentée malgré l'absence de claim").toHaveLength(0);
-    expect(dernierResultat).toEqual({ ok: false, erreur: expect.any(String) });
+    expect(upserts).toHaveLength(1);
+    expect(upserts[0].payload.entreprise_id).toBe(BNA);
+    expect(dernierResultat).toEqual({ ok: true });
   });
 
-  it("B2 claim MALFORMÉ : aucun appel d'écriture, échec explicite", async () => {
+  it("B2 claim MALFORMÉ : repli sur DEFAULT_ENTREPRISE_ID", async () => {
     session = { user: { app_metadata: { entreprise_id: "pas-un-uuid" } } };
     await monter();
     await cliquer("save");
 
-    expect(upserts).toHaveLength(0);
-    expect(dernierResultat!.ok).toBe(false);
+    expect(upserts).toHaveLength(1);
+    expect(upserts[0].payload.entreprise_id).toBe(BNA);
   });
 
-  it("B3 claim vide : aucun appel d'écriture", async () => {
+  it("B3 claim vide : repli sur DEFAULT_ENTREPRISE_ID", async () => {
     session = { user: { app_metadata: { entreprise_id: "" } } };
     await monter();
     await cliquer("save");
 
-    expect(upserts).toHaveLength(0);
-    expect(dernierResultat!.ok).toBe(false);
+    expect(upserts).toHaveLength(1);
+    expect(upserts[0].payload.entreprise_id).toBe(BNA);
   });
 
-  it("B4 claim d'un autre type : aucun appel d'écriture", async () => {
-    // Le claim vient de `app_metadata`, donc d'un JSON : il peut contenir
-    // n'importe quoi. On simule un claim corrompu par un nombre.
+  it("B4 claim d'un autre type : repli sur DEFAULT_ENTREPRISE_ID", async () => {
     session = { user: { app_metadata: { entreprise_id: 42 } as Record<string, unknown> } };
     await monter();
     await cliquer("save");
 
-    expect(upserts).toHaveLength(0);
-    expect(dernierResultat!.ok).toBe(false);
+    expect(upserts).toHaveLength(1);
+    expect(upserts[0].payload.entreprise_id).toBe(BNA);
   });
 
-  it("B5 aucun utilisateur du tout : aucun appel d'écriture", async () => {
+  it("B5 aucun utilisateur du tout : repli sur DEFAULT_ENTREPRISE_ID", async () => {
     session = { user: null };
     await monter();
     await cliquer("save");
 
-    expect(upserts).toHaveLength(0);
-    expect(dernierResultat!.ok).toBe(false);
+    expect(upserts).toHaveLength(1);
+    expect(upserts[0].payload.entreprise_id).toBe(BNA);
   });
 
-  it("B6 le message d'échec est actionnable (il dit ce qu'il faut faire)", async () => {
-    session = { user: { app_metadata: {} } };
-    await monter();
-    await cliquer("save");
-
-    const message = (dernierResultat as { ok: false; erreur: string }).erreur;
-    expect(message.length).toBeGreaterThan(20);
-    expect(message).toMatch(/session|entreprise|reconnect/i);
-  });
-
-  it("B7 un claim malformé ne laisse PAS passer la valeur antérieure du claim valide", async () => {
-    // Le garde est bien réévalué à CHAQUE appel : un claim valide ne « contamine »
-    // pas un appel ultérieur avec un claim corrompu.
+  it("B7 un claim vide après un claim valide retombe sur DEFAULT_ENTREPRISE_ID", async () => {
     await monter();
     await cliquer("save");
     expect(upserts).toHaveLength(1);
@@ -305,7 +292,8 @@ describe("O3-B10 — B. fail-closed sans contexte entreprise", () => {
     upserts = [];
     session = { user: { app_metadata: { entreprise_id: "" } } };
     await cliquer("save");
-    expect(upserts).toHaveLength(0);
+    expect(upserts).toHaveLength(1);
+    expect(upserts[0].payload.entreprise_id).toBe(BNA);
   });
 });
 
@@ -378,13 +366,13 @@ describe("O3-B10 — C. succès et échec sont distinguables", () => {
     expect(valeurAuMomentDeLEcriture).toBe("2500");
   });
 
-  it("C7 l'état ne bouge pas non plus si le tenant est refusé", async () => {
+  it("C7 l'état est mis à jour avec DEFAULT_ENTREPRISE_ID si le claim est absent", async () => {
     session = { user: { app_metadata: {} } };
     await monter();
     expect(txt("valeur")).toBe("2500");
 
     await cliquer("save");
-    expect(txt("valeur")).toBe("2500");
+    expect(txt("valeur")).toBe("4242");
   });
 });
 

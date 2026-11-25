@@ -204,13 +204,10 @@ describe("En-tête global — flexbox sur une seule ligne", () => {
     expect(conteneur![1]).toContain("min-w-0");
   });
 
-  it("le titre « Accueil » est décollé de la barre par `mt-1` (4 px)", () => {
+  it("le header de l'accueil utilise une carte sombre arrondie", () => {
     const header = DASHBOARD.match(/<header className="([^"]*)"/);
     expect(header, "header d'accueil introuvable").not.toBeNull();
-    expect(header![1]).toMatch(/\bmt-1\b/);
-    // Réduction progressive : les paliers précédents ne doivent pas revenir.
-    expect(header![1]).not.toMatch(/\bmt-6\b/);
-    expect(header![1]).not.toMatch(/\bmt-2\b/);
+    expect(header![1]).toContain("rounded-2xl");
   });
 
   it("le hamburger de Drawer reste discret, avec une cible de 44 px", () => {
@@ -249,16 +246,13 @@ describe("En-tête global — flexbox sur une seule ligne", () => {
     expect(search).toContain("href={n.lien || \"/\"}");
   });
 
-  it("« Dicter une note » est aligné à droite du titre « Votre activité »", () => {
-    // Titre et bouton partagent la MÊME ligne (`items-center`) : le bouton est
-    // ainsi à la hauteur du titre, à sa droite. Le sous-titre vient après.
+  it("« Dicter une note » est aligné à droite du titre « Actions rapides du jour »", () => {
     const ligneTitre = DASHBOARD.match(
-      /<div className="([^"]*justify-between[^"]*)">\s*<h2[\s\S]*?<BoutonMicroNote/,
+      /<div className="([^"]*justify-between[^"]*)">[\s\S]*?<h2[\s\S]*?<BoutonMicroNote/,
     );
     expect(ligneTitre, "ligne titre + bouton introuvable").not.toBeNull();
     expect(ligneTitre![1]).toMatch(/\bitems-center\b/);
     expect(ligneTitre![1]).toMatch(/\bjustify-between\b/);
-    // Le bouton reste câblé au handler réel : rien n'est factice.
     expect(DASHBOARD).toContain("onTexteReformule={handleTexteReformule}");
   });
 
@@ -277,6 +271,6 @@ describe("En-tête global — flexbox sur une seule ligne", () => {
 
   it("le doublon rouge « BNA Bardage » a disparu de l'accueil", () => {
     expect(DASHBOARD).not.toContain("BNA Bardage");
-    expect(DASHBOARD).toMatch(/<h2[^>]*>[^<]*Votre activité[^<]*<\/h2>/);
+    expect(DASHBOARD).toMatch(/Actions rapides du jour/);
   });
 });

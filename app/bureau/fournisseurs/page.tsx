@@ -214,12 +214,12 @@ function FournisseursContenu() {
 
   // Synchronisation réactive avec les paramètres URL (?tab= & ?retard=)
   useEffect(() => {
-    const tabUrl = searchParams.get("tab");
+    const tabUrl = searchParams?.get("tab");
     if (tabUrl === "fournisseurs" || tabUrl === "commandes" || tabUrl === "analyse") {
       setTab(tabUrl);
     }
 
-    const retardId = searchParams.get("retard");
+    const retardId = searchParams?.get("retard");
     if (retardId) {
       setTab("commandes");
       setCommandeMiseEnAvant(retardId);

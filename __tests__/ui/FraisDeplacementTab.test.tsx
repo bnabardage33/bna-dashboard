@@ -434,8 +434,8 @@ describe("Adresse de départ — source unique et câblage", () => {
     // Source UNIQUE : si les Paramètres changeaient de table ou de clé, le
     // préremplissage suivrait la même ligne par construction.
     expect(PARAMETRES).toMatch(/from\("entreprise_settings"\)/);
-    expect(PARAMETRES).toMatch(/\.eq\("id", 1\)/);
-    expect(PARAMETRES).toMatch(/\.update\(payload\)\.eq\("id", 1\)/);
+    expect(PARAMETRES).toMatch(/\.eq\("entreprise_id", metaEntrepriseId\)/);
+    expect(PARAMETRES).toMatch(/\.eq\("id", settingsId\)/);
   });
 
   it("la lecture n'écrit rien : aucune duplication dans le chantier", () => {

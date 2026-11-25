@@ -37,7 +37,7 @@ describe("Phase 2 — Accueil & Cockpit Principal Responsive", () => {
     it("les cartes métiers disposent d'effets visuels et de hauteur minimale adaptée", () => {
       expect(ACCUEIL_PRO).toContain("min-h-40");
       expect(ACCUEIL_PRO).toContain("group-hover:-translate-y-0.5");
-      expect(ACCUEIL_PRO).toContain("group-hover:border-[#B85B2B]/50");
+      expect(ACCUEIL_PRO).toContain("group-hover:border-[#D96B27]/50");
     });
   });
 
@@ -49,9 +49,9 @@ describe("Phase 2 — Accueil & Cockpit Principal Responsive", () => {
       expect(ACCUEIL_PRO).not.toContain("ACCES_TRANSVERSES");
     });
 
-    it("les cartes métiers utilisent la charte claire BNA", () => {
-      expect(ACCUEIL_PRO).toContain("border-[#E5E5E5]");
-      expect(ACCUEIL_PRO).toContain("bg-white");
+    it("les cartes métiers utilisent la charte sombre cuivrée BNA", () => {
+      expect(ACCUEIL_PRO).toContain("border-white/10");
+      expect(ACCUEIL_PRO).toContain("bg-[#1B1511]");
       expect(ACCUEIL_PRO).toContain("group-hover:-translate-y-0.5");
     });
   });
@@ -76,13 +76,13 @@ describe("Phase 2 — Accueil & Cockpit Principal Responsive", () => {
     });
 
     it("les cartes de chantiers à préparer disposent d'indicateurs interactifs", () => {
-      expect(DASHBOARD).toContain("hover:border-[#B85B2B]/50");
-      expect(DASHBOARD).toContain("group-hover:text-[#B85B2B]");
+      expect(DASHBOARD).toContain("hover:border-[#D96B27]/50");
+      expect(DASHBOARD).toContain("group-hover:text-[#D96B27]");
     });
 
     it("les cartes de notes récentes disposent d'un feedback au survol", () => {
-      expect(DASHBOARD).toContain("hover:border-[#B85B2B]/40");
-      expect(DASHBOARD).toContain("hover:bg-white");
+      expect(DASHBOARD).toContain("hover:border-[#D96B27]/40");
+      expect(DASHBOARD).toContain("hover:bg-[#221B17]");
     });
   });
 

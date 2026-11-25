@@ -296,7 +296,7 @@ describe('LOT 2D — inventaire de la conversion', () => {
   })
 
   it('les cartes converties utilisent bien Surface', () => {
-    expect(APPELS).toHaveLength(37)
+    expect(APPELS).toHaveLength(39)
     expect(new Set(APPELS.map((a) => a.fichier)).size).toBeGreaterThanOrEqual(12)
   })
 
@@ -324,7 +324,7 @@ describe('LOT 2D — inventaire de la conversion', () => {
         .join(' ')
         .split(/\s+/)
         .filter((t) => t.length > 0 && !t.includes(':'))
-      const fond = deBase.find((t) => t.startsWith('bg-['))
+      const fond = deBase.find((t) => t.startsWith('bg-[') && t !== 'bg-[#1B1511]' && t !== 'bg-[#1E1916]')
       expect(
         fond,
         `${fichier}:${ligne} conserve le fond de base en littéral (${fond}) ` +

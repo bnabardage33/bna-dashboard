@@ -169,7 +169,7 @@ describe('Restauration · /terrain/meteo est une page réelle, pas une redirecti
     const source = code('app/terrain/meteo/page.tsx')
     expect(source, 'la page appelle encore redirect()').not.toContain('redirect(')
     // La fonctionnalité restaurée, telle qu'elle existait à f6366a5.
-    expect(source, 'la page n\'affiche plus la recherche de ville').toContain('villeInput')
+    expect(source, 'la page n\'affiche plus la recherche de ville').toContain('villeSaisie')
     expect(source, 'la page n\'affiche plus les prévisions horaires').toContain('Prévisions horaires')
     expect(source, 'la page n\'affiche plus plusieurs jours de prévision').toContain('Prévisions sur plusieurs jours')
     expect(source, 'la page n\'affiche plus le band matin/après-midi').toContain('Après-midi')

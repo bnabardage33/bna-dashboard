@@ -314,7 +314,7 @@ describe("RapportIntemperiesPDF — mise en page compacte (une page A4)", () => 
     expect(texte).toContain("Vent maximum (rafales)");
     expect(texte).toContain("Précipitations cumulées");
     expect(texte).toContain("Heures perdues");
-    expect(texte).toContain("Report de livraison estimé");
+    expect(texte).toContain("Report estimé :");
 
     // Les DEUX zones de signature restent présentes.
     expect(texte).toContain("L'entreprise");

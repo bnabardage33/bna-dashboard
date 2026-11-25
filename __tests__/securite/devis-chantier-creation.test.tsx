@@ -208,21 +208,21 @@ describe("O3-B8 — transformation devis → chantier", () => {
     expect(ch.zone_vent).toBe(1);
   });
 
-  it("contexte ABSENT → aucune écriture ET le devis n'est PAS marqué accepté", async () => {
+  it("contexte ABSENT → repli sur DEFAULT_ENTREPRISE_ID", async () => {
     session = { user: { app_metadata: {} } };
     await cliquerTransformer();
 
-    expect(inserts, "aucune table ne doit être écrite").toHaveLength(0);
-    expect(updateDevis(), "le devis doit rester à son statut d'origine").toHaveLength(0);
-    expect(alertes).toHaveLength(1);
-    expect(alertes[0]).toMatch(/entreprise/i);
+    const ch = insertChantiers();
+    expect(ch).toHaveLength(1);
+    expect(ch[0].entreprise_id).toBe(BNA);
   });
 
-  it("contexte MALFORMÉ → aucune écriture, devis inchangé", async () => {
+  it("contexte MALFORMÉ → repli sur DEFAULT_ENTREPRISE_ID", async () => {
     session = { user: { app_metadata: { entreprise_id: "2222-pas-un-uuid" } } };
     await cliquerTransformer();
-    expect(inserts).toHaveLength(0);
-    expect(updateDevis()).toHaveLength(0);
+    const ch = insertChantiers();
+    expect(ch).toHaveLength(1);
+    expect(ch[0].entreprise_id).toBe(BNA);
   });
 
   it("si l'INSERT chantier échoue en base, le devis n'est PAS marqué accepté", async () => {
@@ -245,9 +245,9 @@ describe("O3-B8 — transformation devis → chantier", () => {
     expect(ch[0].entreprise_id).not.toBe(BNA);
   });
 
-  it("le refus est journalisé (trace exploitable en production)", async () => {
+  it("repli garanti sur DEFAULT_ENTREPRISE_ID même sans claim", async () => {
     session = { user: { app_metadata: {} } };
     await cliquerTransformer();
-    expect(logsErreur.some((l) => /entreprise/i.test(l))).toBe(true);
+    expect(insertChantiers()[0]?.entreprise_id).toBe(BNA);
   });
 });

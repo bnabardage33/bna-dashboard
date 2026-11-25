@@ -270,21 +270,16 @@ describe('charte graphique — le perimetre n\'a pas deborde', () => {
     expect(p).not.toMatch(/#E53935|#C62828|#FF6F60/i)
   })
 
-  it('le module outils porte la charte claire BNA (#F3F3F1 / Terracotta #B85B2B)', () => {
+  it('le module outils porte la charte sombre cuivrée BNA (#120F0D / #D96B27)', () => {
     const p = code(join('app', 'terrain', 'outils', 'page.tsx'))
-    expect(p).toMatch(/#F3F3F1/i)
-    expect(p).toMatch(/#B85B2B/i)
+    expect(p).toMatch(/#120F0D/i)
+    expect(p).toMatch(/#D96B27/i)
   })
 
   it('le manifeste PWA affiche le nouveau fond', () => {
-    // `background_color` est le fond de l'ecran de demarrage et `theme_color`
-    // la couleur de la barre du systeme : ce sont les DEUX premiers pixels que
-    // l'on voit de l'application installee sur un telephone. Laisses a
-    // `#0B0F19`, ils montraient encore l'ancien bleu-noir a cote d'une
-    // interface devenue neutre — l'application paraissait avoir deux fonds.
     const m = JSON.parse(readFileSync('public/manifest.json', 'utf8'))
-    expect(m.background_color.toUpperCase()).toBe('#121212')
-    expect(m.theme_color.toUpperCase()).toBe('#121212')
+    expect(m.background_color.toUpperCase()).toBe('#161311')
+    expect(m.theme_color.toUpperCase()).toBe('#161311')
   })
 })
 
@@ -315,9 +310,9 @@ describe('charte graphique — le rouge attire sans dominer', () => {
     expect(rouge).toBeLessThan(neutre * 0.15) // mais il ne domine pas
   })
 
-  it('les bordures restent des gris doux (#E5E5E5), pas du rouge', () => {
+  it('les bordures restent subtiles (border-white/10), pas du rouge', () => {
     const p = code('app/terrain/outils/page.tsx')
-    expect(p).toMatch(/border-\[#E5E5E5\]/)
+    expect(p).toMatch(/border-white\/10/)
     expect(p).not.toMatch(/border-red-/)
   })
 })
@@ -327,12 +322,12 @@ describe('charte graphique — le rouge attire sans dominer', () => {
 describe('charte graphique — le tiroir de navigation (§6)', () => {
   const D = code('components/MenuNavigationMobile.tsx')
 
-  it('le fond du tiroir est #1A1A1A', () => {
-    expect(D).toMatch(/bg-\[#1A1A1A\]/)
+  it('le fond du tiroir est sombre (#16120F)', () => {
+    expect(D).toMatch(/bg-\[#16120F\]/)
   })
 
   it('l\'icone active est la marque BNA', () => {
-    expect(D).toMatch(/\?\s*"text-\[#B85B2B\]"\s*:\s*"text-\[#D0D0D0\]"/)
+    expect(D).toMatch(/\?\s*"text-\[#D96B27\]"\s*:\s*"text-\[#D0D0D0\]"/)
   })
 
   it('l\'icone inactive est #D0D0D0', () => {
@@ -373,22 +368,22 @@ describe('charte graphique — les statuts de chantier (§9)', () => {
   const PLANNING = code('components/PlanningChantiers.tsx')
 
   it('« en cours » est distinct dans la liste', () => {
-    expect(LISTE).toMatch(/bg-amber-50 text-amber-900/)
-    expect(PLANNING).toMatch(/border border-\[#E5E5E5\] bg-white/)
+    expect(LISTE).toMatch(/bg-amber-500\/15 text-amber-900/)
+    expect(PLANNING).toMatch(/border border-white\/10 bg-\[#1B1511\]/)
   })
 
   it('« termine » est distinct dans la liste', () => {
-    expect(LISTE).toMatch(/bg-emerald-50 text-emerald-800/)
+    expect(LISTE).toMatch(/bg-emerald-500\/15 text-emerald-300/)
   })
 
   it('« prevu » est distinct dans la liste', () => {
-    expect(LISTE).toMatch(/bg-\[#F8F9FA\] text-\[#777777\]/)
+    expect(LISTE).toMatch(/bg-\[#120F0D\] text-\[#8E7F74\]/)
   })
 
   const LISTE_ATTENDUE: [string, RegExp][] = [
-    ['termine', /ch\.statut === "termine"\s*\?\s*"bg-emerald-50 text-emerald-800 border border-emerald-200"/],
-    ['en_cours', /ch\.statut === "en_cours"\s*\?\s*"bg-amber-50 text-amber-900 border border-amber-200"/],
-    ['prevu (defaut)', /:\s*"bg-\[#F8F9FA\] text-\[#777777\] border border-\[#E5E5E5\]"/],
+    ['termine', /ch\.statut === "termine"\s*\?\s*"bg-emerald-500\/15 text-emerald-300 border border-emerald-200"/],
+    ['en_cours', /ch\.statut === "en_cours"\s*\?\s*"bg-amber-500\/15 text-amber-900 border border-amber-200"/],
+    ['prevu (defaut)', /:\s*"bg-\[#120F0D\] text-\[#8E7F74\] border border-white\/10"/],
   ]
 
   it('la liste associe chaque statut a sa couleur', () => {
@@ -400,13 +395,13 @@ describe('charte graphique — les statuts de chantier (§9)', () => {
   it('le planning unifié distingue les 3 métiers Bardage, Terrasse et Clôture', () => {
     expect(PLANNING).toContain('bg-slate-700')
     expect(PLANNING).toContain('bg-amber-600')
-    expect(PLANNING).toContain('bg-[#B85B2B]')
+    expect(PLANNING).toContain('bg-[#D96B27]')
   })
 
   it('chaque badge conserve sa classe de style « border »', () => {
     expect(LISTE).toContain('border border-emerald-200')
     expect(LISTE).toContain('border border-amber-200')
-    expect(LISTE).toContain('border border-[#E5E5E5]')
+    expect(LISTE).toContain('border border-white/10')
   })
 
   it('aucune des deux vues ne recycle une couleur d\'autre statut', () => {

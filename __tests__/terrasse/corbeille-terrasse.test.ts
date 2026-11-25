@@ -382,8 +382,8 @@ describe("SYSTÈME CORBEILLE & ACCUEIL CHANTIER TERRASSE", () => {
     const content = fs.readFileSync(filePath, "utf-8");
 
     // Charte visuelle Météo
-    expect(content).toContain("#B85B2B");
-    expect(content).toContain("#F8F9FA");
+    expect(content).toContain("#D96B27");
+    expect(content).toContain("#120F0D");
     expect(content).toContain("Corbeille des Chantiers Terrasse");
     expect(content).toContain("Restaurer");
     expect(content).toContain("Supprimer définitivement");

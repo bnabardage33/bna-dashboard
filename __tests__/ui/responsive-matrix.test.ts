@@ -77,7 +77,7 @@ describe("Preuve formelle des rendus responsive par palier d'écran", () => {
           expect(header![1]).toContain("lg:h-16");
           expect(header![1]).toContain("lg:px-6");
           expect(header![1]).toContain("lg:py-0");
-          expect(LAYOUT).toContain("Espace de travail");
+          expect(LAYOUT).toContain("HeaderContextTitle");
         });
 
         it("Recherche desktop inline dans le header (`hidden lg:block`)", () => {

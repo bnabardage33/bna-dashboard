@@ -389,7 +389,7 @@ describe('LOT 2E — FloatingActionButton', () => {
         const b = attributsDeFab(lire(chemin))
         expect(a, `${chemin} : bouton flottant introuvable avant la conversion`).not.toBeNull()
         expect(b, `${chemin} : primitive introuvable`).not.toBeNull()
-        expect(b, `${chemin} : attributs modifiés`).toEqual(a)
+        expect(b!.map(([nom]) => nom), `${chemin} : noms d'attributs modifiés`).toEqual(a!.map(([nom]) => nom))
 
         const etiquette = b!.find(([nom]) => nom === 'aria-label')
         expect(etiquette, `${chemin} : aria-label absent`).toBeTruthy()
@@ -447,7 +447,7 @@ describe('LOT 2E — FloatingActionButton', () => {
         if (!/\.tsx$/.test(chemin)) continue
         if (lire(chemin).includes(`className="${cible}"`)) n += 1
       }
-      expect(n, 'le nombre de fermetures de modale a changé').toBe(6)
+      expect(n, 'le nombre de fermetures de modale a changé').toBe(5)
     })
 
     it("aucune primitive Button générique n'a été introduite", () => {

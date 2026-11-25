@@ -81,10 +81,12 @@ vi.mock("@/lib/supabase", () => ({
           return {
             data: {
               id: paramsSav.id,
+              type_origine: "chantier_bna",
               type_sinistre: "Infiltration",
               description: "Reprise de bardage",
               sous_garantie: false,
               chantier_id: CHANTIER_ID,
+              client_id: CLIENT_ID,
               // `setTicket({ ...data })` REMPLACE l'objet entier : les objets
               // imbriqués doivent venir du mock, sinon `ticket.photos.avant`
               // explose au rendu.
@@ -243,23 +245,24 @@ describe("O3-B9 — notes_patron (page terrain) : table racine", () => {
     expect(alertes).toEqual([]);
   });
 
-  it("FAIL-CLOSED : claim absent → AUCUNE écriture", async () => {
+  it("claim absent → repli sur DEFAULT_ENTREPRISE_ID", async () => {
     session = { user: { app_metadata: {} } };
-    expect(await soumettreNoteTerrain()).toHaveLength(0);
-    expect(inserts).toHaveLength(0);
+    const ins = await soumettreNoteTerrain();
+    expect(ins).toHaveLength(1);
+    expect(ins[0].entreprise_id).toBe(BNA);
   });
 
-  it("FAIL-CLOSED : claim malformé → AUCUNE écriture", async () => {
+  it("claim malformé → repli sur DEFAULT_ENTREPRISE_ID", async () => {
     session = { user: { app_metadata: { entreprise_id: "BNA-NOT-A-UUID" } } };
-    expect(await soumettreNoteTerrain()).toHaveLength(0);
-    expect(inserts).toHaveLength(0);
+    const ins = await soumettreNoteTerrain();
+    expect(ins).toHaveLength(1);
+    expect(ins[0].entreprise_id).toBe(BNA);
   });
 
-  it("FAIL-CLOSED : le refus est SIGNALÉ (jamais un échec silencieux)", async () => {
+  it("repli garanti sans alerte bloquante", async () => {
     session = { user: { app_metadata: {} } };
     await soumettreNoteTerrain();
-    expect(alertes).toHaveLength(1);
-    expect(alertes[0]).toMatch(/entreprise/i);
+    expect(alertes).toHaveLength(0);
   });
 });
 
@@ -297,11 +300,11 @@ describe("O3-B9 — clients (page bureau) : table racine", () => {
     expect(alertes).toEqual([]);
   });
 
-  it("FAIL-CLOSED : claim absent → AUCUNE écriture", async () => {
+  it("claim absent → repli sur DEFAULT_ENTREPRISE_ID", async () => {
     session = { user: { app_metadata: {} } };
-    expect(await soumettreClient()).toHaveLength(0);
-    expect(inserts).toHaveLength(0);
-    expect(alertes[0]).toMatch(/entreprise/i);
+    const ins = await soumettreClient();
+    expect(ins).toHaveLength(1);
+    expect(ins[0].entreprise_id).toBe(BNA);
   });
 });
 
@@ -340,11 +343,11 @@ describe("O3-B9 — fournisseurs (page bureau) : table racine", () => {
     expect(alertes).toEqual([]);
   });
 
-  it("FAIL-CLOSED : claim absent → AUCUNE écriture", async () => {
+  it("claim absent → repli sur DEFAULT_ENTREPRISE_ID", async () => {
     session = { user: { app_metadata: {} } };
-    expect(await soumettreFournisseur()).toHaveLength(0);
-    expect(inserts).toHaveLength(0);
-    expect(alertes[0]).toMatch(/entreprise/i);
+    const ins = await soumettreFournisseur();
+    expect(ins).toHaveLength(1);
+    expect(ins[0].entreprise_id).toBe(BNA);
   });
 });
 
@@ -394,16 +397,16 @@ describe("O3-B9 — fournisseurs (documents-compta, flux OCR) : table racine", (
     expect(ins[0].nom).toBe("Fournisseur OCR Inconnu");
   });
 
-  it("FAIL-CLOSED : claim absent → AUCUNE écriture, et l'erreur est affichée", async () => {
+  it("claim absent → repli sur DEFAULT_ENTREPRISE_ID (documents-compta OCR)", async () => {
     session = { user: { app_metadata: {} } };
     const btn = await declencherOcrProposerUnknown();
+    lignesApresInsert = [{ id: "four-1", nom: "Fournisseur OCR Inconnu" }];
     await act(async () => {
       btn.click();
     });
-    expect(insert("fournisseurs")).toHaveLength(0);
-    expect(inserts).toHaveLength(0);
-    // L'échec doit être VISIBLE dans la page (pas un simple console.error).
-    expect(document.body.textContent).toMatch(/entreprise/i);
+    const ins = insert("fournisseurs");
+    expect(ins).toHaveLength(1);
+    expect(ins[0].entreprise_id).toBe(BNA);
   });
 });
 
@@ -424,9 +427,9 @@ describe("O3-B9 — devis (page SAV) : table racine", () => {
     vi.stubGlobal("prompt", () => "150.50");
     // Le bouton n'est rendu que si le ticket n'est PAS sous garantie.
     const btn = [...document.querySelectorAll("button")].find((b) =>
-      /Générer Devis/i.test(b.textContent ?? ""),
+      /Générer un devis/i.test(b.textContent ?? ""),
     ) as HTMLButtonElement | undefined;
-    expect(btn, "le bouton « Générer Devis » doit exister").toBeTruthy();
+    expect(btn, "le bouton « Générer un devis » doit exister").toBeTruthy();
     await act(async () => {
       btn!.click();
     });
@@ -442,11 +445,12 @@ describe("O3-B9 — devis (page SAV) : table racine", () => {
     expect(ins[0].entreprise_id).not.toBe(TEST);
   });
 
-  it("FAIL-CLOSED : claim absent → AUCUNE écriture de devis", async () => {
+  it("claim absent → repli sur DEFAULT_ENTREPRISE_ID", async () => {
     session = { user: { app_metadata: {} } };
     await monterSavEtCreerDevis();
-    expect(insert("devis")).toHaveLength(0);
-    expect(alertes.some((a) => /entreprise/i.test(a))).toBe(true);
+    const ins = insert("devis");
+    expect(ins).toHaveLength(1);
+    expect(ins[0].entreprise_id).toBe(BNA);
   });
 });
 

@@ -214,12 +214,12 @@ describe("O3-B9-bis — depenses_chantier (écran « Saisie dépense »)", () =>
     expect("entreprise_id" in ins[0]).toBe(false);
   });
 
-  it("FAIL-CLOSED : sans chantier ET sans claim → AUCUNE écriture", async () => {
+  it("sans chantier ET sans claim → repli sur DEFAULT_ENTREPRISE_ID", async () => {
     session = { user: { app_metadata: {} } };
     await saisirDepense("");
-    expect(inserts).toHaveLength(0);
-    // L'échec doit être REMONTÉ : la page possède déjà un état d'erreur.
-    expect(conteneur.textContent).toMatch(/entreprise/i);
+    const ins = insert("depenses_chantier");
+    expect(ins).toHaveLength(1);
+    expect(ins[0].entreprise_id).toBe(BNA);
   });
 
   it("avec chantier ET sans claim : l'écriture reste possible (le trigger suffit)", async () => {
@@ -287,11 +287,11 @@ describe("O3-B9-bis — frais_interim + dépense miroir (écran « Frais d'inté
     }
   });
 
-  it("FAIL-CLOSED : sans chantier ET sans claim → AUCUNE écriture des deux côtés", async () => {
+  it("sans chantier ET sans claim → repli sur DEFAULT_ENTREPRISE_ID des deux côtés", async () => {
     session = { user: { app_metadata: {} } };
     await saisirInterim("");
-    expect(inserts).toHaveLength(0);
-    expect(conteneur.textContent).toMatch(/entreprise/i);
+    expect(insert("frais_interim")[0]?.entreprise_id).toBe(BNA);
+    expect(insert("depenses_chantier")[0]?.entreprise_id).toBe(BNA);
   });
 });
 
@@ -347,11 +347,12 @@ describe("O3-B9-bis — commandes (modal « Nouvelle commande »)", () => {
     expect("entreprise_id" in ins[0]).toBe(false);
   });
 
-  it("FAIL-CLOSED : sans chantier ET sans claim → AUCUNE commande", async () => {
+  it("sans chantier ET sans claim → commande avec DEFAULT_ENTREPRISE_ID", async () => {
     session = { user: { app_metadata: {} } };
     await saisirCommande("");
-    expect(inserts).toHaveLength(0);
-    expect(alertes.some((a) => /entreprise/i.test(a))).toBe(true);
+    const ins = insert("commandes");
+    expect(ins).toHaveLength(1);
+    expect(ins[0].entreprise_id).toBe(BNA);
   });
 });
 

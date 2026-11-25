@@ -149,7 +149,7 @@ describe("PHASE B — Hub Chantier Terrasse", () => {
     const listeContent = fs.readFileSync(listePath, "utf-8");
     expect(listeContent).toContain('variante?: "sombre" | "clair"');
     expect(listeContent).toContain("COULEUR_BORDURE_CLAIR");
-    expect(listeContent).toContain("#23272B");
-    expect(listeContent).toContain("text-amber-900");
+    expect(listeContent).toContain("border-white/10");
+    expect(listeContent).toContain("text-emerald-300");
   });
 });

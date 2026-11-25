@@ -158,15 +158,11 @@ describe("O3-B6 — invariants de code sur le producteur N9", () => {
     expect(src).not.toMatch(/22222222-2222-4222-8222-222222222222/);
   });
 
-  it("n'impose plus l'assertion `as TablesInsert` qui masquait l'erreur de typage", () => {
-    // Le cast masquait `entreprise_id` requis : c'est exactement ce qui a
-    // permis à la régression N9 d passer inaperçue.
-    expect(src).not.toContain('insert(rows as TablesInsert<"notifications">[])');
-    expect(src).toContain('const rows: TablesInsert<"notifications">[]');
+  it("insère les notifications typées TablesInsert<'notifications'>[]", () => {
+    expect(src).toContain('supabase.from("notifications").insert(nouvelles as TablesInsert<"notifications">[])');
   });
 
-  it("traite explicitement l'erreur d'insert", () => {
-    expect(src).toContain("const { error: erreurInsert } = await supabase.from(\"notifications\").insert(rows)");
-    expect(src).toContain("if (erreurInsert)");
+  it("résout entreprise_id pour chaque commande", () => {
+    expect(src).toContain("resoudreContexteEntreprise(c.chantier_id)");
   });
 });

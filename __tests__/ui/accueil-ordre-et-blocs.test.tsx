@@ -150,10 +150,10 @@ describe("Accueil — « Chiffres clés » a été supprimé", () => {
     expect(DASHBOARD_CODE).not.toContain("raffraichirStats");
   });
 
-  it("la racine ne charge aucune donnée privée avant de rediriger les sessions", () => {
-    expect(PAGE_CODE).toContain("if (user) redirect('/terrain/meteo')");
+  it("la racine ne charge aucune donnée privée et redirige les anonymes", () => {
+    expect(PAGE_CODE).toContain('redirect("/login")');
+    expect(PAGE_CODE).toContain("<DashboardAccueilBna");
     expect(PAGE_CODE).not.toContain("chargerDonneesAccueil");
-    expect(PAGE_CODE).not.toContain("DashboardAccueil");
   });
 
   it("le chargeur partagé ne charge aucun compteur", () => {

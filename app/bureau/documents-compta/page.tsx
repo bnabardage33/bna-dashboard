@@ -232,8 +232,8 @@ export default function DocumentsComptaPage() {
       .insert({ nom: fpPropose, entreprise_id })
       .select()
       .single();
-    if (error) {
-      setError('Erreur création fournisseur : ' + error.message);
+    if (error || !data) {
+      setError('Erreur création fournisseur : ' + (error?.message ?? 'réponse vide'));
       return;
     }
     setFournisseurId(data.id);

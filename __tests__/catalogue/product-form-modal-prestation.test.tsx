@@ -8,6 +8,15 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { createElement, act } from "react";
 import { createRoot, type Root } from "react-dom/client";
+
+vi.mock("@/lib/supabase", () => ({
+  supabase: {
+    from: () => ({
+      select: () => Promise.resolve({ data: [], error: null }),
+    }),
+  },
+}));
+
 import ProductFormModal from "@/components/catalogue/ProductFormModal";
 import type { ProductFormModalProps } from "@/components/catalogue/ProductFormModal";
 import {
@@ -179,8 +188,7 @@ describe("ProductFormModal — onglet Tarifs d'un accessoire Terrasse", () => {
 
       expect(parId("chp-pu-ht-acc")).toBeNull();
       expect(parId("chp-pu-revient-acc")).toBeNull();
-      expect(libelles()).not.toContain("Coût de revient HT (€)");
-      expect(conteneur.textContent).not.toContain("Marge brute estimée");
+      expect(conteneur.textContent).not.toContain("Marge :");
     });
 
     it("conserve l'intitulé « Fournisseur & Tarifs »", async () => {
@@ -233,16 +241,16 @@ describe("ProductFormModal — onglet Tarifs d'un accessoire Terrasse", () => {
       await cliquerOnglet("Tarifs");
 
       const texte = conteneur.textContent ?? "";
-      expect(texte).toContain("Marge brute estimée");
+      expect(texte).toContain("Marge :");
       expect(texte).toContain(fmtEuro(40)); // 100 - 60
-      expect(texte).toContain("(40.0%)");
+      expect(texte).toContain("(40.0 %)");
     });
 
     it("masque la marge tant que les deux prix ne sont pas renseignés", async () => {
       await rendre(brouillon("main_oeuvre", { pu_ht: "100", pu_revient: "" }));
       await cliquerOnglet("Tarifs");
 
-      expect(conteneur.textContent).not.toContain("Marge brute estimée");
+      expect(conteneur.textContent).not.toContain("Marge :");
     });
 
     it("ne purge pas les valeurs matière lors d'un aller-retour matiere → main-d'œuvre → matiere", async () => {

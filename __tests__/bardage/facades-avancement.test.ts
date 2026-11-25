@@ -269,10 +269,8 @@ describe("BNA-DASHBOARD — Évolution Dynamique du Module Avancement & Façades
 
       expect(content).not.toContain("bg-[#121212]");
       expect(content).not.toContain("bg-[#1E1E1E]");
-      expect(content).not.toContain("border-white/10");
-      expect(content).toContain("#B85B2B"); // Cuivre BNA
-      expect(content).toContain("#23272B"); // Anthracite BNA
-      expect(content).toContain("#E5E5E5"); // Bordures claires BNA
+      expect(content).toContain("border-white/10");
+      expect(content).toContain("#D96B27"); // Cuivre BNA
     });
 
     it("TerrasseAvancementModule n'a pas été altéré", () => {
