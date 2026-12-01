@@ -456,26 +456,54 @@ export default function ClientPortalPrototype({ params }: { params: Promise<{ co
   }
 
   return (
-    <div className="min-h-screen bg-[#120F0D] text-[#F5EFEA] pb-[130px] font-sans relative">
-      <main className="p-4 pt-3 max-w-3xl mx-auto space-y-5 relative z-10">
+    <div className="min-h-screen bg-[#120F0D] text-[#F5EFEA] pb-[120px] lg:pb-12 font-sans relative">
+      <main className="px-4 sm:px-6 lg:px-8 pt-3 lg:pt-6 max-w-6xl mx-auto space-y-5 lg:space-y-6 relative z-10">
 
         {/* CARTE TITRE */}
-        <section className="relative overflow-hidden bg-[#1B1511] border border-white/10 rounded-2xl p-5 shadow-xs">
+        <section className="relative overflow-hidden bg-[#1B1511] border border-white/10 rounded-2xl p-5 sm:p-6 shadow-xs">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#D96B27] to-transparent"
           />
-          <span className="inline-flex items-center gap-1.5 bg-[#D96B27]/15 border border-[#D96B27]/30 text-[#D96B27] px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider mb-3">
-            ★ Espace Client BNA
-          </span>
-          <h1 className="font-bold text-xl sm:text-2xl text-[#F5EFEA] mb-1 leading-tight">
-            {chantierData?.nom || "Suivi de votre chantier"}
-          </h1>
-          <p className="text-xs text-[#B8A99E] font-medium">
-            {chantierData?.adresse_chantier || "Adresse du chantier"}
-            {chantierData?.id ? ` • Dossier #${chantierData.id.substring(0, 6).toUpperCase()}` : ""}
-          </p>
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+            <div>
+              <span className="inline-flex items-center gap-1.5 bg-[#D96B27]/15 border border-[#D96B27]/30 text-[#D96B27] px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider mb-3">
+                ★ Espace Client BNA
+              </span>
+              <h1 className="font-bold text-xl sm:text-2xl lg:text-3xl text-[#F5EFEA] mb-1 leading-tight">
+                {chantierData?.nom || "Suivi de votre chantier"}
+              </h1>
+              <p className="text-xs sm:text-sm text-[#B8A99E] font-medium">
+                {chantierData?.adresse_chantier || "Adresse du chantier"}
+                {chantierData?.id ? ` • Dossier #${chantierData.id.substring(0, 6).toUpperCase()}` : ""}
+              </p>
+            </div>
+
+            {/* Actions rapides sur ordinateur */}
+            <div className="hidden lg:flex items-center gap-3 shrink-0">
+              <button
+                type="button"
+                onClick={() => window.open(`https://wa.me/33600000000?text=${encodeURIComponent('Bonjour BNA Chantier ' + (chantierData?.id?.substring(0,6).toUpperCase() || ''))}`, '_blank')}
+                className="bg-gradient-to-r from-[#D96B27] to-[#B85316] hover:from-[#E57732] hover:to-[#C95D1B] text-white rounded-xl px-5 py-3 font-bold text-sm flex items-center gap-2 shadow-lg shadow-[#D96B27]/20 transition cursor-pointer"
+              >
+                💬 Contacter BNA
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  if (isChatOpen) closeChat();
+                  else { setIsChatOpen(true); nouvelleSession(); }
+                }}
+                className="bg-[#120F0D] hover:bg-[#221B17] border border-white/15 hover:border-[#D96B27]/50 text-[#F5EFEA] rounded-xl px-5 py-3 font-bold text-sm flex items-center gap-2 transition cursor-pointer"
+              >
+                <span className="text-[#D96B27]">✦</span> Assistant IA
+              </button>
+            </div>
+          </div>
         </section>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start">
+          <div className="lg:col-span-7 space-y-5 lg:space-y-6">
 
         {/* CARTE PROGRESSION */}
         <section className="bg-[#1B1511] border border-white/10 rounded-2xl p-5 shadow-xs">
@@ -501,63 +529,6 @@ export default function ClientPortalPrototype({ params }: { params: Promise<{ co
             {renderBadges()}
           </div>
         </section>
-
-        {/* PHOTOS RÉCENTES - Carrousel */}
-        {photos.length > 0 && (
-          <section className="bg-[#1B1511] border border-white/10 rounded-2xl p-5 shadow-xs">
-            <div className="flex items-center justify-between mb-3">
-              <h3 className="font-bold text-[#F5EFEA] flex items-center gap-2">
-                <Camera size={16} className="text-[#D96B27]" /> Photos récentes
-              </h3>
-              <span className="text-xs text-[#8E7F74] font-medium">
-                {photos.length} photo{photos.length > 1 ? 's' : ''}
-              </span>
-            </div>
-            <div className="flex gap-3 overflow-x-auto pb-2 -mx-1 px-1" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
-              {photos.map((photo) => (
-                <div
-                  key={photo.id}
-                  className="shrink-0 w-[140px] cursor-pointer group"
-                  onClick={() => setLightboxPhoto(photo)}
-                >
-                  <div className="w-[140px] h-[140px] rounded-xl overflow-hidden border border-white/10 group-hover:border-[#D96B27]/50 transition-colors shadow-xs">
-                    <Image src={photo.url_image} alt={photo.titre} className="w-full h-full object-cover" width={140} height={140} />
-                  </div>
-                  <p className="text-[11px] font-semibold text-[#B8A99E] group-hover:text-[#F5EFEA] mt-1.5 truncate text-center transition-colors">
-                    {photo.titre}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {/* LIGHTBOX */}
-        {lightboxPhoto && (
-          <div
-            className="fixed inset-0 z-[10000] bg-black/95 flex flex-col items-center justify-center p-4"
-            onClick={() => setLightboxPhoto(null)}
-          >
-            <button
-              onClick={() => setLightboxPhoto(null)}
-              className="absolute top-5 right-5 w-10 h-10 bg-white/10 rounded-full flex items-center justify-center text-white hover:bg-white/20 transition"
-            >
-              <X size={22} />
-            </button>
-            <Image
-              src={lightboxPhoto.url_image}
-              alt={lightboxPhoto.titre}
-              className="max-w-full max-h-[80vh] rounded-2xl object-contain shadow-2xl"
-              onClick={(e) => e.stopPropagation()}
-            />
-            <div className="mt-4 text-center">
-              <p className="text-white font-bold text-base">{lightboxPhoto.titre}</p>
-              <p className="text-white/50 text-xs mt-1">
-                {new Date(lightboxPhoto.date_ajout).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}
-              </p>
-            </div>
-          </div>
-        )}
 
         {/* DOCUMENTS CARD (Détails du chantier) */}
         <section className="bg-[#1B1511] border border-white/10 rounded-2xl p-5 shadow-xs">
@@ -736,6 +707,40 @@ export default function ClientPortalPrototype({ params }: { params: Promise<{ co
           </section>
         )}
 
+        {/* COLONNE DROITE (Ordi) : Photos, Intempéries, Prochaines étapes */}
+        </div>
+          <div className="lg:col-span-5 space-y-5 lg:space-y-6 lg:sticky lg:top-6">
+
+        {/* PHOTOS RÉCENTES */}
+        {photos.length > 0 && (
+          <section className="bg-[#1B1511] border border-white/10 rounded-2xl p-5 shadow-xs">
+            <div className="flex items-center justify-between mb-3">
+              <h3 className="font-bold text-[#F5EFEA] flex items-center gap-2">
+                <Camera size={16} className="text-[#D96B27]" /> Photos récentes
+              </h3>
+              <span className="text-xs text-[#8E7F74] font-medium">
+                {photos.length} photo{photos.length > 1 ? 's' : ''}
+              </span>
+            </div>
+            <div className="flex gap-3 overflow-x-auto pb-2 -mx-1 px-1 sm:grid sm:grid-cols-2 sm:overflow-visible sm:pb-0 sm:mx-0 sm:px-0" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
+              {photos.map((photo) => (
+                <div
+                  key={photo.id}
+                  className="shrink-0 w-[140px] sm:w-full cursor-pointer group"
+                  onClick={() => setLightboxPhoto(photo)}
+                >
+                  <div className="w-[140px] h-[140px] sm:w-full sm:h-36 rounded-xl overflow-hidden border border-white/10 group-hover:border-[#D96B27]/50 transition-colors shadow-xs">
+                    <Image src={photo.url_image} alt={photo.titre} className="w-full h-full object-cover" width={240} height={180} />
+                  </div>
+                  <p className="text-[11px] font-semibold text-[#B8A99E] group-hover:text-[#F5EFEA] mt-1.5 truncate text-center transition-colors">
+                    {photo.titre}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* INTEMPÉRIES (justificatifs auto) */}
         <section className="bg-[#1B1511] border border-white/10 rounded-2xl p-5 shadow-xs">
           <h3 className="font-bold mb-1 text-[#F5EFEA] flex items-center gap-2">
@@ -796,17 +801,48 @@ export default function ClientPortalPrototype({ params }: { params: Promise<{ co
             </div>
           </div>
         </section>
+          </div>
+        </div>
       </main>
 
-      {/* Chatbot Interface - Bottom Sheet */}
+      {/* LIGHTBOX */}
+      {lightboxPhoto && (
+        <div
+          className="fixed inset-0 z-[10000] bg-black/95 flex flex-col items-center justify-center p-4"
+          onClick={() => setLightboxPhoto(null)}
+        >
+          <button
+            onClick={() => setLightboxPhoto(null)}
+            className="absolute top-5 right-5 w-10 h-10 bg-white/10 rounded-full flex items-center justify-center text-white hover:bg-white/20 transition"
+          >
+            <X size={22} />
+          </button>
+          <Image
+            src={lightboxPhoto.url_image}
+            alt={lightboxPhoto.titre}
+            width={1200}
+            height={900}
+            className="max-w-full max-h-[80vh] w-auto h-auto rounded-2xl object-contain shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          />
+          <div className="mt-4 text-center">
+            <p className="text-white font-bold text-base">{lightboxPhoto.titre}</p>
+            <p className="text-white/50 text-xs mt-1">
+              {new Date(lightboxPhoto.date_ajout).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}
+            </p>
+          </div>
+        </div>
+      )}
+
+      {/* Chatbot Interface - Bottom Sheet (mobile) / Widget flottant (ordi) */}
       <div 
         className={`fixed inset-0 bg-black/60 backdrop-blur-sm z-[9998] transition-opacity duration-300 ${isChatOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`} 
         onClick={closeChat}
       />
 
       {/* Drawer */}
-      <div className={`fixed bottom-0 left-0 right-0 h-[85vh] max-h-[800px] bg-[#1B1511] border-t border-white/10 rounded-t-[28px] shadow-2xl flex flex-col overflow-hidden transition-transform duration-300 z-[9999] ${isChatOpen ? 'translate-y-0' : 'translate-y-full'}`}>
-        <div className="bg-[#120F0D] border-b border-white/10 text-[#F5EFEA] p-5 flex justify-between items-center rounded-t-[28px]">
+      <div className={`fixed bottom-0 left-0 right-0 sm:left-auto sm:right-6 sm:bottom-6 sm:w-[420px] h-[85vh] sm:h-[620px] max-h-[800px] bg-[#1B1511] border-t sm:border border-white/15 rounded-t-[28px] sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden transition-all duration-300 z-[9999] ${isChatOpen ? 'translate-y-0 opacity-100' : 'translate-y-full sm:translate-y-6 sm:opacity-0 sm:pointer-events-none'}`}>
+        <div className="bg-[#120F0D] border-b border-white/10 text-[#F5EFEA] p-5 flex justify-between items-center rounded-t-[28px] sm:rounded-t-2xl">
           <div className="flex items-center gap-2.5">
             <span className="text-[#D96B27] text-xl">✦</span>
             <span className="font-bold text-lg">Assistant IA BNA</span>
@@ -854,8 +890,8 @@ export default function ClientPortalPrototype({ params }: { params: Promise<{ co
         </form>
       </div>
 
-      {/* Footer fixe (Jumeaux WhatsApp & IA) */}
-      <div className="fixed bottom-0 left-0 right-0 bg-[#120F0D]/95 backdrop-blur-md border-t border-white/10 h-[96px] px-4 flex items-center gap-3 z-50">
+      {/* Footer fixe mobile uniquement (sur ordi, boutons intégrés dans l'en-tête) */}
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-[#120F0D]/95 backdrop-blur-md border-t border-white/10 h-[96px] px-4 flex items-center gap-3 z-50">
         <button 
           onClick={() => window.open(`https://wa.me/33600000000?text=${encodeURIComponent('Bonjour BNA Chantier ' + (chantierData?.id?.substring(0,6).toUpperCase() || ''))}`, '_blank')}
           className="flex-1 bg-gradient-to-r from-[#D96B27] to-[#B85316] hover:from-[#E57732] hover:to-[#C95D1B] text-white rounded-full h-[54px] font-bold text-[15px] flex items-center justify-center gap-2 shadow-lg shadow-[#D96B27]/20 transition"
