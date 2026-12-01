@@ -8,6 +8,7 @@ import {
   type CoutType,
   type LigneDevis,
 } from "@/lib/devisCalcul";
+import { extraireResumeRemise } from "@/lib/remiseCalculs";
 import { validerTauxRetenue } from "@/lib/retenueCalculs";
 import { resoudrePrixOuvrage, type LignePrixResolue } from "@/lib/catalogue/resoudrePrix";
 
@@ -40,16 +41,37 @@ function normaliserLigne(brute: LigneBrute, catalogue: Map<string, CatalogueRow>
   const id = typeof brute.catalogue_id === "string" ? brute.catalogue_id.trim() : "";
   // Traçabilité par zone (additif) : préservé si fourni par l'IA / le client.
   const zone_id = texte(brute.zone_id) || null;
-  const type_ligne = brute.type_ligne === "frais_deplacement" ? "frais_deplacement" : null;
+  const type_ligne =
+    brute.type_ligne === "frais_deplacement"
+      ? "frais_deplacement"
+      : brute.type_ligne === "remise"
+        ? "remise"
+        : null;
+  const tvaLigne =
+    typeof brute.tva_pct === "number" && Number.isFinite(brute.tva_pct)
+      ? brute.tva_pct
+      : undefined;
 
   if (!id) {
-    // Ligne manuelle : saisie directe et complète par le patron (fonctionnalité
-    // existante). Le patron reste la source de vérité de cette ligne. Sinon → À CHIFFRER.
+    // Ligne manuelle ou remise commerciale : saisie directe par le patron.
     if (!brute.a_chiffrer) {
       const designation = texte(brute.designation);
       const qte = estNombrePositif(brute.qte) ? (brute.qte as number) : null;
-      const pu = estNombrePositif(brute.pu_ht) ? (brute.pu_ht as number) : null;
+      const estRemise = type_ligne === "remise";
+      const puValide =
+        typeof brute.pu_ht === "number" &&
+        Number.isFinite(brute.pu_ht) &&
+        (estRemise ? brute.pu_ht < 0 : brute.pu_ht > 0);
+      const pu = puValide ? (brute.pu_ht as number) : null;
       if (designation && qte !== null && pu !== null) {
+        const remiseMode =
+          brute.remise_mode === "pourcentage" || brute.remise_mode === "montant_ht"
+            ? brute.remise_mode
+            : null;
+        const remiseValeur =
+          typeof brute.remise_valeur === "number" && Number.isFinite(brute.remise_valeur)
+            ? brute.remise_valeur
+            : null;
         return {
           catalogue_id: null,
           designation,
@@ -59,9 +81,11 @@ function normaliserLigne(brute: LigneBrute, catalogue: Map<string, CatalogueRow>
           pu_ht: pu,
           pu_revient: null,
           type_cout: null,
+          tva_pct: tvaLigne,
           a_chiffrer: false,
           zone_id,
           type_ligne,
+          ...(estRemise ? { remise_mode: remiseMode, remise_valeur: remiseValeur } : {}),
         };
       }
     }
@@ -253,6 +277,14 @@ export async function POST(req: NextRequest) {
     } catch (err) {
       const msg = err instanceof Error ? err.message : "Taux de retenue invalide.";
       return NextResponse.json({ error: msg }, { status: 400 });
+    }
+
+    const resumeRemise = extraireResumeRemise(lignes);
+    if (resumeRemise.aRemise && resumeRemise.totalRemiseHt > resumeRemise.sousTotalHt + 0.01) {
+      return NextResponse.json(
+        { error: "La remise commerciale ne peut pas dépasser le sous-total HT du devis." },
+        { status: 400 }
+      );
     }
 
     const calculs = calculerDevis(lignes);

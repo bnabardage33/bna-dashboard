@@ -15,7 +15,7 @@ declare global {
   }
 }
 
-import { Suspense, useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { calculerAidesITE, ProfilRevenu, extraireCodePostal } from "@/lib/primesCalcul";
 import { fmtEuro } from "@/lib/financeCalculs";
@@ -38,6 +38,12 @@ import {
   construireLignesDeductionFacturesAnterieures,
   CoutType,
 } from "@/lib/devisCalcul";
+import {
+  type ModeRemise,
+  construireLignesRemise,
+  extraireResumeRemise,
+  construireLignesAcompteDevis,
+} from "@/lib/remiseCalculs";
 import {
   calculerTerrasse,
   convertirChiffrageTerrasseEnLignesDevis,
@@ -111,6 +117,10 @@ type Ligne = {
   justification?: string;
   confiance?: number;
   zone_id?: string | null;
+  tva_pct?: number | null;
+  type_ligne?: "standard" | "frais_deplacement" | "remise" | null;
+  remise_mode?: "pourcentage" | "montant_ht" | null;
+  remise_valeur?: number | null;
 };
 
 type Devis = {
@@ -224,6 +234,9 @@ function DevisContenu() {
   const [autoliquidationTva, setAutoliquidationTva] = useState(false);
   const [sirenClient, setSirenClient] = useState("");
   const [lignes, setLignes] = useState<Ligne[]>([{ ...LIGNE_VIDE }]);
+  const [remiseMode, setRemiseMode] = useState<ModeRemise>("aucune");
+  const [remiseValeur, setRemiseValeur] = useState("");
+  const [remiseLibelle, setRemiseLibelle] = useState("Remise commerciale");
   const [profilRevenu, setProfilRevenu] = useState<ProfilRevenu>("aucun");
   const [promptIA, setPromptIA] = useState("");
   const [surfacePonctuelle, setSurfacePonctuelle] = useState("");
@@ -512,12 +525,12 @@ function DevisContenu() {
       return null;
     }
     const ponctuelle = parseFloat(surfacePonctuelle.replace(",", "."));
-    const lignesNettoyees = lignes.filter(
+    const lignesNettoyees = lignesAvecRemise.filter(
       (l) =>
         l.a_chiffrer ||
         l.designation.trim() ||
         (typeof l.qte === "number" && l.qte > 0) ||
-        (typeof l.pu_ht === "number" && l.pu_ht > 0)
+        (typeof l.pu_ht === "number" && l.pu_ht !== 0)
     );
     const res = await fetch("/api/devis", {
       method: "POST",
@@ -645,12 +658,57 @@ function DevisContenu() {
     setLignes((l) => l.filter((_, idx) => idx !== i));
   }
 
-  const apercuCalculs = calculerDevis(lignes);
+  const lignesHorsRemise = useMemo(
+    () => lignes.filter((l) => l.type_ligne !== "remise"),
+    [lignes]
+  );
+
+  const resultatRemise = useMemo(() => {
+    const val = parseFloat(remiseValeur.replace(",", "."));
+    return construireLignesRemise({
+      lignesBase: lignesHorsRemise,
+      mode: remiseMode,
+      valeur: Number.isFinite(val) ? val : 0,
+      libelle: remiseLibelle,
+      tvaDefautPct: autoliquidationTva ? 0 : tva,
+      autoliquidationTva,
+    });
+  }, [lignesHorsRemise, remiseMode, remiseValeur, remiseLibelle, tva, autoliquidationTva]);
+
+  const lignesAvecRemise = useMemo<Ligne[]>(() => {
+    if (!resultatRemise.ok || resultatRemise.lignesRemise.length === 0) {
+      return lignesHorsRemise;
+    }
+    const lignesRemiseFormatees: Ligne[] = resultatRemise.lignesRemise.map((lr) => ({
+      designation: lr.designation,
+      description: lr.description ?? "",
+      qte: lr.qte,
+      unite: lr.unite,
+      pu_ht: lr.pu_ht,
+      catalogue_id: null,
+      pu_revient: 0,
+      type_cout: null,
+      a_chiffrer: false,
+      tva_pct: lr.tva_pct ?? null,
+      type_ligne: "remise",
+      remise_mode: lr.remise_mode ?? null,
+      remise_valeur: lr.remise_valeur ?? null,
+    }));
+    return [...lignesHorsRemise, ...lignesRemiseFormatees];
+  }, [lignesHorsRemise, resultatRemise]);
+
+  const apercuCalculs = calculerDevis(lignesAvecRemise);
+  const resumeRemiseApercu = extraireResumeRemise(lignesAvecRemise);
   const totalHT = apercuCalculs.total_ht;
 
   async function creerDevis(e: React.FormEvent) {
     e.preventDefault();
     if (!clientId) return;
+
+    if (remiseMode !== "aucune" && !resultatRemise.ok) {
+      alert(resultatRemise.erreur);
+      return;
+    }
 
     let numero: string;
     try {
@@ -664,12 +722,12 @@ function DevisContenu() {
 
     // Ligne vierge jamais alimentée → écartée. Les lignes « À CHIFFRER » sont conservées
     // (le patron doit les compléter ensuite) mais n'entrent jamais dans les totaux.
-    const lignesNettoyees = lignes.filter(
+    const lignesNettoyees = lignesAvecRemise.filter(
       (l) =>
         l.a_chiffrer ||
         l.designation.trim() ||
         (typeof l.qte === "number" && l.qte > 0) ||
-        (typeof l.pu_ht === "number" && l.pu_ht > 0)
+        (typeof l.pu_ht === "number" && l.pu_ht !== 0)
     );
 
     const ponctuelle = parseFloat(surfacePonctuelle.replace(",", "."));
@@ -711,6 +769,9 @@ function DevisContenu() {
     setAutoliquidationTva(false);
     setSirenClient("");
     setLignes([{ ...LIGNE_VIDE }]);
+    setRemiseMode("aucune");
+    setRemiseValeur("");
+    setRemiseLibelle("Remise commerciale");
     setSurfacePonctuelle("");
     setRetenueGarantie(0);
     fetchTout();
@@ -775,22 +836,29 @@ function DevisContenu() {
         lignesFacture.push(...(deductions as Ligne[]));
       }
     } else if (billType === "acompte") {
-      // Ligne unique d'acompte
-      const totalHT = calculerDevis(d.lignes).total_ht;
-      const montantHT = totalHT * (billPct / 100);
-      lignesFacture = [
-        {
-          designation: `Facture d'acompte (${billPct}%) sur le devis n°${d.numero}`,
-          description: d.objet ?? undefined,
-          qte: 1,
-          unite: "forfait",
-          pu_ht: Math.round(montantHT * 100) / 100,
-          catalogue_id: null,
-          pu_revient: null,
-          type_cout: null,
-          a_chiffrer: false,
-        },
-      ];
+      // Ligne(s) d'acompte avec reprise proportionnelle de la remise commerciale éventuelle
+      lignesFacture = construireLignesAcompteDevis({
+        numeroDevis: d.numero,
+        objetDevis: d.objet,
+        pct: billPct,
+        lignesDevis: d.lignes,
+        tvaDefautDevis: d.tva_pct,
+        autoliquidationTva: Boolean(d.autoliquidation_tva),
+      }).map((la) => ({
+        designation: la.designation,
+        description: la.description ?? undefined,
+        qte: la.qte,
+        unite: la.unite,
+        pu_ht: la.pu_ht,
+        catalogue_id: null,
+        pu_revient: null,
+        type_cout: null,
+        tva_pct: la.tva_pct ?? null,
+        a_chiffrer: false,
+        type_ligne: la.type_ligne ?? null,
+        remise_mode: la.remise_mode ?? null,
+        remise_valeur: la.remise_valeur ?? null,
+      }));
     } else if (billType === "situation") {
       // Situation: On copie les lignes chiffrées mais on indique le pourcentage d'avancement dans la désignation
       lignesFacture = d.lignes
@@ -818,6 +886,7 @@ function DevisContenu() {
         type_facture: billType === "totale" ? "solde" : billType,
         statut: "brouillon",
         tva_defaut_pct: d.tva_pct,
+        autoliquidation_tva: Boolean(d.autoliquidation_tva),
         retenue_garantie_pct: d.retenue_garantie_pct ?? 0,
         lignes: lignesFacture,
       }),
@@ -849,6 +918,14 @@ function DevisContenu() {
     const totalHT = calculerDevis(d.lignes).total_ht;
     const pct = d.acompte_pct ?? 30;
     const montantHT = Math.round(totalHT * (pct / 100) * 100) / 100;
+    const lignesAcompte = construireLignesAcompteDevis({
+      numeroDevis: d.numero,
+      objetDevis: d.objet,
+      pct,
+      lignesDevis: d.lignes,
+      tvaDefautDevis: d.tva_pct,
+      autoliquidationTva: Boolean(d.autoliquidation_tva),
+    });
 
     let numero: string;
     try {
@@ -880,16 +957,9 @@ function DevisContenu() {
         statut: "en_attente",
         echeance: echeance.toISOString().slice(0, 10),
         tva_defaut_pct: d.tva_pct,
+        autoliquidation_tva: Boolean(d.autoliquidation_tva),
         retenue_garantie_pct: d.retenue_garantie_pct ?? 0,
-        lignes: [
-          {
-            designation: `Facture d'acompte (${pct}%) sur le devis n°${d.numero}`,
-            description: d.objet ?? undefined,
-            qte: 1,
-            unite: "forfait",
-            pu_ht: montantHT,
-          },
-        ],
+        lignes: lignesAcompte,
       }),
     });
     const resData = await res.json().catch(() => null);
@@ -1887,6 +1957,70 @@ function DevisContenu() {
                 </div>
               </div>
 
+              <div className="rounded-xl border border-[#27272a] bg-[#27272a]/50 p-3 space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs font-bold uppercase tracking-wide text-amber-300">
+                    Remise commerciale (optionnelle)
+                  </span>
+                  <div className="flex gap-1.5">
+                    {(
+                      [
+                        { id: "aucune", label: "Aucune" },
+                        { id: "pourcentage", label: "% HT" },
+                        { id: "montant_ht", label: "Montant € HT" },
+                      ] as const
+                    ).map((opt) => (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => setRemiseMode(opt.id)}
+                        className={`rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors ${
+                          remiseMode === opt.id
+                            ? "border-amber-500/60 bg-amber-500/20 text-amber-300"
+                            : "border-[#3f3f46] bg-[#18181b] text-gray-300 hover:bg-[#27272a]"
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                {remiseMode !== "aucune" && (
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <div>
+                      <label className="text-3xs font-semibold uppercase text-[#a1a1aa]">
+                        {remiseMode === "pourcentage" ? "Pourcentage (%)" : "Montant HT (€)"}
+                      </label>
+                      <input
+                        type="number"
+                        step="0.01"
+                        min="0.01"
+                        max={remiseMode === "pourcentage" ? 100 : undefined}
+                        value={remiseValeur}
+                        onChange={(e) => setRemiseValeur(e.target.value)}
+                        placeholder={remiseMode === "pourcentage" ? "Ex: 10" : "Ex: 250"}
+                        className="mt-1 w-full rounded-lg border border-[#3f3f46] bg-[#18181b] px-2.5 py-1.5 text-xs text-white focus:border-amber-500 focus:outline-none"
+                      />
+                    </div>
+                    <div className="sm:col-span-2">
+                      <label className="text-3xs font-semibold uppercase text-[#a1a1aa]">
+                        Libellé sur le devis / facture
+                      </label>
+                      <input
+                        type="text"
+                        value={remiseLibelle}
+                        onChange={(e) => setRemiseLibelle(e.target.value)}
+                        placeholder="Ex: Remise commerciale exceptionnelle"
+                        className="mt-1 w-full rounded-lg border border-[#3f3f46] bg-[#18181b] px-2.5 py-1.5 text-xs text-white focus:border-amber-500 focus:outline-none"
+                      />
+                    </div>
+                  </div>
+                )}
+                {remiseMode !== "aucune" && !resultatRemise.ok && (
+                  <p className="text-xs text-red-400">{resultatRemise.erreur}</p>
+                )}
+              </div>
+
               <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 px-3 py-2.5 space-y-1.5 sm:px-4 sm:py-4">
                 <div className="flex items-center justify-between">
                   <span className="text-xs sm:text-3xs font-semibold uppercase tracking-wide text-gray-400">Coût matière</span>
@@ -1903,10 +2037,27 @@ function DevisContenu() {
                   </span>
                 </div>
                 <div className="h-px bg-white/10/60" />
-                <div className="flex items-center justify-between">
-                  <span className="text-sm sm:text-sm font-bold uppercase text-gray-100">Total HT</span>
-                  <span className="text-lg sm:text-base font-black font-mono text-white">{fmtEuro(totalHT)}</span>
-                </div>
+                {resumeRemiseApercu.aRemise ? (
+                  <>
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-semibold uppercase text-gray-400">Sous-total HT</span>
+                      <span className="text-sm font-mono text-gray-200">{fmtEuro(resumeRemiseApercu.sousTotalHt)}</span>
+                    </div>
+                    <div className="flex items-center justify-between text-amber-300">
+                      <span className="text-xs font-semibold uppercase">{resumeRemiseApercu.libelle}</span>
+                      <span className="text-sm font-mono">- {fmtEuro(resumeRemiseApercu.totalRemiseHt)}</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm font-bold uppercase text-gray-100">Total HT remisé</span>
+                      <span className="text-lg sm:text-base font-black font-mono text-white">{fmtEuro(totalHT)}</span>
+                    </div>
+                  </>
+                ) : (
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm sm:text-sm font-bold uppercase text-gray-100">Total HT</span>
+                    <span className="text-lg sm:text-base font-black font-mono text-white">{fmtEuro(totalHT)}</span>
+                  </div>
+                )}
                 {profilRevenu !== 'aucun' && (
                   (() => {
                     const terrain = chantiersClient.find((c) => c.id === chantierId);

@@ -6,6 +6,8 @@ import { Entreprise } from "@/types/entreprise";
 import Image from "next/image";
 import { fmtEuro } from "@/lib/financeCalculs";
 import { calculerRetenueFacture } from "@/lib/retenueCalculs";
+import { extraireDetailsAvoirDepuisObjet } from "@/lib/avoirCalculs";
+import { extraireResumeRemise } from "@/lib/remiseCalculs";
 
 export type { Entreprise };
 
@@ -17,6 +19,7 @@ type Ligne = {
   pu_ht: number;
   tva_pct?: number | null;
   a_chiffrer?: boolean;
+  type_ligne?: "standard" | "frais_deplacement" | "remise" | null;
 };
 
 export type Client = {
@@ -57,6 +60,9 @@ export type DocumentData = {
   siren_client?: string | null;
   total_regle_ttc?: number | null;
   reste_a_encaisser_ttc?: number | null;
+  facture_origine_numero?: string | null;
+  facture_origine_date?: string | null;
+  motif_avoir?: string | null;
 };
 
 // LOT 2C — la fonction `euros()` locale est supprimee au profit de fmtEuro().
@@ -85,6 +91,7 @@ export default function DocumentPDF({
   });
   const totalHT = calculsFiscaux.total_ht;
   const totalTTC = calculsFiscaux.total_ttc;
+  const resumeRemise = extraireResumeRemise(doc.lignes);
   const montantRetenueTtc =
     doc.montant_retenue_ttc !== undefined && doc.montant_retenue_ttc !== null
       ? doc.montant_retenue_ttc
@@ -95,11 +102,18 @@ export default function DocumentPDF({
       : calculsFiscaux.net_a_payer_ttc;
   const acompte = doc.acompte_pct ? totalTTC * (doc.acompte_pct / 100) : null;
 
+  const estAvoir = doc.kind === "facture" && doc.type_facture === "avoir";
+  const detailsAvoirObjet = estAvoir ? extraireDetailsAvoirDepuisObjet(doc.objet) : { reference: null, motif: null };
+  const refFactureOrigine = doc.facture_origine_numero
+    ? `${doc.facture_origine_numero}${doc.facture_origine_date ? ` du ${new Date(doc.facture_origine_date).toLocaleDateString("fr-FR")}` : ""}`
+    : detailsAvoirObjet.reference;
+  const motifAvoirAffiche = doc.motif_avoir || detailsAvoirObjet.motif;
+
   const titre =
     doc.kind === "devis"
       ? "DEVIS"
-      : doc.type_facture === "avoir"
-        ? "AVOIR"
+      : estAvoir
+        ? "FACTURE D'AVOIR"
         : "FACTURE";
   const sirenClientAffiche = doc.siren_client || client.siren_client || null;
   const logoUrl = entreprise.logo_url || "/logo-bna.png";
@@ -206,6 +220,24 @@ export default function DocumentPDF({
           </div>
         </div>
 
+        {/* Référence facture d'origine et motif (pour les factures d'avoir) */}
+        {estAvoir && (refFactureOrigine || motifAvoirAffiche) && (
+          <div className="rounded-xl border border-amber-300 bg-amber-50/70 p-3 text-xs space-y-1">
+            {refFactureOrigine && (
+              <p className="text-slate-800">
+                <span className="font-bold uppercase tracking-wide text-amber-800 text-[10px]">Référence facture d&apos;origine : </span>
+                <span className="font-semibold">{refFactureOrigine}</span>
+              </p>
+            )}
+            {motifAvoirAffiche && (
+              <p className="text-slate-700">
+                <span className="font-bold uppercase tracking-wide text-amber-800 text-[10px]">Motif de l&apos;avoir : </span>
+                <span>{motifAvoirAffiche}</span>
+              </p>
+            )}
+          </div>
+        )}
+
         {/* Détails du chantier */}
         {(doc.adresse_chantier || doc.type_travaux) && (
           <div className="grid grid-cols-2 gap-4 rounded-xl border border-slate-300 bg-slate-50/60 p-3 text-xs">
@@ -243,28 +275,63 @@ export default function DocumentPDF({
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-200">
-            {doc.lignes.map((l, i) => (
-              <tr key={i} className="hover:bg-slate-50/50 break-inside-avoid">
-                <td className="p-2">
-                  <p className="font-semibold text-slate-900">{l.designation}</p>
-                  {l.description && <p className="text-[11px] text-slate-500 mt-0.5 whitespace-pre-wrap leading-relaxed">{l.description}</p>}
-                </td>
-                <td className="p-2 text-right text-slate-700">{l.qte}</td>
-                <td className="p-2 text-right text-slate-700">{l.unite}</td>
-                <td className="p-2 text-right text-slate-700">{fmtEuro(l.pu_ht)}</td>
-                <td className="p-2 text-right font-bold text-slate-900">{fmtEuro(l.qte * l.pu_ht)}</td>
-              </tr>
-            ))}
+            {doc.lignes.map((l, i) => {
+              const estRemise = l.type_ligne === "remise";
+              return (
+                <tr
+                  key={i}
+                  className={`break-inside-avoid ${
+                    estRemise ? "bg-amber-50/70" : "hover:bg-slate-50/50"
+                  }`}
+                >
+                  <td className="p-2">
+                    <p className={`font-semibold ${estRemise ? "text-amber-800" : "text-slate-900"}`}>
+                      {l.designation}
+                    </p>
+                    {l.description && (
+                      <p className="text-[11px] text-slate-500 mt-0.5 whitespace-pre-wrap leading-relaxed">
+                        {l.description}
+                      </p>
+                    )}
+                  </td>
+                  <td className="p-2 text-right text-slate-700">{l.qte}</td>
+                  <td className="p-2 text-right text-slate-700">{l.unite}</td>
+                  <td className={`p-2 text-right ${estRemise ? "text-amber-800" : "text-slate-700"}`}>
+                    {fmtEuro(l.pu_ht)}
+                  </td>
+                  <td className={`p-2 text-right font-bold ${estRemise ? "text-amber-900" : "text-slate-900"}`}>
+                    {fmtEuro(l.qte * l.pu_ht)}
+                  </td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
 
         {/* Récapitulatif financier avec TOTAL TTC contrasté */}
         <div className="flex justify-end pt-1">
           <div className="w-72 space-y-1.5 text-xs">
-            <div className="flex justify-between text-slate-700">
-              <span>Total HT</span>
-              <span className="font-semibold">{fmtEuro(totalHT)}</span>
-            </div>
+            {resumeRemise.aRemise ? (
+              <>
+                <div className="flex justify-between text-slate-700">
+                  <span>Sous-total HT</span>
+                  <span className="font-semibold">{fmtEuro(resumeRemise.sousTotalHt)}</span>
+                </div>
+                <div className="flex justify-between text-amber-800 font-semibold">
+                  <span>{resumeRemise.libelle}</span>
+                  <span className="font-mono">-{fmtEuro(resumeRemise.totalRemiseHt)}</span>
+                </div>
+                <div className="flex justify-between text-slate-900 font-bold border-t border-slate-200 pt-1">
+                  <span>Total HT remisé</span>
+                  <span>{fmtEuro(totalHT)}</span>
+                </div>
+              </>
+            ) : (
+              <div className="flex justify-between text-slate-700">
+                <span>Total HT</span>
+                <span className="font-semibold">{fmtEuro(totalHT)}</span>
+              </div>
+            )}
             {calculsFiscaux.tranches.length > 0 ? (
               calculsFiscaux.tranches.map((tranche) => (
                 <div key={tranche.taux_tva} className="flex justify-between text-slate-700">
@@ -297,7 +364,7 @@ export default function DocumentPDF({
                   <span className="font-mono">-{fmtEuro(montantRetenueTtc)}</span>
                 </div>
                 <div className="flex justify-between rounded-xl bg-slate-800 px-3.5 py-2.5 font-black text-sm text-slate-100 shadow-md">
-                  <span className="text-slate-100">NET À PAYER TTC</span>
+                  <span className="text-slate-100">{estAvoir ? "NET À DÉDUIRE TTC" : "NET À PAYER TTC"}</span>
                   <span className="text-amber-400 font-mono font-black text-base">
                     {fmtEuro(netAPayerTtc)}
                   </span>
@@ -305,7 +372,7 @@ export default function DocumentPDF({
               </>
             ) : (
               <div className="flex justify-between rounded-xl bg-slate-800 px-3.5 py-2.5 font-black text-sm text-slate-100 shadow-md">
-                <span className="text-slate-100">TOTAL TTC</span>
+                <span className="text-slate-100">{estAvoir ? "NET À DÉDUIRE TTC" : "TOTAL TTC"}</span>
                 <span className="text-amber-400 font-mono font-black text-base">{fmtEuro(totalTTC)}</span>
               </div>
             )}

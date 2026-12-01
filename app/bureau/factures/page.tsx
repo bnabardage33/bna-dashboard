@@ -21,6 +21,12 @@ import {
   calculerSoldeRestantDu,
 } from "@/lib/retenueCalculs";
 import {
+  type ModeAvoir,
+  calculerResteADevoirFacture,
+  construireLignesAvoir,
+  extraireDetailsAvoirDepuisObjet,
+} from "@/lib/avoirCalculs";
+import {
   METIER_BADGE_CONFIG,
   normaliserMetierCode,
   type MetierCode,
@@ -156,6 +162,14 @@ export default function FacturesPage() {
   const [modePaiement, setModePaiement] = useState("virement");
   const [referenceReglement, setReferenceReglement] = useState("");
   const [enregistrementEnCours, setEnregistrementEnCours] = useState(false);
+
+  const [avoirCible, setAvoirCible] = useState<Facture | null>(null);
+  const [avoirMode, setAvoirMode] = useState<ModeAvoir>("total");
+  const [avoirMontantTtc, setAvoirMontantTtc] = useState("");
+  const [avoirPourcentage, setAvoirPourcentage] = useState("50");
+  const [avoirMotif, setAvoirMotif] = useState("");
+  const [avoirErreur, setAvoirErreur] = useState<string | null>(null);
+  const [avoirEnCours, setAvoirEnCours] = useState(false);
 
   const calculFacture = useMemo(() => {
     return calculerRetenueFacture({
@@ -425,57 +439,110 @@ export default function FacturesPage() {
     fetchTout();
   }
 
-  async function emettreAvoir(f: Facture) {
-    if (
-      !confirm(
-        `Émettre un avoir comptable d'annulation pour la facture ${f.numero} ?\nLa facture initiale passera automatiquement au statut « Annulée ».`
-      )
-    ) {
+  function getResteADevoirPourFacture(f: Facture): number {
+    const avoirsLies = factures.filter(
+      (x) => x.facture_origine_id === f.id && x.type_facture === "avoir"
+    );
+    return calculerResteADevoirFacture(
+      Number(f.net_a_payer_ttc ?? 0),
+      reglementsParFacture[f.id] || [],
+      avoirsLies
+    );
+  }
+
+  function ouvrirModalAvoir(f: Facture) {
+    const reste = getResteADevoirPourFacture(f);
+    if (reste <= 0) {
+      alert(
+        `La facture ${f.numero} est déjà soldée ou intégralement couverte par des avoirs.`
+      );
       return;
     }
+    setAvoirCible(f);
+    setAvoirMode("total");
+    setAvoirMontantTtc(reste.toFixed(2));
+    setAvoirPourcentage("50");
+    setAvoirMotif("");
+    setAvoirErreur(null);
+  }
 
-    let numeroAvoir: string;
-    try {
-      numeroAvoir = await prochainNumeroAvoir();
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : "Erreur de numérotation AVO";
-      alert("Impossible de générer le numéro d'avoir : " + msg);
-      return;
-    }
+  async function soumettreAvoir(e: React.FormEvent) {
+    e.preventDefault();
+    if (!avoirCible) return;
+    setAvoirErreur(null);
 
-    const lignesAvoir = f.lignes.map((l) => ({
-      ...l,
-      pu_ht: -Math.abs(l.pu_ht),
-    }));
+    const resteADevoir = getResteADevoirPourFacture(avoirCible);
+    const montantSaisi = Number(avoirMontantTtc.replace(",", "."));
+    const pctSaisi = Number(avoirPourcentage.replace(",", "."));
 
-    const res = await fetch("/api/factures", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        numero: numeroAvoir,
-        devis_id: f.devis_id,
-        facture_origine_id: f.id,
-        client_id: f.client_id,
-        chantier_id: f.chantier_id ?? null,
-        objet: `Avoir sur facture ${f.numero}${f.objet ? ` — ${f.objet}` : ""}`,
-        adresse_chantier: f.adresse_chantier,
-        type_travaux: f.type_travaux,
-        type_facture: "avoir",
-        statut: "emise",
-        tva_defaut_pct: f.autoliquidation_tva ? 0 : f.tva_pct,
-        autoliquidation_tva: Boolean(f.autoliquidation_tva),
-        siren_client: f.siren_client || null,
-        retenue_garantie_pct: f.retenue_garantie_pct || 0,
-        lignes: lignesAvoir,
-      }),
+    const resultatConstruction = construireLignesAvoir({
+      factureOrigine: {
+        id: avoirCible.id,
+        numero: avoirCible.numero,
+        date_emission: avoirCible.date_emission,
+        objet: avoirCible.objet,
+        tva_pct: avoirCible.tva_pct,
+        autoliquidation_tva: avoirCible.autoliquidation_tva,
+        lignes: avoirCible.lignes,
+        net_a_payer_ttc: Number(avoirCible.net_a_payer_ttc ?? 0),
+      },
+      mode: avoirMode,
+      montantTtc: Number.isFinite(montantSaisi) ? montantSaisi : undefined,
+      pourcentage: Number.isFinite(pctSaisi) ? pctSaisi : undefined,
+      motif: avoirMotif,
+      resteADevoirTtc: resteADevoir,
     });
 
-    const json = await res.json().catch(() => null);
-    if (!res.ok || !json?.ok) {
-      alert("Erreur lors de l'émission de l'avoir : " + (json?.error || "Erreur serveur"));
+    if (!resultatConstruction.ok) {
+      setAvoirErreur(resultatConstruction.erreur);
       return;
     }
-    fetchTout();
+
+    setAvoirEnCours(true);
+    try {
+      let numeroAvoir: string;
+      try {
+        numeroAvoir = await prochainNumeroAvoir();
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : "Erreur de numérotation AVO";
+        setAvoirErreur("Impossible de générer le numéro d'avoir : " + msg);
+        return;
+      }
+
+      const res = await fetch("/api/factures", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          numero: numeroAvoir,
+          devis_id: avoirCible.devis_id,
+          facture_origine_id: avoirCible.id,
+          client_id: avoirCible.client_id,
+          chantier_id: avoirCible.chantier_id ?? null,
+          objet: resultatConstruction.objetFormate,
+          adresse_chantier: avoirCible.adresse_chantier,
+          type_travaux: avoirCible.type_travaux,
+          type_facture: "avoir",
+          statut: "emise",
+          annulation_totale: avoirMode === "total",
+          tva_defaut_pct: avoirCible.autoliquidation_tva ? 0 : avoirCible.tva_pct,
+          autoliquidation_tva: Boolean(avoirCible.autoliquidation_tva),
+          siren_client: avoirCible.siren_client || null,
+          retenue_garantie_pct: avoirCible.retenue_garantie_pct || 0,
+          lignes: resultatConstruction.lignes,
+        }),
+      });
+
+      const json = await res.json().catch(() => null);
+      if (!res.ok || !json?.ok) {
+        setAvoirErreur("Erreur lors de l'émission de l'avoir : " + (json?.error || "Erreur serveur"));
+        return;
+      }
+
+      setAvoirCible(null);
+      fetchTout();
+    } finally {
+      setAvoirEnCours(false);
+    }
   }
 
   function ouvrirModalReglement(f: Facture) {
@@ -730,9 +797,9 @@ export default function FacturesPage() {
                     )}
                     {f.statut !== "brouillon" && f.statut !== "annulee" && f.type_facture !== "avoir" && (
                       <button
-                        onClick={() => emettreAvoir(f)}
+                        onClick={() => ouvrirModalAvoir(f)}
                         className="rounded-xl border border-amber-500/40 bg-amber-500/10 px-2.5 py-1.5 text-xs font-semibold text-amber-300 hover:bg-amber-500/20 transition-colors"
-                        title="Émettre un avoir d'annulation (conformité comptable)"
+                        title="Émettre un avoir total ou partiel (conformité comptable)"
                       >
                         ↩️ Émettre un avoir
                       </button>
@@ -1208,6 +1275,154 @@ export default function FacturesPage() {
         </div>
       )}
 
+      {avoirCible && (
+        <div
+          className="fixed inset-0 z-[210] flex items-center justify-center bg-black/75 p-4"
+          onClick={() => !avoirEnCours && setAvoirCible(null)}
+        >
+          <form
+            onSubmit={soumettreAvoir}
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-lg rounded-2xl border border-[#27272a] bg-[#18181b] shadow-2xl"
+          >
+            <div className="flex items-center justify-between border-b border-[#27272a] p-4">
+              <div>
+                <h2 className="text-sm font-bold text-white">
+                  Émettre un avoir — {avoirCible.numero}
+                </h2>
+                <p className="text-xs text-[#a1a1aa]">
+                  Facture du {new Date(avoirCible.date_emission).toLocaleDateString("fr-FR")} · Reste à devoir :{" "}
+                  <span className="font-semibold text-amber-300">
+                    {fmtEuro(getResteADevoirPourFacture(avoirCible))}
+                  </span>
+                </p>
+              </div>
+              <button
+                type="button"
+                disabled={avoirEnCours}
+                onClick={() => setAvoirCible(null)}
+                className="rounded-lg px-2 py-1 text-xs text-[#a1a1aa] hover:bg-[#27272a]"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="space-y-4 p-4">
+              <div>
+                <label className="text-3xs font-semibold uppercase text-[#a1a1aa]">
+                  Type d&apos;avoir
+                </label>
+                <div className="mt-1.5 grid grid-cols-3 gap-2">
+                  {(
+                    [
+                      { id: "total", label: "Annulation totale" },
+                      { id: "partiel_montant", label: "Partiel (€ TTC)" },
+                      { id: "partiel_pourcentage", label: "Partiel (%)" },
+                    ] as const
+                  ).map((opt) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => {
+                        setAvoirMode(opt.id);
+                        setAvoirErreur(null);
+                      }}
+                      className={`rounded-xl border px-2.5 py-2 text-xs font-semibold transition-colors ${
+                        avoirMode === opt.id
+                          ? "border-amber-500/60 bg-amber-500/15 text-amber-300"
+                          : "border-[#3f3f46] bg-[#27272a] text-gray-300 hover:bg-[#3f3f46]/40"
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
+                {avoirMode === "total" && (
+                  <p className="mt-1.5 text-xs text-amber-300/90">
+                    La facture initiale passera automatiquement au statut « Annulée ».
+                  </p>
+                )}
+              </div>
+
+              {avoirMode === "partiel_montant" && (
+                <div>
+                  <label className="text-3xs font-semibold uppercase text-[#a1a1aa]">
+                    Montant de l&apos;avoir TTC (€) — max{" "}
+                    {fmtEuro(getResteADevoirPourFacture(avoirCible))}
+                  </label>
+                  <input
+                    type="number"
+                    step="0.01"
+                    min="0.01"
+                    max={getResteADevoirPourFacture(avoirCible)}
+                    required
+                    value={avoirMontantTtc}
+                    onChange={(e) => setAvoirMontantTtc(e.target.value)}
+                    className="mt-1 w-full rounded-xl border border-[#3f3f46] bg-[#27272a] px-3 py-2 text-xs text-white focus:border-amber-500 focus:outline-none"
+                  />
+                </div>
+              )}
+
+              {avoirMode === "partiel_pourcentage" && (
+                <div>
+                  <label className="text-3xs font-semibold uppercase text-[#a1a1aa]">
+                    Pourcentage de la facture (%)
+                  </label>
+                  <input
+                    type="number"
+                    step="0.1"
+                    min="0.1"
+                    max="100"
+                    required
+                    value={avoirPourcentage}
+                    onChange={(e) => setAvoirPourcentage(e.target.value)}
+                    className="mt-1 w-full rounded-xl border border-[#3f3f46] bg-[#27272a] px-3 py-2 text-xs text-white focus:border-amber-500 focus:outline-none"
+                  />
+                </div>
+              )}
+
+              <div>
+                <label className="text-3xs font-semibold uppercase text-[#a1a1aa]">
+                  Motif de l&apos;avoir (obligatoire)
+                </label>
+                <textarea
+                  rows={2}
+                  required
+                  value={avoirMotif}
+                  onChange={(e) => setAvoirMotif(e.target.value)}
+                  placeholder="Ex: Remise commerciale suite à retard de livraison, erreur de facturation..."
+                  className="mt-1 w-full rounded-xl border border-[#3f3f46] bg-[#27272a] px-3 py-2 text-xs text-white placeholder:text-[#a1a1aa] focus:border-amber-500 focus:outline-none"
+                />
+              </div>
+
+              {avoirErreur && (
+                <div className="rounded-xl border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs text-red-300">
+                  {avoirErreur}
+                </div>
+              )}
+            </div>
+
+            <div className="flex justify-end gap-2 border-t border-[#27272a] p-4">
+              <button
+                type="button"
+                disabled={avoirEnCours}
+                onClick={() => setAvoirCible(null)}
+                className="rounded-xl border border-[#3f3f46] bg-[#27272a] px-4 py-2 text-xs font-semibold text-gray-300"
+              >
+                Annuler
+              </button>
+              <button
+                type="submit"
+                disabled={avoirEnCours}
+                className="rounded-xl bg-amber-600 px-4 py-2 text-xs font-bold text-white hover:bg-amber-500 disabled:opacity-50"
+              >
+                {avoirEnCours ? "Émission en cours..." : "Émettre l'avoir"}
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+
       {apercu && entreprise && (
         <div
           className="fixed inset-0 z-[210] pt-48 overflow-y-auto bg-black/70 p-4"
@@ -1235,33 +1450,45 @@ export default function FacturesPage() {
               </button>
             </div>
             <DocumentPDF
-              doc={{
-                kind: "facture",
-                numero: apercu.numero,
-                statut: apercu.statut,
-                date_emission: apercu.date_emission,
-                echeance: apercu.echeance,
-                objet: apercu.objet,
-                adresse_chantier: apercu.adresse_chantier,
-                type_travaux: apercu.type_travaux,
-                lignes: apercu.lignes,
-                tva_pct: apercu.tva_pct,
-                type_facture: apercu.type_facture,
-                autoliquidation_tva: apercu.autoliquidation_tva,
-                siren_client: apercu.siren_client,
-                retenue_garantie_pct: apercu.retenue_garantie_pct,
-                montant_retenue_ht: apercu.montant_retenue_ht,
-                montant_retenue_ttc: apercu.montant_retenue_ttc,
-                net_a_payer_ttc: apercu.net_a_payer_ttc,
-                total_regle_ttc: calculerSoldeRestantDu(
-                  apercu.net_a_payer_ttc ?? 0,
-                  reglementsParFacture[apercu.id] || []
-                ).total_regle_ttc,
-                reste_a_encaisser_ttc: calculerSoldeRestantDu(
-                  apercu.net_a_payer_ttc ?? 0,
-                  reglementsParFacture[apercu.id] || []
-                ).reste_a_encaisser_ttc,
-              }}
+              doc={(() => {
+                const origine = apercu.facture_origine_id
+                  ? factures.find((x) => x.id === apercu.facture_origine_id)
+                  : undefined;
+                const detailsAvoir =
+                  apercu.type_facture === "avoir"
+                    ? extraireDetailsAvoirDepuisObjet(apercu.objet)
+                    : { reference: null, motif: null };
+                return {
+                  kind: "facture" as const,
+                  numero: apercu.numero,
+                  statut: apercu.statut,
+                  date_emission: apercu.date_emission,
+                  echeance: apercu.echeance,
+                  objet: apercu.objet,
+                  adresse_chantier: apercu.adresse_chantier,
+                  type_travaux: apercu.type_travaux,
+                  lignes: apercu.lignes,
+                  tva_pct: apercu.tva_pct,
+                  type_facture: apercu.type_facture,
+                  facture_origine_numero: origine?.numero ?? null,
+                  facture_origine_date: origine?.date_emission ?? null,
+                  motif_avoir: detailsAvoir.motif,
+                  autoliquidation_tva: apercu.autoliquidation_tva,
+                  siren_client: apercu.siren_client,
+                  retenue_garantie_pct: apercu.retenue_garantie_pct,
+                  montant_retenue_ht: apercu.montant_retenue_ht,
+                  montant_retenue_ttc: apercu.montant_retenue_ttc,
+                  net_a_payer_ttc: apercu.net_a_payer_ttc,
+                  total_regle_ttc: calculerSoldeRestantDu(
+                    apercu.net_a_payer_ttc ?? 0,
+                    reglementsParFacture[apercu.id] || []
+                  ).total_regle_ttc,
+                  reste_a_encaisser_ttc: calculerSoldeRestantDu(
+                    apercu.net_a_payer_ttc ?? 0,
+                    reglementsParFacture[apercu.id] || []
+                  ).reste_a_encaisser_ttc,
+                };
+              })()}
               entreprise={entreprise}
               client={
                 apercu.clients ?? {

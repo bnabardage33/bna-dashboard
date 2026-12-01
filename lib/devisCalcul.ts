@@ -27,7 +27,9 @@ export type LigneDevis = {
   // Chaque ligne issue d'une zone conserve l'identifiant zone.id ; les lignes
   // issues de zones différentes ne sont jamais fusionnées silencieusement.
   zone_id?: string | null;
-  type_ligne?: "standard" | "frais_deplacement" | null;
+  type_ligne?: "standard" | "frais_deplacement" | "remise" | null;
+  remise_mode?: "pourcentage" | "montant_ht" | null;
+  remise_valeur?: number | null;
 };
 
 export type CalculsDevis = {
@@ -57,13 +59,13 @@ export function arrondir(n: number): number {
  *    a_chiffrer false) — fonctionnalité existante préservée, le patron reste la source.
  */
 export function estLigneChiffrable(l: LigneDevis): boolean {
-  return (
-    !l.a_chiffrer &&
-    typeof l.qte === "number" &&
-    l.qte > 0 &&
-    typeof l.pu_ht === "number" &&
-    l.pu_ht > 0
-  );
+  if (l.a_chiffrer) return false;
+  if (typeof l.qte !== "number" || !Number.isFinite(l.qte) || l.qte <= 0) return false;
+  if (typeof l.pu_ht !== "number" || !Number.isFinite(l.pu_ht)) return false;
+  if (l.type_ligne === "remise") {
+    return l.pu_ht < 0;
+  }
+  return l.pu_ht > 0;
 }
 
 export function montantLigne(l: LigneDevis): number {
@@ -71,7 +73,7 @@ export function montantLigne(l: LigneDevis): number {
 }
 
 export function coutLigne(l: LigneDevis): number {
-  if (!estLigneChiffrable(l)) return 0;
+  if (!estLigneChiffrable(l) || l.type_ligne === "remise") return 0;
   const revient = typeof l.pu_revient === "number" ? l.pu_revient : 0;
   return arrondir(l.qte! * revient);
 }
@@ -102,11 +104,12 @@ export function calculerDevis(lignes: LigneDevis[]): CalculsDevis {
     }
   }
 
-  const marge_ht = arrondir(total_ht - cout_matiere_ht - cout_main_oeuvre_ht);
-  const marge_pct = total_ht > 0 ? arrondir((marge_ht / total_ht) * 100) : 0;
+  const total_ht_securise = Math.max(0, total_ht);
+  const marge_ht = arrondir(total_ht_securise - cout_matiere_ht - cout_main_oeuvre_ht);
+  const marge_pct = total_ht_securise > 0 ? arrondir((marge_ht / total_ht_securise) * 100) : 0;
 
   return {
-    total_ht,
+    total_ht: total_ht_securise,
     cout_matiere_ht,
     cout_main_oeuvre_ht,
     marge_ht,

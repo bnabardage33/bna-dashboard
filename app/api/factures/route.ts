@@ -6,6 +6,8 @@ import {
   calculerRetenueFacture,
   type LigneFacturation,
 } from "@/lib/retenueCalculs";
+import { calculerResteADevoirFacture } from "@/lib/avoirCalculs";
+import { fmtEuro } from "@/lib/financeCalculs";
 import type { TablesInsert, Json } from "@/types/supabase";
 
 export const dynamic = "force-dynamic";
@@ -217,10 +219,22 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: false, error: msg }, { status: 400 });
     }
 
+    if (typeFacture !== "avoir" && calcul.total_ht < -0.01) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error: "Le total HT de la facture ne peut pas être négatif (vérifiez la remise ou les déductions).",
+        },
+        { status: 400 }
+      );
+    }
+
+    const annulationTotale = body.annulation_totale !== false;
+
     if (factureOrigineId) {
       const { data: factureOrigine } = await supabaseAdmin
         .from("factures")
-        .select("id")
+        .select("id, net_a_payer_ttc")
         .eq("id", factureOrigineId)
         .eq("entreprise_id", tenant.entrepriseId)
         .maybeSingle();
@@ -230,6 +244,38 @@ export async function POST(req: NextRequest) {
           { ok: false, error: "Facture d'origine introuvable pour votre entreprise." },
           { status: 404 }
         );
+      }
+
+      if (typeFacture === "avoir") {
+        const [{ data: regsOrigine }, { data: avoirsOrigine }] = await Promise.all([
+          supabaseAdmin
+            .from("reglements_factures")
+            .select("montant_ttc")
+            .eq("facture_id", factureOrigineId)
+            .eq("entreprise_id", tenant.entrepriseId),
+          supabaseAdmin
+            .from("factures")
+            .select("net_a_payer_ttc, statut")
+            .eq("facture_origine_id", factureOrigineId)
+            .eq("type_facture", "avoir")
+            .eq("entreprise_id", tenant.entrepriseId),
+        ]);
+
+        const resteADevoir = calculerResteADevoirFacture(
+          Number(factureOrigine.net_a_payer_ttc ?? 0),
+          (regsOrigine ?? []) as Array<{ montant_ttc: number }>,
+          (avoirsOrigine ?? []) as Array<{ net_a_payer_ttc?: number | null; statut?: string }>
+        );
+
+        if (Math.abs(calcul.net_a_payer_ttc) > resteADevoir + 0.02) {
+          return NextResponse.json(
+            {
+              ok: false,
+              error: `Le montant de l'avoir (${fmtEuro(Math.abs(calcul.net_a_payer_ttc))}) dépasse le reste à devoir (${fmtEuro(resteADevoir)}).`,
+            },
+            { status: 400 }
+          );
+        }
       }
     }
 
@@ -292,8 +338,8 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Conformité comptable : l'émission d'un avoir passe la facture d'origine en 'annulee'
-    if (typeFacture === "avoir" && factureOrigineId) {
+    // Conformité comptable : l'annulation totale par avoir passe la facture d'origine en 'annulee'
+    if (typeFacture === "avoir" && factureOrigineId && annulationTotale) {
       await supabaseAdmin
         .from("factures")
         .update({ statut: "annulee" })
