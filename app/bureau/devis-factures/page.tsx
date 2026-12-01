@@ -45,6 +45,10 @@ import {
   construireLignesAcompteDevis,
 } from "@/lib/remiseCalculs";
 import {
+  calculerRetenueFacture,
+  type LigneFacturation,
+} from "@/lib/retenueCalculs";
+import {
   calculerTerrasse,
   convertirChiffrageTerrasseEnLignesDevis,
 } from "@/lib/terrasse/calculs";
@@ -237,6 +241,7 @@ function DevisContenu() {
   const [remiseMode, setRemiseMode] = useState<ModeRemise>("aucune");
   const [remiseValeur, setRemiseValeur] = useState("");
   const [remiseLibelle, setRemiseLibelle] = useState("Remise commerciale");
+  const [devisEnEditionId, setDevisEnEditionId] = useState<string | null>(null);
   const [profilRevenu, setProfilRevenu] = useState<ProfilRevenu>("aucun");
   const [promptIA, setPromptIA] = useState("");
   const [surfacePonctuelle, setSurfacePonctuelle] = useState("");
@@ -700,6 +705,88 @@ function DevisContenu() {
   const apercuCalculs = calculerDevis(lignesAvecRemise);
   const resumeRemiseApercu = extraireResumeRemise(lignesAvecRemise);
   const totalHT = apercuCalculs.total_ht;
+  const calculsFiscauxApercu = useMemo(
+    () =>
+      calculerRetenueFacture({
+        lignes: lignesAvecRemise as LigneFacturation[],
+        retenue_garantie_pct: retenueGarantie,
+        tva_defaut_pct: autoliquidationTva ? 0 : tva,
+        autoliquidation_tva: autoliquidationTva,
+      }),
+    [lignesAvecRemise, retenueGarantie, tva, autoliquidationTva]
+  );
+
+  function reinitialiserFormulaireDevis() {
+    setDevisEnEditionId(null);
+    setClientId("");
+    setChantierId("");
+    setChantiersClient([]);
+    setObjet("");
+    setAdresseChantier("");
+    setTypeTravaux("");
+    setValidite(90);
+    setDelai(15);
+    setAcompte(30);
+    setTva(10);
+    setAutoliquidationTva(false);
+    setSirenClient("");
+    setLignes([{ ...LIGNE_VIDE }]);
+    setRemiseMode("aucune");
+    setRemiseValeur("");
+    setRemiseLibelle("Remise commerciale");
+    setSurfacePonctuelle("");
+    setRetenueGarantie(0);
+    setProfilRevenu("aucun");
+  }
+
+  function ouvrirCreationDevis() {
+    reinitialiserFormulaireDevis();
+    setModalOuvert(true);
+  }
+
+  async function chargerFormulaireDepuisDevis(d: Devis, editionId: string | null) {
+    setDevisEnEditionId(editionId);
+    setClientId(d.client_id);
+    setChantierId(d.chantier_id ?? "");
+    if (d.client_id) {
+      const { data } = await supabase
+        .from("chantiers")
+        .select("id, nom, code_acces, adresse_chantier, surface_m2")
+        .eq("client_id", d.client_id)
+        .order("created_at", { ascending: false });
+      if (data) setChantiersClient(data);
+    } else {
+      setChantiersClient([]);
+    }
+    setObjet(editionId ? (d.objet ?? "") : `${d.objet ? `${d.objet} (copie)` : `Copie ${d.numero}`}`);
+    setAdresseChantier(d.adresse_chantier ?? "");
+    setTypeTravaux(d.type_travaux ?? "");
+    setValidite(d.validite_jours ?? 90);
+    setDelai(d.delai_jours ?? 15);
+    setAcompte(d.acompte_pct ?? 30);
+    setRetenueGarantie(Number(d.retenue_garantie_pct ?? 0));
+    const auto = Boolean(d.autoliquidation_tva);
+    setAutoliquidationTva(auto);
+    setTva(auto ? 0 : d.tva_pct);
+    setSirenClient(d.siren_client ?? "");
+    setSurfacePonctuelle(d.surface_m2 ? String(d.surface_m2) : "");
+
+    const lignesNonRemise = (d.lignes || []).filter((l) => l.type_ligne !== "remise");
+    setLignes(lignesNonRemise.length > 0 ? lignesNonRemise : [{ ...LIGNE_VIDE }]);
+
+    const resume = extraireResumeRemise(d.lignes || []);
+    if (resume.aRemise) {
+      setRemiseMode(resume.mode === "aucune" ? "montant_ht" : resume.mode);
+      setRemiseValeur(resume.valeur > 0 ? String(resume.valeur) : String(resume.totalRemiseHt));
+      setRemiseLibelle(resume.libelle);
+    } else {
+      setRemiseMode("aucune");
+      setRemiseValeur("");
+      setRemiseLibelle("Remise commerciale");
+    }
+
+    setModalOuvert(true);
+  }
 
   async function creerDevis(e: React.FormEvent) {
     e.preventDefault();
@@ -710,14 +797,14 @@ function DevisContenu() {
       return;
     }
 
-    let numero: string;
-    try {
-      numero = await prochainNumeroDevis();
-    } catch (err) {
-      // Voir creerDevisViergeIA : on remonte le refus de la RPC au lieu de
-      // fabriquer un numéro, sinon le doublon reste silencieux.
-      alert("Impossible de numéroter le devis : " + (err as Error).message);
-      return;
+    let numero: string | undefined;
+    if (!devisEnEditionId) {
+      try {
+        numero = await prochainNumeroDevis();
+      } catch (err) {
+        alert("Impossible de numéroter le devis : " + (err as Error).message);
+        return;
+      }
     }
 
     // Ligne vierge jamais alimentée → écartée. Les lignes « À CHIFFRER » sont conservées
@@ -731,49 +818,47 @@ function DevisContenu() {
     );
 
     const ponctuelle = parseFloat(surfacePonctuelle.replace(",", "."));
-    const res = await fetch("/api/devis", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        numero,
-        client_id: clientId,
-        chantier_id: chantierId || null,
-        objet: objet || null,
-        adresse_chantier: adresseChantier || null,
-        type_travaux: typeTravaux || null,
-        validite_jours: validite,
-        delai_jours: delai,
-        acompte_pct: acompte,
-        retenue_garantie_pct: retenueGarantie,
-        tva_pct: autoliquidationTva ? 0 : tva,
-        autoliquidation_tva: autoliquidationTva,
-        siren_client: sirenClient.trim() || null,
-        surface_m2: Number.isFinite(ponctuelle) && ponctuelle > 0 ? ponctuelle : null,
-        lignes: lignesNettoyees,
-      }),
-    });
+    const payload = {
+      ...(numero ? { numero } : {}),
+      client_id: clientId,
+      chantier_id: chantierId || null,
+      objet: objet || null,
+      adresse_chantier: adresseChantier || null,
+      type_travaux: typeTravaux || null,
+      validite_jours: validite,
+      delai_jours: delai,
+      acompte_pct: acompte,
+      retenue_garantie_pct: retenueGarantie,
+      tva_pct: autoliquidationTva ? 0 : tva,
+      autoliquidation_tva: autoliquidationTva,
+      siren_client: sirenClient.trim() || null,
+      surface_m2: Number.isFinite(ponctuelle) && ponctuelle > 0 ? ponctuelle : null,
+      lignes: lignesNettoyees,
+    };
+
+    const res = await fetch(
+      devisEnEditionId ? `/api/devis/${devisEnEditionId}` : "/api/devis",
+      {
+        method: devisEnEditionId ? "PATCH" : "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      }
+    );
     const data = await res.json().catch(() => null);
 
     if (!res.ok || data?.error) {
-      alert("Erreur : " + (data?.error || "Erreur serveur lors de la création du devis."));
+      alert(
+        "Erreur : " +
+          (data?.error ||
+            (devisEnEditionId
+              ? "Erreur serveur lors de la mise à jour du devis."
+              : "Erreur serveur lors de la création du devis."))
+      );
       return;
     }
 
     setModalOuvert(false);
-    setClientId("");
-    setChantierId("");
-    setChantiersClient([]);
-    setObjet("");
-    setAdresseChantier("");
-    setTypeTravaux("");
-    setAutoliquidationTva(false);
-    setSirenClient("");
-    setLignes([{ ...LIGNE_VIDE }]);
-    setRemiseMode("aucune");
-    setRemiseValeur("");
-    setRemiseLibelle("Remise commerciale");
-    setSurfacePonctuelle("");
-    setRetenueGarantie(0);
+    reinitialiserFormulaireDevis();
     fetchTout();
   }
 
@@ -1295,12 +1380,28 @@ function DevisContenu() {
                 </div>
 
                 <div className="mt-3.5 flex items-center justify-between border-t border-[#27272a] pt-3">
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <button
                       onClick={() => setApercu(d)}
                       className="rounded-xl border border-slate-600 bg-transparent px-3 py-1.5 text-xs font-semibold text-gray-300 hover:bg-[#18181b] flex items-center gap-1"
                     >
                       👁️ Aperçu PDF
+                    </button>
+                    {d.statut === "brouillon" && (
+                      <button
+                        onClick={() => chargerFormulaireDepuisDevis(d, d.id)}
+                        className="rounded-xl border border-amber-500/40 bg-amber-500/10 px-2.5 py-1.5 text-xs font-semibold text-amber-300 hover:bg-amber-500/20"
+                        title="Modifier ce devis brouillon"
+                      >
+                        ✏️ Modifier
+                      </button>
+                    )}
+                    <button
+                      onClick={() => chargerFormulaireDepuisDevis(d, null)}
+                      className="rounded-xl border border-[#3f3f46] bg-[#27272a] px-2.5 py-1.5 text-xs font-semibold text-gray-300 hover:bg-[#3f3f46]/50"
+                      title="Dupliquer ce devis"
+                    >
+                      📋 Dupliquer
                     </button>
                     {/* Fix #3 : bouton Facturer → ouvre la modale de génération manuelle */}
                     {(d.statut === "accepte" || d.statut === "signe") && (
@@ -1557,7 +1658,7 @@ function DevisContenu() {
 
       {/* FAB (+) */}
       <FloatingActionButton
-        onClick={() => setModalOuvert(true)}
+        onClick={ouvrirCreationDevis}
         aria-label="Créer un devis"
       >
         <span className="text-2xl font-bold leading-none">+</span>
@@ -1575,7 +1676,9 @@ function DevisContenu() {
               className="bg-[#18181b] w-full max-w-2xl h-[90dvh] sm:h-auto sm:max-h-[85vh] flex flex-col overflow-hidden rounded-xl border border-[#27272a] shadow-2xl animate-in fade-in"
             >
             <div className="flex items-center justify-between border-b border-[#27272a] px-4 min-h-[52px] py-2 sm:min-h-0 sm:py-3.5 shrink-0">
-              <h2 className="text-[17px] sm:text-lg font-bold text-white">Nouveau Devis</h2>
+              <h2 className="text-[17px] sm:text-lg font-bold text-white">
+                {devisEnEditionId ? "Modifier le devis" : "Nouveau Devis"}
+              </h2>
               <button
                 type="button"
                 onClick={() => setModalOuvert(false)}
@@ -1805,13 +1908,19 @@ function DevisContenu() {
                         </div>
                       </div>
                     )}
-                    <div className="col-span-3 sm:col-span-4">
-                      <label htmlFor="chp-designation" className="mb-1 block text-3xs font-semibold uppercase tracking-wider text-gray-500 sm:hidden">Désignation</label>
-                      <input id="chp-designation"
+                    <div className="col-span-3 sm:col-span-4 space-y-1">
+                      <label htmlFor={`chp-designation-${i}`} className="mb-1 block text-3xs font-semibold uppercase tracking-wider text-gray-500 sm:hidden">Désignation</label>
+                      <input id={`chp-designation-${i}`}
                         value={l.designation}
                         onChange={(e) => updateLigne(i, { designation: e.target.value })}
                         placeholder="Désignation"
                         className="w-full min-h-[40px] rounded-xl border border-slate-600 bg-transparent px-2.5 py-2 text-sm text-white placeholder:text-[#a1a1aa] sm:min-h-0 sm:rounded-lg sm:py-2 sm:text-xs"
+                      />
+                      <input
+                        value={l.description ?? ""}
+                        onChange={(e) => updateLigne(i, { description: e.target.value })}
+                        placeholder="Description / détail technique (optionnel)"
+                        className="w-full rounded-lg border border-[#27272a] bg-[#27272a]/40 px-2 py-1 text-2xs text-gray-300 placeholder:text-gray-500 focus:border-[#3f3f46] focus:outline-none"
                       />
                       {l.justification && (
                         <p className="mt-1 text-2xs leading-tight text-emerald-300/80 sm:text-2xs" title={`Confiance : ${Math.round((l.confiance ?? 0) * 100)} %`}>
@@ -1820,8 +1929,8 @@ function DevisContenu() {
                       )}
                     </div>
                     <div className="col-span-1 sm:col-span-2">
-                      <label htmlFor="chp-quantite" className="mb-1 block text-3xs font-semibold uppercase tracking-wider text-gray-500 sm:hidden">Quantité</label>
-                      <input id="chp-quantite"
+                      <label htmlFor={`chp-quantite-${i}`} className="mb-1 block text-3xs font-semibold uppercase tracking-wider text-gray-500 sm:hidden">Quantité</label>
+                      <input id={`chp-quantite-${i}`}
                         type="number"
                         value={l.qte ?? ""}
                         onChange={(e) => updateLigne(i, { qte: parseFloat(e.target.value) || 0 })}
@@ -1829,26 +1938,42 @@ function DevisContenu() {
                         className="w-full min-h-[40px] rounded-xl border border-slate-600 bg-transparent px-2.5 py-2 text-sm text-white placeholder:text-[#a1a1aa] sm:min-h-0 sm:rounded-lg sm:py-2 sm:text-xs"
                       />
                     </div>
-                    <div className="col-span-1 sm:col-span-2">
-                      <label htmlFor="chp-unite" className="mb-1 block text-3xs font-semibold uppercase tracking-wider text-gray-500 sm:hidden">Unité</label>
-                      <input id="chp-unite"
+                    <div className="col-span-1 sm:col-span-1">
+                      <label htmlFor={`chp-unite-${i}`} className="mb-1 block text-3xs font-semibold uppercase tracking-wider text-gray-500 sm:hidden">Unité</label>
+                      <input id={`chp-unite-${i}`}
                         value={l.unite}
                         onChange={(e) => updateLigne(i, { unite: e.target.value })}
                         placeholder="Unité"
-                        className="w-full min-h-[40px] rounded-xl border border-slate-600 bg-transparent px-2.5 py-2 text-sm text-white placeholder:text-[#a1a1aa] sm:min-h-0 sm:rounded-lg sm:py-2 sm:text-xs"
+                        className="w-full min-h-[40px] rounded-xl border border-slate-600 bg-transparent px-2 py-2 text-sm text-white placeholder:text-[#a1a1aa] sm:min-h-0 sm:rounded-lg sm:py-2 sm:text-xs"
                       />
                     </div>
-                    <div className="col-span-1 sm:col-span-3">
-                      <label htmlFor="chp-prix-u-ht" className="mb-1 block text-3xs font-semibold uppercase tracking-wider text-gray-500 sm:hidden">Prix u. HT</label>
-                      <input id="chp-prix-u-ht"
+                    <div className="col-span-1 sm:col-span-2">
+                      <label htmlFor={`chp-prix-u-ht-${i}`} className="mb-1 block text-3xs font-semibold uppercase tracking-wider text-gray-500 sm:hidden">Prix u. HT</label>
+                      <input id={`chp-prix-u-ht-${i}`}
                         type="number"
                         value={l.pu_ht ?? ""}
                         onChange={(e) => updateLigne(i, { pu_ht: parseFloat(e.target.value) || 0 })}
                         placeholder="PU HT"
-                        className="w-full min-h-[40px] rounded-xl border border-slate-600 bg-transparent px-2.5 py-2 text-sm text-white placeholder:text-[#a1a1aa] sm:min-h-0 sm:rounded-lg sm:py-2 sm:text-xs"
+                        className="w-full min-h-[40px] rounded-xl border border-slate-600 bg-transparent px-2 py-2 text-sm text-white placeholder:text-[#a1a1aa] sm:min-h-0 sm:rounded-lg sm:py-2 sm:text-xs"
                       />
                     </div>
-                    <div className="col-span-3 flex items-end justify-end sm:col-span-1 sm:items-center sm:justify-center">
+                    <div className="col-span-2 sm:col-span-2">
+                      <label htmlFor={`chp-tva-ligne-${i}`} className="mb-1 block text-3xs font-semibold uppercase tracking-wider text-gray-500 sm:hidden">TVA %</label>
+                      <select
+                        id={`chp-tva-ligne-${i}`}
+                        disabled={autoliquidationTva}
+                        value={autoliquidationTva ? 0 : (l.tva_pct ?? tva)}
+                        onChange={(e) => updateLigne(i, { tva_pct: parseFloat(e.target.value) })}
+                        aria-label="Taux TVA ligne"
+                        className="w-full min-h-[40px] rounded-xl border border-slate-600 bg-[#18181b] px-1.5 py-2 text-xs text-white disabled:opacity-50 sm:min-h-0 sm:rounded-lg sm:py-2"
+                      >
+                        <option value={0}>0 %</option>
+                        <option value={5.5}>5,5 %</option>
+                        <option value={10}>10 %</option>
+                        <option value={20}>20 %</option>
+                      </select>
+                    </div>
+                    <div className="col-span-1 flex items-end justify-end sm:col-span-1 sm:items-center sm:justify-center">
                       <button
                         type="button"
                         onClick={() => supprimerLigne(i)}
@@ -2049,22 +2174,51 @@ function DevisContenu() {
                     </div>
                     <div className="flex items-center justify-between">
                       <span className="text-sm font-bold uppercase text-gray-100">Total HT remisé</span>
-                      <span className="text-lg sm:text-base font-black font-mono text-white">{fmtEuro(totalHT)}</span>
+                      <span className="text-base font-bold font-mono text-white">{fmtEuro(totalHT)}</span>
                     </div>
                   </>
                 ) : (
                   <div className="flex items-center justify-between">
                     <span className="text-sm sm:text-sm font-bold uppercase text-gray-100">Total HT</span>
-                    <span className="text-lg sm:text-base font-black font-mono text-white">{fmtEuro(totalHT)}</span>
+                    <span className="text-base font-bold font-mono text-white">{fmtEuro(totalHT)}</span>
                   </div>
+                )}
+                {calculsFiscauxApercu.tranches.map((tr) => (
+                  <div key={tr.taux_tva} className="flex items-center justify-between text-gray-300">
+                    <span className="text-xs">
+                      {tr.taux_tva === 0 ? "TVA 0 % (Autoliquidation)" : `TVA ${tr.taux_tva} %`}
+                      {calculsFiscauxApercu.tranches.length > 1 ? ` (sur ${fmtEuro(tr.base_ht)})` : ""}
+                    </span>
+                    <span className="text-xs font-mono">{fmtEuro(tr.montant_tva)}</span>
+                  </div>
+                ))}
+                <div className="h-px bg-white/10/60" />
+                <div className="flex items-center justify-between">
+                  <span className="text-sm font-bold uppercase text-emerald-300">Total TTC</span>
+                  <span className="text-lg sm:text-base font-black font-mono text-emerald-400">
+                    {fmtEuro(calculsFiscauxApercu.total_ttc)}
+                  </span>
+                </div>
+                {calculsFiscauxApercu.montant_retenue_ttc > 0 && (
+                  <>
+                    <div className="flex items-center justify-between text-amber-300">
+                      <span className="text-xs">Retenue de garantie ({calculsFiscauxApercu.retenue_garantie_pct} %)</span>
+                      <span className="text-xs font-mono">-{fmtEuro(calculsFiscauxApercu.montant_retenue_ttc)}</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm font-bold uppercase text-white">Net à payer TTC</span>
+                      <span className="text-base font-black font-mono text-white">
+                        {fmtEuro(calculsFiscauxApercu.net_a_payer_ttc)}
+                      </span>
+                    </div>
+                  </>
                 )}
                 {profilRevenu !== 'aucun' && (
                   (() => {
                     const terrain = chantiersClient.find((c) => c.id === chantierId);
                     const surfaceCalc = parseFloat(surfacePonctuelle) || (terrain && terrain.surface_m2) || 0;
                     const aides = calculerAidesITE(surfaceCalc, profilRevenu, totalHT, extraireCodePostal(adresseChantier));
-                    const totalTTC = totalHT * (1 + tva / 100);
-                    const reste = Math.max(0, totalTTC - aides.totalAides);
+                    const reste = Math.max(0, calculsFiscauxApercu.total_ttc - aides.totalAides);
                     return (
                       <>
                         <div className="flex items-center justify-between text-cyan-300 mt-2">
@@ -2095,7 +2249,7 @@ function DevisContenu() {
                 type="submit"
                 className="flex-1 min-w-[0] sm:flex-none min-h-[44px] sm:min-h-0 rounded-xl bg-red-600 px-3 sm:px-5 py-2 text-sm sm:py-2.5 sm:text-xs font-bold text-white hover:bg-red-700 shadow-md whitespace-nowrap"
               >
-                Enregistrer le Devis
+                {devisEnEditionId ? "Enregistrer les modifications" : "Enregistrer le Devis"}
               </button>
             </div>
           </form>

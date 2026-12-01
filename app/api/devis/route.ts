@@ -1,176 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
 import { resoudreTenant } from "@/lib/tenant";
-import {
-  calculerDevis,
-  creerLigneAChiffrer,
-  typeCoutValide,
-  type CoutType,
-  type LigneDevis,
-} from "@/lib/devisCalcul";
-import { extraireResumeRemise } from "@/lib/remiseCalculs";
+import { calculerDevis } from "@/lib/devisCalcul";
 import { validerTauxRetenue } from "@/lib/retenueCalculs";
-import { resoudrePrixOuvrage, type LignePrixResolue } from "@/lib/catalogue/resoudrePrix";
-
-// Route protégée : NON listée dans PUBLIC_PATHS (lib/supabase/middleware.ts) →
-// le middleware redirige les accès anonymes vers /login. Les données métier
-// (clients, devis) ne transitent jamais par une route publique.
-//
-// But : le calcul officiel (total_ht, coûts, marge) est fait ICI par le serveur
-// et figé dans les colonnes devis. Le navigateur n'a qu'une vue exploratoire.
-
-type LigneBrute = Partial<LigneDevis> & Record<string, unknown>;
-
-function estNombrePositif(v: unknown): v is number {
-  return typeof v === "number" && Number.isFinite(v) && v > 0;
-}
-
-function texte(v: unknown): string {
-  return typeof v === "string" ? v.trim() : "";
-}
-
-/**
- * Normalise une ligne soumise :
- *  - catalogue_id inexistant → ligne « À CHIFFRER » (rejet de référence, pas d'invention).
- *  - catalogue_id valide   → designation / unite / pu_ht ÉCRASÉS par le catalogue
- *    (source de vérité). pu_revient et type_cout sont un snapshot du catalogue.
- *  - qte absente/≤0        → ligne incomplète « À CHIFFRER » (quantité inconnue).
- *  - unite façon pièce     → qte arrondie à l'unité supérieure (cohérent avec l'UI).
- */
-function normaliserLigne(brute: LigneBrute, catalogue: Map<string, CatalogueRow>): LigneDevis {
-  const id = typeof brute.catalogue_id === "string" ? brute.catalogue_id.trim() : "";
-  // Traçabilité par zone (additif) : préservé si fourni par l'IA / le client.
-  const zone_id = texte(brute.zone_id) || null;
-  const type_ligne =
-    brute.type_ligne === "frais_deplacement"
-      ? "frais_deplacement"
-      : brute.type_ligne === "remise"
-        ? "remise"
-        : null;
-  const tvaLigne =
-    typeof brute.tva_pct === "number" && Number.isFinite(brute.tva_pct)
-      ? brute.tva_pct
-      : undefined;
-
-  if (!id) {
-    // Ligne manuelle ou remise commerciale : saisie directe par le patron.
-    if (!brute.a_chiffrer) {
-      const designation = texte(brute.designation);
-      const qte = estNombrePositif(brute.qte) ? (brute.qte as number) : null;
-      const estRemise = type_ligne === "remise";
-      const puValide =
-        typeof brute.pu_ht === "number" &&
-        Number.isFinite(brute.pu_ht) &&
-        (estRemise ? brute.pu_ht < 0 : brute.pu_ht > 0);
-      const pu = puValide ? (brute.pu_ht as number) : null;
-      if (designation && qte !== null && pu !== null) {
-        const remiseMode =
-          brute.remise_mode === "pourcentage" || brute.remise_mode === "montant_ht"
-            ? brute.remise_mode
-            : null;
-        const remiseValeur =
-          typeof brute.remise_valeur === "number" && Number.isFinite(brute.remise_valeur)
-            ? brute.remise_valeur
-            : null;
-        return {
-          catalogue_id: null,
-          designation,
-          description: texte(brute.description) || "",
-          qte,
-          unite: texte(brute.unite) || "forfait",
-          pu_ht: pu,
-          pu_revient: null,
-          type_cout: null,
-          tva_pct: tvaLigne,
-          a_chiffrer: false,
-          zone_id,
-          type_ligne,
-          ...(estRemise ? { remise_mode: remiseMode, remise_valeur: remiseValeur } : {}),
-        };
-      }
-    }
-    return {
-      ...creerLigneAChiffrer(
-        texte(brute.designation) || "À CHIFFRER",
-        texte(brute.description)
-      ),
-      zone_id,
-    };
-  }
-
-  const ouvrage = catalogue.get(id);
-  if (!ouvrage) {
-    return {
-      ...creerLigneAChiffrer(
-        texte(brute.designation) || "À CHIFFRER",
-        texte(brute.description) || `Référence inconnue dans le catalogue : ${id}`
-      ),
-      zone_id,
-    };
-  }
-
-  let qte = typeof brute.qte === "number" && Number.isFinite(brute.qte) ? brute.qte : null;
-  if (qte !== null && qte <= 0) qte = null;
-
-  if (qte === null) {
-    return {
-      ...creerLigneAChiffrer(
-        ouvrage.designation,
-        texte(brute.description) || "Quantité manquante — à compléter."
-      ),
-      zone_id,
-    };
-  }
-
-  if (ouvrage.pu_ht === null || ouvrage.statut_vente === "a_chiffrer") {
-    return {
-      ...creerLigneAChiffrer(
-        ouvrage.designation,
-        texte(brute.description) || ouvrage.description || "Tarif non renseigné — à chiffrer."
-      ),
-      zone_id,
-    };
-  }
-
-  const uniteBas = ouvrage.unite.toLowerCase();
-  if (
-    uniteBas.includes("unit") ||
-    uniteBas.includes("pièce") ||
-    uniteBas.includes("piece") ||
-    uniteBas === "u"
-  ) {
-    qte = Math.ceil(qte);
-  }
-
-  const type_cout: CoutType = typeCoutValide(ouvrage.type_cout)
-    ? (ouvrage.type_cout as CoutType)
-    : "matiere";
-
-  return {
-    catalogue_id: ouvrage.id,
-    designation: ouvrage.designation,
-    description: texte(brute.description) || ouvrage.description || "",
-    qte,
-    unite: ouvrage.unite,
-    pu_ht: ouvrage.pu_ht,
-    pu_revient: ouvrage.pu_revient,
-    type_cout,
-    a_chiffrer: false,
-    zone_id,
-  };
-}
-
-type CatalogueRow = {
-  id: string;
-  designation: string;
-  description: string | null;
-  unite: string;
-  pu_ht: number | null;
-  pu_revient: number | null;
-  type_cout: string | null;
-  statut_vente?: string;
-  statut_cout?: string;
-};
+import { extraireResumeRemise } from "@/lib/remiseCalculs";
+import {
+  chargerCatalogueEntreprise,
+  estNombrePositif,
+  normaliserLigneDevisServeur,
+  texteNettoye,
+  type LigneBruteDevis,
+} from "@/lib/devisServeur";
 
 export async function POST(req: NextRequest) {
   const tenant = await resoudreTenant();
@@ -181,8 +21,8 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Corps de requête invalide." }, { status: 400 });
     }
 
-    const numero = texte(body.numero);
-    const clientId = texte(body.client_id);
+    const numero = texteNettoye(body.numero);
+    const clientId = texteNettoye(body.client_id);
 
     if (!numero) {
       return NextResponse.json({ error: "Numéro de devis manquant." }, { status: 400 });
@@ -201,51 +41,13 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Client introuvable ou non rattaché à votre entreprise." }, { status: 404 });
     }
 
-    const lignesBrutes: LigneBrute[] = Array.isArray(body.lignes) ? body.lignes : [];
+    const lignesBrutes: LigneBruteDevis[] = Array.isArray(body.lignes) ? body.lignes : [];
+    const catalogue = await chargerCatalogueEntreprise(tenant.entrepriseId);
+    const lignes = lignesBrutes.map((l) => normaliserLigneDevisServeur(l, catalogue));
 
-    const { data: catalogueData } = await supabaseAdmin
-      .from("catalogue_ouvrages")
-      .select("id, designation, description, unite, pu_ht, pu_revient, type_cout");
-
-    const { data: surchargesData } = await supabaseAdmin
-      .from("catalogue_ouvrages_prix")
-      .select("ouvrage_id, pu_ht, pu_revient")
-      .eq("entreprise_id", tenant.entrepriseId);
-
-    const surchargesMap = new Map(
-      (surchargesData ?? []).map((s) => [s.ouvrage_id, s])
-    );
-
-    const catalogue = new Map<string, CatalogueRow>(
-      (catalogueData ?? []).map((o) => {
-        const resolu = resoudrePrixOuvrage(
-          { pu_ht: o.pu_ht, pu_revient: o.pu_revient },
-          surchargesMap.get(o.id)
-        );
-        return [
-          o.id,
-          {
-            id: o.id,
-            designation: o.designation,
-            description: o.description,
-            unite: o.unite,
-            pu_ht: resolu.pu_ht,
-            pu_revient: resolu.pu_revient,
-            type_cout: o.type_cout,
-            statut_vente: resolu.statut_vente,
-            statut_cout: resolu.statut_cout,
-          },
-        ];
-      })
-    );
-
-    const lignes = lignesBrutes.map((l) => normaliserLigne(l, catalogue));
-
-    // Surface factuelle : CHANTIER PRIME (source de vérité terrain), sinon métré
-    // ponctuel fourni au devis. Jamais devinée.
     let surface_m2: number | null = null;
     const entreprise_id = tenant.entrepriseId;
-    const chantierId = texte(body.chantier_id);
+    const chantierId = texteNettoye(body.chantier_id);
     if (chantierId) {
       const { data: chantier } = await supabaseAdmin
         .from("chantiers")
@@ -290,7 +92,7 @@ export async function POST(req: NextRequest) {
     const calculs = calculerDevis(lignes);
 
     const autoliquidationTva = Boolean(body.autoliquidation_tva);
-    const sirenClient = texte(body.siren_client) || null;
+    const sirenClient = texteNettoye(body.siren_client) || null;
     const tvaPct = autoliquidationTva
       ? 0
       : typeof body.tva_pct === "number" && Number.isFinite(body.tva_pct)
@@ -302,9 +104,9 @@ export async function POST(req: NextRequest) {
       client_id: clientId,
       chantier_id: chantierId || null,
       entreprise_id,
-      objet: texte(body.objet) || null,
-      adresse_chantier: texte(body.adresse_chantier) || null,
-      type_travaux: texte(body.type_travaux) || null,
+      objet: texteNettoye(body.objet) || null,
+      adresse_chantier: texteNettoye(body.adresse_chantier) || null,
+      type_travaux: texteNettoye(body.type_travaux) || null,
       validite_jours:
         typeof body.validite_jours === "number" && Number.isFinite(body.validite_jours)
           ? body.validite_jours
@@ -331,9 +133,6 @@ export async function POST(req: NextRequest) {
       retenue_garantie_pct: tauxRetenue,
     };
 
-    // `entreprise_id` est TOUJOURS renseigné ici (vérifié non-null plus haut) :
-    // le cast `as never` devient inutile depuis la régénération des types
-    // (devis.entreprise_id désormais typé requis dans types/supabase.ts).
     const { data, error } = await supabaseAdmin
       .from("devis")
       .insert(insertDevis)
