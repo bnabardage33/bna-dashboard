@@ -7,6 +7,7 @@ import { obtenirContexteEntreprise } from "@/lib/contexteEntreprise";
 import { fmtEuro } from "@/lib/financeCalculs";
 import { Surface } from '@/components/ui/Surface';
 import { FloatingActionButton } from '@/components/ui/FloatingActionButton';
+import CorbeilleChantiersModal from '@/components/CorbeilleChantiersModal';
 
 // O3-B9 : le claim `app_metadata.entreprise_id` doit être un UUID avant d'être
 // recopié dans une colonne `uuid`. Sans cette garde, un claim corrompu produirait
@@ -78,6 +79,7 @@ export default function ClientsPage() {
   const [recherche, setRecherche] = useState("");
   const [deleting, setDeleting] = useState<string | null>(null);
   const [modalOuvert, setModalOuvert] = useState(false);
+  const [corbeilleOuverte, setCorbeilleOuverte] = useState(false);
 
   const [type, setType] = useState<"particulier" | "professionnel">("particulier");
   const [nom, setNom] = useState("");
@@ -272,12 +274,21 @@ export default function ClientsPage() {
           <p className="text-xs text-gray-400">Gestion des particuliers, professionnels et fiches 360°</p>
         </div>
 
-        <button
-          onClick={() => setModalOuvert(true)}
-          className="flex items-center gap-2 rounded-xl bg-red-600 px-4 py-2 text-xs font-bold text-white shadow-lg shadow-red-600/10 transition-all hover:bg-red-700"
-        >
-          <span>+</span> Nouveau Client
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setCorbeilleOuverte(true)}
+            className="flex items-center gap-1.5 rounded-xl border border-[#3f3f46] bg-[#27272a] px-3 py-2 text-xs font-semibold text-gray-300 hover:bg-[#3f3f46]/50"
+          >
+            <span>🗑️</span> Corbeille chantiers
+          </button>
+          <button
+            onClick={() => setModalOuvert(true)}
+            className="flex items-center gap-2 rounded-xl bg-red-600 px-4 py-2 text-xs font-bold text-white shadow-lg shadow-red-600/10 transition-all hover:bg-red-700"
+          >
+            <span>+</span> Nouveau Client
+          </button>
+        </div>
       </div>
 
       {/* Barre de recherche */}
@@ -724,6 +735,11 @@ export default function ClientsPage() {
           </Surface>
         </div>
       )}
+      <CorbeilleChantiersModal
+        ouvert={corbeilleOuverte}
+        onFermer={() => setCorbeilleOuverte(false)}
+        onModifie={fetchClients}
+      />
     </div>
   );
 }

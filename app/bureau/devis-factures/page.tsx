@@ -49,6 +49,11 @@ import {
   type LigneFacturation,
 } from "@/lib/retenueCalculs";
 import {
+  calculerCapaciteFacturationDevis,
+  construireLignesSituationDifferentielle,
+  type CapaciteFacturationDevis,
+} from "@/lib/facturationDevisCalculs";
+import {
   calculerTerrasse,
   convertirChiffrageTerrasseEnLignesDevis,
 } from "@/lib/terrasse/calculs";
@@ -205,6 +210,7 @@ function DevisContenu() {
   const [devisToBill, setDevisToBill] = useState<Devis | null>(null);
   const [billType, setBillType] = useState<"acompte" | "situation" | "totale">("acompte");
   const [billPct, setBillPct] = useState<number>(30);
+  const [capaciteFacturation, setCapaciteFacturation] = useState<CapaciteFacturationDevis | null>(null);
   const [apercu, setApercu] = useState<Devis | null>(null);
   const [modeSignature, setModeSignature] = useState(false);
   const [signatureData, setSignatureData] = useState<{ image: string; nom: string } | null>(null);
@@ -436,6 +442,107 @@ function DevisContenu() {
       }
       afficherToast(`✓ Chiffrage terrasse importé (${lignesTerrasse.length} lignes dont main-d'œuvre)`);
     }
+  }
+
+  async function importerChiffrageCloture(idChantier: string) {
+    if (!idChantier) return;
+    const res = await fetch(`/api/chantiers/${idChantier}/cloture`).catch(() => null);
+    const json = res ? await res.json().catch(() => null) : null;
+    if (!res || !res.ok || !json?.chiffrage?.lignesDevis?.length) {
+      afficherToast("Aucun calepinage clôture trouvé pour ce chantier.");
+      return;
+    }
+
+    const lignesCloture: Ligne[] = (json.chiffrage.lignesDevis as Array<{
+      designation: string;
+      description?: string;
+      qte: number;
+      unite: string;
+      pu_ht: number;
+      pu_revient: number;
+      type_cout: "matiere" | "main_oeuvre";
+    }>).map((lc) => ({
+      designation: lc.designation,
+      description: lc.description ?? "",
+      qte: lc.qte,
+      unite: lc.unite,
+      pu_ht: lc.pu_ht,
+      catalogue_id: null,
+      pu_revient: lc.pu_revient,
+      type_cout: lc.type_cout,
+      a_chiffrer: false,
+    }));
+
+    setLignes(lignesCloture);
+    if (!objet) {
+      setObjet(`Fourniture et pose clôture — ${json.chiffrage.calepinage?.longueurTotaleMl ?? ""} ml`);
+    }
+    if (!typeTravaux) {
+      setTypeTravaux("Clôture & Brise-vue");
+    }
+    afficherToast(`✓ Calepinage clôture importé (${lignesCloture.length} lignes)`);
+  }
+
+  async function importerChiffrageBardage(idChantier: string) {
+    if (!idChantier) return;
+    const ch = chantiersClient.find((c) => c.id === idChantier);
+    const surf = ch?.surface_m2 && ch.surface_m2 > 0 ? ch.surface_m2 : parseFloat(surfacePonctuelle.replace(",", "."));
+    if (!surf || !Number.isFinite(surf) || surf <= 0) {
+      afficherToast("Renseignez une surface métrée (m²) pour calculer les besoins bardage.");
+      return;
+    }
+    const besoins = calculerBesoinsBardage(surf);
+    const lignesBardage: Ligne[] = [
+      {
+        designation: `Ossature bois / chevrons bardage (${surf} m²)`,
+        description: "Calcul DTU entraxe 60 cm + 5 % pertes/chutes",
+        qte: besoins.mlChevrons,
+        unite: "ml",
+        pu_ht: 12,
+        catalogue_id: null,
+        pu_revient: 6.5,
+        type_cout: "matiere",
+        a_chiffrer: false,
+      },
+      {
+        designation: "Équerres de fixation bardage",
+        description: "Entraxe vertical 1,20 m (DTU)",
+        qte: besoins.nbEquerres,
+        unite: "u",
+        pu_ht: 3.5,
+        catalogue_id: null,
+        pu_revient: 1.8,
+        type_cout: "matiere",
+        a_chiffrer: false,
+      },
+      {
+        designation: "Chevilles d'ancrage et vis autoforeuses",
+        description: `${besoins.nbChevilles} chevilles + ${besoins.nbVisAutoForeuses} vis`,
+        qte: 1,
+        unite: "forfait",
+        pu_ht: Math.round((besoins.nbChevilles * 0.45 + besoins.nbVisAutoForeuses * 0.25) * 100) / 100,
+        catalogue_id: null,
+        pu_revient: Math.round((besoins.nbChevilles * 0.22 + besoins.nbVisAutoForeuses * 0.12) * 100) / 100,
+        type_cout: "matiere",
+        a_chiffrer: false,
+      },
+      {
+        designation: `Pose bardage et réglages ossature (${surf} m²)`,
+        description: "Main-d'œuvre spécialisée bardage",
+        qte: surf,
+        unite: "m²",
+        pu_ht: 45,
+        catalogue_id: null,
+        pu_revient: 24,
+        type_cout: "main_oeuvre",
+        a_chiffrer: false,
+      },
+    ];
+
+    setLignes(lignesBardage);
+    if (!objet) setObjet(`Bardage façade — ${surf} m²`);
+    if (!typeTravaux) setTypeTravaux("Bardage");
+    afficherToast(`✓ Besoins bardage importés (${lignesBardage.length} lignes)`);
   }
 
 
@@ -874,6 +981,31 @@ function DevisContenu() {
   }
 
 
+  async function ouvrirModaleFacturation(d: Devis) {
+    setDevisToBill(d);
+    setCapaciteFacturation(null);
+    const { data: facturesLiees } = await supabase
+      .from("factures")
+      .select("id, numero, type_facture, statut, tva_pct, autoliquidation_tva, facture_origine_id, lignes")
+      .eq("devis_id", d.id);
+
+    const cap = calculerCapaciteFacturationDevis({
+      devisStatut: d.statut,
+      lignesDevis: d.lignes,
+      tvaDefautDevis: d.tva_pct,
+      autoliquidationTva: Boolean(d.autoliquidation_tva),
+      facturesLiees: facturesLiees ?? [],
+    });
+    setCapaciteFacturation(cap);
+    if (cap.pctDejaFacture > 0) {
+      setBillType("situation");
+      setBillPct(Math.min(100, Math.round(cap.pctDejaFacture + 20)));
+    } else {
+      setBillType("acompte");
+      setBillPct(d.acompte_pct ?? 30);
+    }
+  }
+
   async function handleGenererFacture(e: React.FormEvent) {
     e.preventDefault();
     if (!devisToBill) return;
@@ -945,14 +1077,41 @@ function DevisContenu() {
         remise_valeur: la.remise_valeur ?? null,
       }));
     } else if (billType === "situation") {
-      // Situation: On copie les lignes chiffrées mais on indique le pourcentage d'avancement dans la désignation
-      lignesFacture = d.lignes
-        .filter((l) => !l.a_chiffrer)
-        .map(l => ({
-          ...l,
-          designation: `[Avancement ${billPct}%] ${l.designation}`,
-          pu_ht: typeof l.pu_ht === "number" ? Math.round(l.pu_ht * (billPct / 100) * 100) / 100 : null,
-        }));
+      // Situation différentielle (N vs N-1) : avancement cumulé - déduction acomptes/situations antérieurs
+      const { data: facturesAnterieures } = await supabase
+        .from("factures")
+        .select("numero, type_facture, statut, tva_pct, lignes")
+        .eq("devis_id", d.id)
+        .in("type_facture", ["acompte", "situation"])
+        .neq("statut", "annulee");
+
+      const resSit = construireLignesSituationDifferentielle({
+        pctCumule: billPct,
+        pctDejaFacture: capaciteFacturation?.pctDejaFacture ?? 0,
+        lignesDevis: d.lignes,
+        facturesAnterieures: facturesAnterieures ?? [],
+        tvaDefautDevis: d.tva_pct,
+        autoliquidationTva: Boolean(d.autoliquidation_tva),
+      });
+
+      if (!resSit.ok) {
+        alert(resSit.erreur);
+        return;
+      }
+
+      lignesFacture = resSit.lignes.map((ls) => ({
+        designation: ls.designation,
+        description: ls.description ?? undefined,
+        qte: ls.qte,
+        unite: ls.unite,
+        pu_ht: ls.pu_ht,
+        catalogue_id: ls.catalogue_id ?? null,
+        pu_revient: ls.pu_revient ?? null,
+        type_cout: ls.type_cout ?? null,
+        tva_pct: ls.tva_pct ?? null,
+        a_chiffrer: false,
+        type_ligne: ls.type_ligne ?? null,
+      }));
     }
 
     // Appel de la route officielle POST /api/factures (Phase 4 + Moteur V2.1)
@@ -1406,7 +1565,7 @@ function DevisContenu() {
                     {/* Fix #3 : bouton Facturer → ouvre la modale de génération manuelle */}
                     {(d.statut === "accepte" || d.statut === "signe") && (
                       <button
-                        onClick={() => { setDevisToBill(d); setBillType("acompte"); setBillPct(d.acompte_pct ?? 30); }}
+                        onClick={() => ouvrirModaleFacturation(d)}
                         className="rounded-xl border border-emerald-600/40 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-400 hover:bg-emerald-500/20"
                         title="Générer une facture (acompte / situation / totale)"
                       >
@@ -1483,7 +1642,7 @@ function DevisContenu() {
             {(billType === "acompte" || billType === "situation") && (
               <div className="space-y-1.5">
                 <label htmlFor="chp-bill-pct" className="text-xs font-semibold uppercase tracking-wide text-gray-400">
-                  {billType === "acompte" ? "% d'acompte" : "% d'avancement"}
+                  {billType === "acompte" ? "% d'acompte" : "% d'avancement cumulé"}
                 </label>
                 <div className="flex items-center gap-3">
                   <input id="chp-bill-pct"
@@ -1500,24 +1659,51 @@ function DevisContenu() {
               </div>
             )}
 
-            {/* Aperçu montant */}
+            {/* Aperçu montant + capacité restante (anti-sur-facturation) */}
             <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 px-4 py-3 space-y-1">
               <div className="flex items-center justify-between text-xs text-gray-400">
                 <span>Total devis HT</span>
                 <span className="font-mono text-gray-200">{fmtEuro(devisToBill.total_ht && devisToBill.total_ht > 0 ? devisToBill.total_ht : calculerDevis(devisToBill.lignes || []).total_ht)}</span>
               </div>
+              {capaciteFacturation && (
+                <>
+                  <div className="flex items-center justify-between text-xs text-gray-400">
+                    <span>Déjà facturé ({capaciteFacturation.pctDejaFacture} %)</span>
+                    <span className="font-mono text-amber-300">{fmtEuro(capaciteFacturation.totalFactureHt)}</span>
+                  </div>
+                  <div className="flex items-center justify-between text-xs text-gray-400">
+                    <span>Reste facturable ({capaciteFacturation.resteFacturablePct} %)</span>
+                    <span className="font-mono text-emerald-300 font-semibold">{fmtEuro(capaciteFacturation.resteFacturableHt)}</span>
+                  </div>
+                </>
+              )}
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold uppercase text-gray-300">
-                  {billType === "totale" ? "Montant facturé HT" : `Montant ${billType === "acompte" ? "acompte" : "situation"} HT`}
+                  {billType === "totale"
+                    ? "Solde facturé HT"
+                    : billType === "situation"
+                      ? "Montant net situation HT"
+                      : "Montant acompte HT"}
                 </span>
                 <span className="font-mono text-sm font-black text-emerald-400">
                   {(() => {
                     const base = devisToBill.total_ht && devisToBill.total_ht > 0 ? devisToBill.total_ht : calculerDevis(devisToBill.lignes || []).total_ht;
-                    const montant = billType === "totale" ? base : Math.round(base * (billPct / 100) * 100) / 100;
+                    const dejaFacture = capaciteFacturation?.totalFactureHt ?? 0;
+                    const montant =
+                      billType === "totale"
+                        ? Math.max(0, base - dejaFacture)
+                        : billType === "situation"
+                          ? Math.max(0, Math.round((base * (billPct / 100) - dejaFacture) * 100) / 100)
+                          : Math.round(base * (billPct / 100) * 100) / 100;
                     return fmtEuro(montant);
                   })()}
                 </span>
               </div>
+              {capaciteFacturation && !capaciteFacturation.autorise && (
+                <p className="pt-1 text-xs font-semibold text-red-400">
+                  {capaciteFacturation.raisonRefus}
+                </p>
+              )}
               <p className="text-2xs text-gray-500">TVA {devisToBill.tva_pct}% appliquée</p>
             </div>
 
@@ -1740,13 +1926,29 @@ function DevisContenu() {
                     ))}
                   </select>
                   {chantierId && (
-                    <button
-                      type="button"
-                      onClick={() => importerChiffrageTerrasse(chantierId)}
-                      className="shrink-0 rounded-xl border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs font-semibold text-amber-300 hover:bg-amber-500/20 transition-colors"
-                    >
-                      Importer chiffrage Terrasse
-                    </button>
+                    <div className="flex flex-wrap gap-1.5 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => importerChiffrageTerrasse(chantierId)}
+                        className="rounded-xl border border-amber-500/40 bg-amber-500/10 px-2.5 py-2 text-xs font-semibold text-amber-300 hover:bg-amber-500/20 transition-colors"
+                      >
+                        Importer Terrasse
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => importerChiffrageCloture(chantierId)}
+                        className="rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-2 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20 transition-colors"
+                      >
+                        Importer Clôture
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => importerChiffrageBardage(chantierId)}
+                        className="rounded-xl border border-sky-500/40 bg-sky-500/10 px-2.5 py-2 text-xs font-semibold text-sky-300 hover:bg-sky-500/20 transition-colors"
+                      >
+                        Importer Bardage
+                      </button>
+                    </div>
                   )}
                 </div>
               )}

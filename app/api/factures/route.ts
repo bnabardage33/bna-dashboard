@@ -7,6 +7,7 @@ import {
   type LigneFacturation,
 } from "@/lib/retenueCalculs";
 import { calculerResteADevoirFacture } from "@/lib/avoirCalculs";
+import { calculerCapaciteFacturationDevis } from "@/lib/facturationDevisCalculs";
 import { fmtEuro } from "@/lib/financeCalculs";
 import type { TablesInsert, Json } from "@/types/supabase";
 
@@ -179,10 +180,16 @@ export async function POST(req: NextRequest) {
 
     // Contrôle d'appartenance du devis au tenant (si fourni)
     let tauxRetenue = body.retenue_garantie_pct;
+    let devisCapaciteSource: {
+      statut: string;
+      lignes: unknown;
+      tva_pct: number | null;
+      autoliquidation_tva: boolean | null;
+    } | null = null;
     if (devisId) {
       const { data: devis } = await supabaseAdmin
         .from("devis")
-        .select("id, entreprise_id, client_id, chantier_id, retenue_garantie_pct")
+        .select("id, entreprise_id, client_id, chantier_id, retenue_garantie_pct, statut, lignes, tva_pct, autoliquidation_tva")
         .eq("id", devisId)
         .eq("entreprise_id", tenant.entrepriseId)
         .maybeSingle();
@@ -202,6 +209,7 @@ export async function POST(req: NextRequest) {
       if (typeof devis.retenue_garantie_pct === "number") {
         tauxRetenue = devis.retenue_garantie_pct;
       }
+      devisCapaciteSource = devis;
     }
 
     // 1) Calcul officiel côté serveur via `lib/retenueCalculs.ts`
@@ -227,6 +235,46 @@ export async function POST(req: NextRequest) {
         },
         { status: 400 }
       );
+    }
+
+    // Garde-fou anti-sur-facturation d'un devis (hors avoir)
+    if (devisId && devisCapaciteSource && typeFacture !== "avoir") {
+      const { data: facturesDevis } = await supabaseAdmin
+        .from("factures")
+        .select("id, numero, type_facture, statut, tva_pct, autoliquidation_tva, facture_origine_id, lignes")
+        .eq("devis_id", devisId)
+        .eq("entreprise_id", tenant.entrepriseId);
+
+      const lignesDevis = Array.isArray(devisCapaciteSource.lignes)
+        ? (devisCapaciteSource.lignes as LigneFacturation[])
+        : [];
+      const capacite = calculerCapaciteFacturationDevis({
+        devisStatut: devisCapaciteSource.statut,
+        lignesDevis,
+        tvaDefautDevis: devisCapaciteSource.tva_pct,
+        autoliquidationTva: devisCapaciteSource.autoliquidation_tva,
+        facturesLiees: facturesDevis ?? [],
+      });
+
+      if (!capacite.autorise) {
+        return NextResponse.json(
+          {
+            ok: false,
+            error: capacite.raisonRefus || "Ce devis ne peut plus être facturé.",
+          },
+          { status: 400 }
+        );
+      }
+
+      if (calcul.total_ht > capacite.resteFacturableHt + 0.02) {
+        return NextResponse.json(
+          {
+            ok: false,
+            error: `Sur-facturation bloquée : le montant demandé (${fmtEuro(calcul.total_ht)}) dépasse le reste facturable du devis (${fmtEuro(capacite.resteFacturableHt)}).`,
+          },
+          { status: 400 }
+        );
+      }
     }
 
     const annulationTotale = body.annulation_totale !== false;
