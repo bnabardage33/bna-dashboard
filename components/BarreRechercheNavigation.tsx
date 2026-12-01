@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import { Surface } from '@/components/ui/Surface';
+import ViewportModeSwitcher from "@/components/ViewportModeSwitcher";
 
 type SearchResult = {
   clients: Array<{ id: string; nom: string; societe: string | null; email: string | null; tel: string | null }>;
@@ -289,7 +290,8 @@ export default function SearchNav() {
   if (isMasque) return null;
 
   return (
-    <div className="flex items-center gap-3 relative">
+    <div className="flex items-center gap-2 sm:gap-3 relative">
+      <ViewportModeSwitcher />
       {/* SEARCH — champ complet, à partir de `lg` (≥ 1024 px) seulement.
           MÊME breakpoint que le bouton loupe ci-dessous, qui est `lg:hidden` :
           les deux présentations ne peuvent donc JAMAIS être visibles ensemble,

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Metadata, Viewport } from "next";
+import { cookies } from "next/headers";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import Drawer from "@/components/MenuNavigationMobile";
@@ -8,6 +9,11 @@ import EnregistrementServiceWorker from "@/components/EnregistrementServiceWorke
 import InactivityLogout from "@/components/DeconnexionInactivite";
 import SidebarDesktop from "@/components/SidebarDesktop";
 import HeaderContextTitle from "@/components/HeaderContextTitle";
+import {
+  VIEWPORT_COOKIE_NAME,
+  getViewportMetaConfig,
+  parseViewportMode,
+} from "@/lib/viewportMode";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -30,10 +36,24 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = {
-  themeColor: "#121212",
-  colorScheme: "dark",
-};
+export async function generateViewport(): Promise<Viewport> {
+  let rawMode: string | undefined;
+  try {
+    const cookieStore = await cookies();
+    rawMode = cookieStore.get(VIEWPORT_COOKIE_NAME)?.value;
+  } catch {
+    rawMode = undefined;
+  }
+  const mode = parseViewportMode(rawMode);
+  const { width, initialScale, maximumScale } = getViewportMetaConfig(mode);
+  return {
+    themeColor: "#09090b",
+    colorScheme: "dark",
+    width,
+    initialScale,
+    maximumScale,
+  };
+}
 
 export default function RootLayout({
   children,
