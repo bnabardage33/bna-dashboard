@@ -33,11 +33,11 @@ export default function ConfirmationSuppressionModal({
       className="fixed inset-0 z-[1050] flex items-center justify-center overflow-y-auto bg-black/60 p-4 backdrop-blur-xs animate-in fade-in duration-150"
     >
       <div
-        className="w-full max-w-md overflow-hidden rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511] text-[#F5EFEA] shadow-2xl animate-in zoom-in-95 duration-150"
+        className="w-full max-w-md overflow-hidden rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b] text-[#F5EFEA] shadow-2xl animate-in zoom-in-95 duration-150"
         onClick={(e) => e.stopPropagation()}
       >
         {/* En-tête */}
-        <div className="flex items-center justify-between border-b border-white/10 bg-[#120F0D] px-5 py-4">
+        <div className="flex items-center justify-between border-b border-[#3f3f46] bg-[#27272a] px-5 py-4">
           <div className="flex items-center gap-3">
             <span
               className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${
@@ -54,7 +54,7 @@ export default function ConfirmationSuppressionModal({
             </span>
             <div>
               <h3 className="text-base font-bold text-[#F5EFEA]">{titre}</h3>
-              <p className="text-[11px] font-semibold text-[#8E7F74]">
+              <p className="text-[11px] font-semibold text-[#a1a1aa]">
                 {estDefinitif ? "Action irréversible" : "Mise à la corbeille"}
               </p>
             </div>
@@ -63,7 +63,7 @@ export default function ConfirmationSuppressionModal({
             type="button"
             onClick={onAnnuler}
             disabled={enCours}
-            className="flex h-8 w-8 items-center justify-center rounded-xl text-gray-400 hover:bg-[#221B17] hover:text-[#F5EFEA] transition-colors"
+            className="flex h-8 w-8 items-center justify-center rounded-xl text-gray-400 hover:bg-[#27272a] hover:text-[#F5EFEA] transition-colors"
             aria-label="Fermer"
           >
             <X className="h-4 w-4" />
@@ -71,9 +71,9 @@ export default function ConfirmationSuppressionModal({
         </div>
 
         {/* Corps */}
-        <div className="space-y-3 p-5 sm:p-6 text-xs text-[#8E7F74] leading-relaxed">
-          <div className="rounded-xl border border-white/10 bg-[#120F0D] p-3 text-[#F5EFEA]">
-            <p className="text-[10px] font-bold uppercase tracking-wider text-[#8E7F74]">
+        <div className="space-y-3 p-5 sm:p-6 text-xs text-[#a1a1aa] leading-relaxed">
+          <div className="rounded-xl border border-[#3f3f46] bg-[#27272a] p-3 text-[#F5EFEA]">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-[#a1a1aa]">
               Chantier concerné
             </p>
             <p className="mt-0.5 text-sm font-bold text-[#F5EFEA]">{nomChantier}</p>
@@ -89,12 +89,12 @@ export default function ConfirmationSuppressionModal({
         </div>
 
         {/* Actions */}
-        <div className="flex items-center justify-end gap-2.5 border-t border-white/10 bg-[#120F0D] px-5 py-4">
+        <div className="flex items-center justify-end gap-2.5 border-t border-[#3f3f46] bg-[#27272a] px-5 py-4">
           <button
             type="button"
             onClick={onAnnuler}
             disabled={enCours}
-            className="rounded-xl border border-white/10 bg-[#1B1511] px-4 py-2 text-xs font-bold text-[#F5EFEA] hover:bg-[#120F0D] transition-colors"
+            className="rounded-xl border border-[#3f3f46] bg-[#18181b] px-4 py-2 text-xs font-bold text-[#F5EFEA] hover:bg-[#27272a] transition-colors"
           >
             Annuler
           </button>

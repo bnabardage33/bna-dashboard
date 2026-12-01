@@ -24,7 +24,7 @@ const HEURE_DEBUT = 6;
 const HEURE_FIN = 18;
 
 const COULEURS = {
-  vert:   "border-white/10 bg-white/5 text-gray-400",
+  vert:   "border-[#27272a] bg-white/5 text-gray-400",
   jaune:  "border-yellow-500/30 bg-yellow-500/10 text-yellow-300",
   orange: "border-orange-500/30 bg-orange-500/10 text-orange-300",
   rouge:  "border-red-500/40 bg-red-900/20 text-red-400",
@@ -80,7 +80,7 @@ function nomJour(dateStr: string): string {
  */
 function CumulPluie({ label, valeur }: { label: string; valeur?: number }) {
   return (
-    <div className="rounded-lg border border-white/10 bg-white/[0.03] px-1.5 py-1.5 text-center">
+    <div className="rounded-lg border border-[#27272a] bg-white/[0.03] px-1.5 py-1.5 text-center">
       <p className="text-4xs font-bold uppercase tracking-wider text-gray-500">{label}</p>
       <p className="mt-0.5 text-sm font-bold text-white">
         {typeof valeur === "number" ? `${valeur} mm` : "—"}
@@ -134,7 +134,7 @@ export default function MeteoGeneraleAccueil() {
 
   return (
     <Surface className="overflow-hidden">
-      <form onSubmit={handleRechercherVille} className="flex gap-2 border-b border-white/[0.06] p-3 sm:p-4">
+      <form onSubmit={handleRechercherVille} className="flex gap-2 border-b border-[#27272a] p-3 sm:p-4">
         <div className="relative min-w-0 flex-1">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500" />
           <label htmlFor="ville-meteo-accueil" className="sr-only">
@@ -146,7 +146,7 @@ export default function MeteoGeneraleAccueil() {
             value={villeInput}
             onChange={(e) => setVilleInput(e.target.value)}
             placeholder="Rechercher une ville..."
-            className="min-h-11 w-full rounded-lg border border-white/10 bg-white/5 py-2.5 pl-9 pr-3 text-sm text-gray-200 outline-none transition-colors focus:border-[#D96B27]/50"
+            className="min-h-11 w-full rounded-lg border border-[#27272a] bg-white/5 py-2.5 pl-9 pr-3 text-sm text-gray-200 outline-none transition-colors focus:border-[#D96B27]/50"
           />
         </div>
         {/* Loupe blanche sur fond rouge BNA : même emplacement, même alignement
@@ -169,7 +169,7 @@ export default function MeteoGeneraleAccueil() {
         <div className="flex flex-col">
           {/* Résumé compact : ville, température, ciel et alerte du jour. */}
           <div className="grid grid-cols-1 sm:grid-cols-2">
-            <div className="border-b border-white/[0.06] p-4 sm:border-b-0 sm:border-r">
+            <div className="border-b border-[#27272a] p-4 sm:border-b-0 sm:border-r">
               <p className="truncate text-2xs font-bold uppercase tracking-widest text-gray-400">{ville}</p>
               <div className="mt-2 flex items-center gap-3">
                 <IconeMeteo icon={meteo.icon} conditions={meteo.conditions} className="h-12 w-12 shrink-0" />
@@ -192,12 +192,12 @@ export default function MeteoGeneraleAccueil() {
 
             <div className="p-4">
               <div className="grid grid-cols-2 gap-2">
-                <div className="rounded-lg border border-white/10 bg-white/[0.03] p-2.5">
+                <div className="rounded-lg border border-[#27272a] bg-white/[0.03] p-2.5">
                   <p className="text-2xs font-bold uppercase tracking-wider text-gray-500">Matin</p>
                   <p className="text-lg font-black text-white">{texteDegre(meteo.matin.temp)}</p>
                   <p className="text-2xs text-gray-400">Rafales {texteKmh(meteo.matin.rafales)}</p>
                 </div>
-                <div className="rounded-lg border border-white/10 bg-white/[0.03] p-2.5">
+                <div className="rounded-lg border border-[#27272a] bg-white/[0.03] p-2.5">
                   <p className="text-2xs font-bold uppercase tracking-wider text-gray-500">Après-midi</p>
                   <p className="text-lg font-black text-white">{texteDegre(meteo.apresMidi.temp)}</p>
                   <p className="text-2xs text-gray-400">Rafales {texteKmh(meteo.apresMidi.rafales)}</p>
@@ -219,7 +219,7 @@ export default function MeteoGeneraleAccueil() {
             </div>
           </div>
 
-          <div className="border-t border-white/[0.06] px-4 py-1">
+          <div className="border-t border-[#27272a] px-4 py-1">
             <button
               type="button"
               onClick={() => setDetailOuvert((v) => !v)}
@@ -230,13 +230,13 @@ export default function MeteoGeneraleAccueil() {
           </div>
 
           {detailOuvert && (
-            <div className="border-t border-white/[0.06] px-3 pb-3 pt-2">
+            <div className="border-t border-[#27272a] px-3 pb-3 pt-2">
               <p className="mb-1.5 text-4xs text-gray-500">
                 V = vent moyen · R = rafales, en km/h — heures de 06 h à 18 h.
               </p>
               <div className="grid grid-cols-4 gap-1.5 sm:grid-cols-6 lg:grid-cols-7">
                 {heuresJour.map((h) => (
-                  <div key={h.heure} className="rounded-lg border border-white/10 bg-white/[0.03] px-1 py-1.5 text-center">
+                  <div key={h.heure} className="rounded-lg border border-[#27272a] bg-white/[0.03] px-1 py-1.5 text-center">
                     <p className="text-4xs text-gray-500">{h.heure}</p>
                     <p className="text-sm font-bold text-white">{texteDegre(h.temp)}</p>
                     <p
@@ -255,7 +255,7 @@ export default function MeteoGeneraleAccueil() {
           )}
 
           {/* J+1 à J+4 : la fenêtre de l'API reste inchangée. */}
-          <div className="grid grid-cols-4 gap-1 border-t border-white/[0.06] px-2 py-2">
+          <div className="grid grid-cols-4 gap-1 border-t border-[#27272a] px-2 py-2">
             {meteo.prochainsJours.map((j) => (
               <div key={j.date} className="flex flex-col items-center gap-1 rounded-lg px-1 py-2 transition-colors hover:bg-white/[0.04]">
                 <p className="w-full truncate text-center text-2xs font-bold text-gray-400">

@@ -107,8 +107,8 @@ export function NewRdvModal({
 
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/75 backdrop-blur-xs p-4">
-      <div className="w-full max-w-lg rounded-2xl border border-white/15 bg-[#1B1511] p-5 sm:p-6 shadow-2xl text-white max-h-[92vh] overflow-y-auto">
-        <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-3 mb-4">
+      <div className="w-full max-w-lg rounded-2xl border border-[#3f3f46] bg-[#18181b] p-5 sm:p-6 shadow-2xl text-white max-h-[92vh] overflow-y-auto">
+        <div className="flex items-center justify-between gap-3 border-b border-[#27272a] pb-3 mb-4">
           <div className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#D96B27]/15 border border-[#D96B27]/40">
               <CalendarPlus className="h-4 w-4 text-[#D96B27]" />
@@ -141,7 +141,7 @@ export function NewRdvModal({
               value={titre}
               onChange={(e) => setTitre(e.target.value)}
               placeholder="Ex : Visite technique pare-pluie & équerres"
-              className="w-full h-11 rounded-xl border border-white/15 bg-[#120F0D] px-3.5 text-sm text-white placeholder:text-white/35 focus:border-[#D96B27] focus:outline-none"
+              className="w-full h-11 rounded-xl border border-[#3f3f46] bg-[#27272a] px-3.5 text-sm text-white placeholder:text-white/35 focus:border-[#D96B27] focus:outline-none"
             />
           </div>
 
@@ -153,7 +153,7 @@ export function NewRdvModal({
               <select
                 value={nature}
                 onChange={(e) => setNature(e.target.value as NatureKey)}
-                className="w-full h-11 rounded-xl border border-white/15 bg-[#120F0D] px-3 text-sm text-white focus:border-[#D96B27] focus:outline-none"
+                className="w-full h-11 rounded-xl border border-[#3f3f46] bg-[#27272a] px-3 text-sm text-white focus:border-[#D96B27] focus:outline-none"
               >
                 {NATURE_OPTIONS.map((opt) => (
                   <option key={opt.key} value={opt.key}>
@@ -172,7 +172,7 @@ export function NewRdvModal({
                 required
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="w-full h-11 rounded-xl border border-white/15 bg-[#120F0D] px-3 text-sm text-white focus:border-[#D96B27] focus:outline-none"
+                className="w-full h-11 rounded-xl border border-[#3f3f46] bg-[#27272a] px-3 text-sm text-white focus:border-[#D96B27] focus:outline-none"
               />
             </div>
           </div>
@@ -186,7 +186,7 @@ export function NewRdvModal({
                 type="time"
                 value={heureDebut}
                 onChange={(e) => setHeureDebut(e.target.value)}
-                className="w-full h-11 rounded-xl border border-white/15 bg-[#120F0D] px-3 text-sm text-white focus:border-[#D96B27] focus:outline-none"
+                className="w-full h-11 rounded-xl border border-[#3f3f46] bg-[#27272a] px-3 text-sm text-white focus:border-[#D96B27] focus:outline-none"
               />
             </div>
             <div>
@@ -197,7 +197,7 @@ export function NewRdvModal({
                 type="time"
                 value={heureFin}
                 onChange={(e) => setHeureFin(e.target.value)}
-                className="w-full h-11 rounded-xl border border-white/15 bg-[#120F0D] px-3 text-sm text-white focus:border-[#D96B27] focus:outline-none"
+                className="w-full h-11 rounded-xl border border-[#3f3f46] bg-[#27272a] px-3 text-sm text-white focus:border-[#D96B27] focus:outline-none"
               />
             </div>
           </div>
@@ -210,7 +210,7 @@ export function NewRdvModal({
               <select
                 value={chantierId}
                 onChange={(e) => handleChantierChange(e.target.value)}
-                className="w-full h-11 rounded-xl border border-white/15 bg-[#120F0D] px-3 text-sm text-white focus:border-[#D96B27] focus:outline-none"
+                className="w-full h-11 rounded-xl border border-[#3f3f46] bg-[#27272a] px-3 text-sm text-white focus:border-[#D96B27] focus:outline-none"
               >
                 <option value="">— Aucun chantier —</option>
                 {chantiers.map((ch) => (
@@ -228,7 +228,7 @@ export function NewRdvModal({
               <select
                 value={clientId}
                 onChange={(e) => setClientId(e.target.value)}
-                className="w-full h-11 rounded-xl border border-white/15 bg-[#120F0D] px-3 text-sm text-white focus:border-[#D96B27] focus:outline-none"
+                className="w-full h-11 rounded-xl border border-[#3f3f46] bg-[#27272a] px-3 text-sm text-white focus:border-[#D96B27] focus:outline-none"
               >
                 <option value="">— Aucun client —</option>
                 {clients.map((cl) => (
@@ -249,7 +249,7 @@ export function NewRdvModal({
               value={lieu}
               onChange={(e) => setLieu(e.target.value)}
               placeholder="Ex : Mérignac / Adresse du chantier"
-              className="w-full h-11 rounded-xl border border-white/15 bg-[#120F0D] px-3.5 text-sm text-white placeholder:text-white/35 focus:border-[#D96B27] focus:outline-none"
+              className="w-full h-11 rounded-xl border border-[#3f3f46] bg-[#27272a] px-3.5 text-sm text-white placeholder:text-white/35 focus:border-[#D96B27] focus:outline-none"
             />
           </div>
 
@@ -262,7 +262,7 @@ export function NewRdvModal({
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Détails techniques, points DTU à vérifier..."
-              className="w-full rounded-xl border border-white/15 bg-[#120F0D] p-3 text-sm text-white placeholder:text-white/35 focus:border-[#D96B27] focus:outline-none"
+              className="w-full rounded-xl border border-[#3f3f46] bg-[#27272a] p-3 text-sm text-white placeholder:text-white/35 focus:border-[#D96B27] focus:outline-none"
             />
           </div>
 
@@ -272,11 +272,11 @@ export function NewRdvModal({
             </div>
           )}
 
-          <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-white/10">
+          <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-[#27272a]">
             <button
               type="button"
               onClick={onClose}
-              className="h-10 px-4 rounded-xl border border-white/15 bg-[#120F0D] text-xs font-semibold text-white/75 hover:text-white cursor-pointer"
+              className="h-10 px-4 rounded-xl border border-[#3f3f46] bg-[#27272a] text-xs font-semibold text-white/75 hover:text-white cursor-pointer"
             >
               Annuler
             </button>

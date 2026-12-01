@@ -1078,7 +1078,7 @@ function DevisContenu() {
   return (
     <div className="space-y-5">
       {toast && (
-        <div className="fixed top-16 left-1/2 z-[300] max-w-[90vw] -translate-x-1/2 rounded-xl border border-emerald-500/40 bg-[#1E1E1E] px-4 py-3 text-sm font-bold text-emerald-400 shadow-xl shadow-black/40">
+        <div className="fixed top-16 left-1/2 z-[300] max-w-[90vw] -translate-x-1/2 rounded-xl border border-emerald-500/40 bg-[#18181b] px-4 py-3 text-sm font-bold text-emerald-400 shadow-xl shadow-black/40">
           {toast}
         </div>
       )}
@@ -1095,8 +1095,8 @@ function DevisContenu() {
         </button>
       </div>
 
-      <div className="flex flex-wrap items-center gap-1.5 rounded-2xl border border-white/10 bg-[#1B1511] p-2.5">
-        <span className="text-xs font-semibold text-[#B8A99E] px-2">Corps d&apos;état :</span>
+      <div className="flex flex-wrap items-center gap-1.5 rounded-2xl border border-[#27272a] bg-[#18181b] p-2.5">
+        <span className="text-xs font-semibold text-[#a1a1aa] px-2">Corps d&apos;état :</span>
         {(
           [
             { key: "tous", label: "Tous" },
@@ -1112,7 +1112,7 @@ function DevisContenu() {
             className={`rounded-xl px-3 py-1 text-xs font-semibold border transition-colors cursor-pointer ${
               metierFilter === opt.key
                 ? "border-[#D96B27] bg-[#D96B27] text-white"
-                : "border-white/10 bg-[#120F0D] text-[#B8A99E] hover:text-white"
+                : "border-[#3f3f46] bg-[#27272a] text-[#a1a1aa] hover:text-white"
             }`}
           >
             {opt.label}
@@ -1121,11 +1121,11 @@ function DevisContenu() {
       </div>
 
       {loading ? (
-        <div className="rounded-2xl border border-white/10 bg-[#1E1E1E]/40 p-12 text-center text-xs text-gray-400">
+        <div className="rounded-2xl border border-[#27272a] bg-[#18181b]/40 p-12 text-center text-xs text-gray-400">
           Chargement des devis…
         </div>
       ) : devis.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-white/10 bg-[#1E1E1E]/30 p-12 text-center space-y-3">
+        <div className="rounded-2xl border border-dashed border-[#27272a] bg-[#18181b]/30 p-12 text-center space-y-3">
           <p className="text-sm font-medium text-gray-400">Aucun devis pour l&apos;instant.</p>
           <button
             onClick={() => setModalOuvert(true)}
@@ -1156,7 +1156,7 @@ function DevisContenu() {
             return (
               <Surface
                 key={d.id}
-                className="flex flex-col justify-between p-4.5 shadow-md transition-all hover:border-red-600/60 hover:bg-[#1E1E1E]"
+                className="flex flex-col justify-between p-4.5 shadow-md transition-all hover:border-red-600/60 hover:bg-[#18181b]"
                 radius="2xl"
               >
                 <div className="space-y-3">
@@ -1183,7 +1183,7 @@ function DevisContenu() {
                       onChange={(e) => changerStatut(d, e.target.value)}
                       className={`rounded-xl border px-2.5 py-1 text-xs font-bold uppercase tracking-wider focus:outline-none ${
                         d.statut === "accepte"
-                          ? "border-white/10 bg-white/5 text-gray-400"
+                          ? "border-[#27272a] bg-white/5 text-gray-400"
                           : d.statut === "refuse"
                           ? "border-red-500/40 bg-red-950/40 text-red-300"
                           : d.statut === "envoye"
@@ -1199,7 +1199,7 @@ function DevisContenu() {
                     </select>
                   </div>
 
-                  <div className="flex items-center justify-between rounded-xl bg-transparent p-2.5 border border-white/10">
+                  <div className="flex items-center justify-between rounded-xl bg-transparent p-2.5 border border-[#27272a]">
                     <div>
                       <p className="text-2xs uppercase tracking-wide text-gray-500">Montant HT</p>
                       <p className="text-xs font-semibold text-gray-300">{fmtEuro(totalHT)}</p>
@@ -1224,11 +1224,11 @@ function DevisContenu() {
                   )}
                 </div>
 
-                <div className="mt-3.5 flex items-center justify-between border-t border-white/10 pt-3">
+                <div className="mt-3.5 flex items-center justify-between border-t border-[#27272a] pt-3">
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => setApercu(d)}
-                      className="rounded-xl border border-slate-600 bg-transparent px-3 py-1.5 text-xs font-semibold text-gray-300 hover:bg-[#1E1E1E] flex items-center gap-1"
+                      className="rounded-xl border border-slate-600 bg-transparent px-3 py-1.5 text-xs font-semibold text-gray-300 hover:bg-[#18181b] flex items-center gap-1"
                     >
                       👁️ Aperçu PDF
                     </button>
@@ -1245,7 +1245,7 @@ function DevisContenu() {
                     {d.statut !== "accepte" && d.statut !== "signe" && (
                       <button
                         onClick={() => transformerEnChantier(d)}
-                        className="rounded-xl border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-semibold text-gray-400 hover:bg-[#1E1E1E]/40"
+                        className="rounded-xl border border-[#27272a] bg-white/5 px-3 py-1.5 text-xs font-semibold text-gray-400 hover:bg-[#18181b]/40"
                         title="Valider et transformer en chantier"
                       >
                         ⚡ En chantier
@@ -1277,7 +1277,7 @@ function DevisContenu() {
           <form
             onSubmit={handleGenererFacture}
             onClick={(e) => e.stopPropagation()}
-            className="bg-[#1E1E1E] w-full max-w-md rounded-2xl border border-white/10 shadow-2xl p-6 space-y-5 animate-in fade-in"
+            className="bg-[#18181b] w-full max-w-md rounded-2xl border border-[#27272a] shadow-2xl p-6 space-y-5 animate-in fade-in"
           >
             <div className="flex items-center justify-between">
               <div>
@@ -1299,7 +1299,7 @@ function DevisContenu() {
                     className={`rounded-xl border py-2 text-xs font-bold transition-all ${
                       billType === type
                         ? "border-emerald-500 bg-emerald-500/20 text-emerald-400"
-                        : "border-white/10 bg-white/5 text-gray-400 hover:border-gray-500"
+                        : "border-[#27272a] bg-white/5 text-gray-400 hover:border-gray-500"
                     }`}
                   >
                     {type === "acompte" ? "Acompte" : type === "situation" ? "Situation" : "Totale"}
@@ -1377,7 +1377,7 @@ function DevisContenu() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-[#1E1E1E] w-full max-w-md rounded-2xl border border-white/10 shadow-2xl p-6 space-y-5 animate-in fade-in"
+            className="bg-[#18181b] w-full max-w-md rounded-2xl border border-[#27272a] shadow-2xl p-6 space-y-5 animate-in fade-in"
           >
             <div className="flex items-center justify-between">
               <div>
@@ -1409,7 +1409,7 @@ function DevisContenu() {
                   className={`rounded-xl border p-4 text-left transition-all cursor-pointer ${
                     metierConversion === "bardage"
                       ? "border-[#D96B27] bg-[#D96B27]/20 text-white shadow-sm"
-                      : "border-white/10 bg-white/5 text-gray-400 hover:border-gray-500"
+                      : "border-[#27272a] bg-white/5 text-gray-400 hover:border-gray-500"
                   }`}
                 >
                   <p className="text-sm font-bold flex items-center gap-2">
@@ -1428,7 +1428,7 @@ function DevisContenu() {
                   className={`rounded-xl border p-4 text-left transition-all cursor-pointer ${
                     metierConversion === "terrasse"
                       ? "border-[#D96B27] bg-[#D96B27]/20 text-white shadow-sm"
-                      : "border-white/10 bg-white/5 text-gray-400 hover:border-gray-500"
+                      : "border-[#27272a] bg-white/5 text-gray-400 hover:border-gray-500"
                   }`}
                 >
                   <p className="text-sm font-bold flex items-center gap-2">
@@ -1447,7 +1447,7 @@ function DevisContenu() {
                   className={`rounded-xl border p-4 text-left transition-all cursor-pointer ${
                     metierConversion === "cloture"
                       ? "border-[#D96B27] bg-[#D96B27]/20 text-white shadow-sm"
-                      : "border-white/10 bg-white/5 text-gray-400 hover:border-gray-500"
+                      : "border-[#27272a] bg-white/5 text-gray-400 hover:border-gray-500"
                   }`}
                 >
                   <p className="text-sm font-bold flex items-center gap-2">
@@ -1461,7 +1461,7 @@ function DevisContenu() {
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-3 pt-2 border-t border-white/10">
+            <div className="flex items-center justify-end gap-3 pt-2 border-t border-[#27272a]">
               <button
                 type="button"
                 onClick={() => setDevisToConvert(null)}
@@ -1502,9 +1502,9 @@ function DevisContenu() {
             <form
               onSubmit={creerDevis}
               onClick={(e) => e.stopPropagation()}
-              className="bg-[#1E1E1E] w-full max-w-2xl h-[90dvh] sm:h-auto sm:max-h-[85vh] flex flex-col overflow-hidden rounded-xl border border-white/10 shadow-2xl animate-in fade-in"
+              className="bg-[#18181b] w-full max-w-2xl h-[90dvh] sm:h-auto sm:max-h-[85vh] flex flex-col overflow-hidden rounded-xl border border-[#27272a] shadow-2xl animate-in fade-in"
             >
-            <div className="flex items-center justify-between border-b border-white/10 px-4 min-h-[52px] py-2 sm:min-h-0 sm:py-3.5 shrink-0">
+            <div className="flex items-center justify-between border-b border-[#27272a] px-4 min-h-[52px] py-2 sm:min-h-0 sm:py-3.5 shrink-0">
               <h2 className="text-[17px] sm:text-lg font-bold text-white">Nouveau Devis</h2>
               <button
                 type="button"
@@ -1534,7 +1534,7 @@ function DevisContenu() {
                   }
                 }}
                 required
-                className="w-full min-h-[42px] rounded-xl border border-slate-600 bg-transparent px-3.5 py-2 text-sm text-white placeholder:text-[#8E7F74] focus:border-red-600 focus:outline-none sm:py-2.5 sm:text-sm sm:min-h-0"
+                className="w-full min-h-[42px] rounded-xl border border-slate-600 bg-transparent px-3.5 py-2 text-sm text-white placeholder:text-[#a1a1aa] focus:border-red-600 focus:outline-none sm:py-2.5 sm:text-sm sm:min-h-0"
                 aria-label="Client"
               >
                 <option value="">-- Choisir un client --</option>
@@ -1556,7 +1556,7 @@ function DevisContenu() {
                       const ch = chantiersClient.find(c => c.id === id);
                       if (ch && !adresseChantier) setAdresseChantier(ch.adresse_chantier || "");
                     }}
-                    className="flex-1 w-full min-h-[42px] rounded-xl border border-red-700 bg-transparent px-3.5 py-2 text-sm text-white placeholder:text-[#8E7F74] focus:border-red-600 focus:outline-none sm:py-2.5 sm:text-sm sm:min-h-0"
+                    className="flex-1 w-full min-h-[42px] rounded-xl border border-red-700 bg-transparent px-3.5 py-2 text-sm text-white placeholder:text-[#a1a1aa] focus:border-red-600 focus:outline-none sm:py-2.5 sm:text-sm sm:min-h-0"
                     aria-label="Chantier"
                   >
                     <option value="">-- Lier à un chantier (optionnel) --</option>
@@ -1596,7 +1596,7 @@ function DevisContenu() {
                           value={surfacePonctuelle}
                           onChange={(e) => setSurfacePonctuelle(e.target.value)}
                           placeholder={surfChantier ? `automatique : ${surfChantier} m²` : "surface ponctuelle…"}
-                          className="mt-1 w-full min-h-[42px] rounded-xl border border-slate-600 bg-transparent px-3 py-2 text-sm text-white placeholder:text-[#8E7F74] focus:border-red-600 focus:outline-none sm:py-2 sm:text-sm sm:min-h-0"
+                          className="mt-1 w-full min-h-[42px] rounded-xl border border-slate-600 bg-transparent px-3 py-2 text-sm text-white placeholder:text-[#a1a1aa] focus:border-red-600 focus:outline-none sm:py-2 sm:text-sm sm:min-h-0"
                         />
                       </div>
                       <p className="text-xs text-gray-400 sm:max-w-[240px]">
@@ -1613,20 +1613,20 @@ function DevisContenu() {
                 value={objet}
                 onChange={(e) => setObjet(e.target.value)}
                 placeholder="Objet (ex. Bardage bois claire-voie)"
-                className="w-full min-h-[42px] rounded-xl border border-slate-600 bg-transparent px-3.5 py-2 text-sm text-white placeholder:text-[#8E7F74] focus:border-red-600 focus:outline-none sm:py-2.5 sm:text-sm sm:min-h-0"
+                className="w-full min-h-[42px] rounded-xl border border-slate-600 bg-transparent px-3.5 py-2 text-sm text-white placeholder:text-[#a1a1aa] focus:border-red-600 focus:outline-none sm:py-2.5 sm:text-sm sm:min-h-0"
               />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <input
                   value={adresseChantier}
                   onChange={(e) => setAdresseChantier(e.target.value)}
                   placeholder="Adresse du chantier"
-                  className="w-full min-h-[42px] rounded-xl border border-slate-600 bg-transparent px-3.5 py-2 text-sm text-white placeholder:text-[#8E7F74] focus:border-red-600 focus:outline-none sm:py-2.5 sm:text-sm sm:min-h-0"
+                  className="w-full min-h-[42px] rounded-xl border border-slate-600 bg-transparent px-3.5 py-2 text-sm text-white placeholder:text-[#a1a1aa] focus:border-red-600 focus:outline-none sm:py-2.5 sm:text-sm sm:min-h-0"
                 />
                 <input
                   value={typeTravaux}
                   onChange={(e) => setTypeTravaux(e.target.value)}
                   placeholder="Type de travaux"
-                  className="w-full min-h-[42px] rounded-xl border border-slate-600 bg-transparent px-3.5 py-2 text-sm text-white placeholder:text-[#8E7F74] focus:border-red-600 focus:outline-none sm:py-2.5 sm:text-sm sm:min-h-0"
+                  className="w-full min-h-[42px] rounded-xl border border-slate-600 bg-transparent px-3.5 py-2 text-sm text-white placeholder:text-[#a1a1aa] focus:border-red-600 focus:outline-none sm:py-2.5 sm:text-sm sm:min-h-0"
                 />
               </div>
 
@@ -1696,7 +1696,7 @@ function DevisContenu() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-xl border border-[#27272a] bg-white/[0.03] p-3">
                 <label className="flex items-center gap-2 cursor-pointer text-xs font-semibold text-amber-200">
                   <input
                     type="checkbox"
@@ -1717,7 +1717,7 @@ function DevisContenu() {
                     onChange={(e) => setSirenClient(e.target.value)}
                     placeholder="SIREN client (B2B, optionnel — 9 chiffres)"
                     maxLength={20}
-                    className="w-full rounded-xl border border-slate-600 bg-transparent px-3 py-2 text-xs text-white placeholder:text-[#8E7F74] focus:border-red-600 focus:outline-none"
+                    className="w-full rounded-xl border border-slate-600 bg-transparent px-3 py-2 text-xs text-white placeholder:text-[#a1a1aa] focus:border-red-600 focus:outline-none"
                   />
                 </div>
               </div>
@@ -1725,7 +1725,7 @@ function DevisContenu() {
               <div className="space-y-2">
                 <p className="text-xs font-semibold uppercase tracking-wide text-gray-400 sm:text-3xs">Lignes de prestation</p>
                 {lignes.map((l, i) => (
-                  <div key={i} className="grid grid-cols-3 gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] p-2 sm:grid-cols-12 sm:items-center sm:gap-2 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0">
+                  <div key={i} className="grid grid-cols-3 gap-1.5 rounded-xl border border-[#27272a] bg-white/[0.04] p-2 sm:grid-cols-12 sm:items-center sm:gap-2 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0">
                     {l.a_chiffrer && (
                       <div className="col-span-3 flex items-center gap-2 rounded-md border border-amber-500/30 bg-amber-500/10 px-2 py-1 sm:col-span-12">
                         <span className="text-xs">⚠️</span>
@@ -1741,7 +1741,7 @@ function DevisContenu() {
                         value={l.designation}
                         onChange={(e) => updateLigne(i, { designation: e.target.value })}
                         placeholder="Désignation"
-                        className="w-full min-h-[40px] rounded-xl border border-slate-600 bg-transparent px-2.5 py-2 text-sm text-white placeholder:text-[#8E7F74] sm:min-h-0 sm:rounded-lg sm:py-2 sm:text-xs"
+                        className="w-full min-h-[40px] rounded-xl border border-slate-600 bg-transparent px-2.5 py-2 text-sm text-white placeholder:text-[#a1a1aa] sm:min-h-0 sm:rounded-lg sm:py-2 sm:text-xs"
                       />
                       {l.justification && (
                         <p className="mt-1 text-2xs leading-tight text-emerald-300/80 sm:text-2xs" title={`Confiance : ${Math.round((l.confiance ?? 0) * 100)} %`}>
@@ -1756,7 +1756,7 @@ function DevisContenu() {
                         value={l.qte ?? ""}
                         onChange={(e) => updateLigne(i, { qte: parseFloat(e.target.value) || 0 })}
                         placeholder="Qté"
-                        className="w-full min-h-[40px] rounded-xl border border-slate-600 bg-transparent px-2.5 py-2 text-sm text-white placeholder:text-[#8E7F74] sm:min-h-0 sm:rounded-lg sm:py-2 sm:text-xs"
+                        className="w-full min-h-[40px] rounded-xl border border-slate-600 bg-transparent px-2.5 py-2 text-sm text-white placeholder:text-[#a1a1aa] sm:min-h-0 sm:rounded-lg sm:py-2 sm:text-xs"
                       />
                     </div>
                     <div className="col-span-1 sm:col-span-2">
@@ -1765,7 +1765,7 @@ function DevisContenu() {
                         value={l.unite}
                         onChange={(e) => updateLigne(i, { unite: e.target.value })}
                         placeholder="Unité"
-                        className="w-full min-h-[40px] rounded-xl border border-slate-600 bg-transparent px-2.5 py-2 text-sm text-white placeholder:text-[#8E7F74] sm:min-h-0 sm:rounded-lg sm:py-2 sm:text-xs"
+                        className="w-full min-h-[40px] rounded-xl border border-slate-600 bg-transparent px-2.5 py-2 text-sm text-white placeholder:text-[#a1a1aa] sm:min-h-0 sm:rounded-lg sm:py-2 sm:text-xs"
                       />
                     </div>
                     <div className="col-span-1 sm:col-span-3">
@@ -1775,7 +1775,7 @@ function DevisContenu() {
                         value={l.pu_ht ?? ""}
                         onChange={(e) => updateLigne(i, { pu_ht: parseFloat(e.target.value) || 0 })}
                         placeholder="PU HT"
-                        className="w-full min-h-[40px] rounded-xl border border-slate-600 bg-transparent px-2.5 py-2 text-sm text-white placeholder:text-[#8E7F74] sm:min-h-0 sm:rounded-lg sm:py-2 sm:text-xs"
+                        className="w-full min-h-[40px] rounded-xl border border-slate-600 bg-transparent px-2.5 py-2 text-sm text-white placeholder:text-[#a1a1aa] sm:min-h-0 sm:rounded-lg sm:py-2 sm:text-xs"
                       />
                     </div>
                     <div className="col-span-3 flex items-end justify-end sm:col-span-1 sm:items-center sm:justify-center">
@@ -1862,7 +1862,7 @@ function DevisContenu() {
                   <button
                     type="button"
                     onClick={ajouterLigne}
-                    className="w-full sm:w-auto min-h-[42px] sm:min-h-0 rounded-xl border-2 border-dashed border-slate-600 bg-transparent px-3 py-2 text-sm sm:py-1.5 sm:text-xs font-semibold text-gray-200 hover:bg-white/5 hover:border-white/15"
+                    className="w-full sm:w-auto min-h-[42px] sm:min-h-0 rounded-xl border-2 border-dashed border-slate-600 bg-transparent px-3 py-2 text-sm sm:py-1.5 sm:text-xs font-semibold text-gray-200 hover:bg-white/5 hover:border-[#3f3f46]"
                   >
                     + Ajouter une ligne vierge
                   </button>
@@ -1872,7 +1872,7 @@ function DevisContenu() {
                       insererDepuisCatalogue(e.target.value);
                       e.target.value = "";
                     }}
-                    className="w-full sm:flex-1 min-h-[42px] sm:min-h-0 rounded-xl border border-red-600/50 bg-transparent px-3 py-2 text-sm sm:py-1.5 sm:text-xs text-gray-400 font-medium hover:border-white/15"
+                    className="w-full sm:flex-1 min-h-[42px] sm:min-h-0 rounded-xl border border-red-600/50 bg-transparent px-3 py-2 text-sm sm:py-1.5 sm:text-xs text-gray-400 font-medium hover:border-[#3f3f46]"
                     aria-label="Insérer un ouvrage depuis le catalogue standard"
                   >
                     <option value="" disabled>
@@ -1932,11 +1932,11 @@ function DevisContenu() {
               </div>
             </div>
 
-            <div className="p-2.5 border-t border-white/10 flex flex-row sm:justify-end items-center gap-2 mt-auto shrink-0 bg-[#1E1E1E] rounded-b-xl z-10 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+            <div className="p-2.5 border-t border-[#27272a] flex flex-row sm:justify-end items-center gap-2 mt-auto shrink-0 bg-[#18181b] rounded-b-xl z-10 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
               <button
                 type="button"
                 onClick={() => setModalOuvert(false)}
-                className="flex-none min-h-[44px] sm:min-h-0 rounded-xl border border-slate-600 bg-[#1E1E1E] px-3 sm:px-4 py-2 text-sm sm:py-2.5 sm:text-xs font-semibold text-gray-300 hover:bg-white/5"
+                className="flex-none min-h-[44px] sm:min-h-0 rounded-xl border border-slate-600 bg-[#18181b] px-3 sm:px-4 py-2 text-sm sm:py-2.5 sm:text-xs font-semibold text-gray-300 hover:bg-white/5"
               >
                 Annuler
               </button>
@@ -1975,7 +1975,7 @@ function DevisContenu() {
 
               <button
                 onClick={() => { setApercu(null); setSignatureData(null); setModeSignature(false); }}
-                className="rounded-xl border border-slate-600 bg-[#1E1E1E] px-4 py-2 text-xs font-semibold text-gray-300 hover:bg-[#1E1E1E]"
+                className="rounded-xl border border-slate-600 bg-[#18181b] px-4 py-2 text-xs font-semibold text-gray-300 hover:bg-[#18181b]"
               >
                 Fermer
               </button>
@@ -2020,7 +2020,7 @@ function DevisContenu() {
             />
 
             {modeSignature && (
-              <div className="mt-4 bg-[#1E1E1E] border border-slate-600 rounded-2xl p-6 space-y-4 print:hidden">
+              <div className="mt-4 bg-[#18181b] border border-slate-600 rounded-2xl p-6 space-y-4 print:hidden">
                 <h3 className="text-sm font-bold text-gray-200">✍️ Signature du client</h3>
                 <SignaturePad
                   label="Signature"
@@ -2054,7 +2054,7 @@ function DevisContenu() {
                   </button>
                   <button
                     onClick={() => setModeSignature(false)}
-                    className="rounded-xl border border-slate-600 bg-[#1E1E1E] px-4 py-2 text-xs font-semibold text-gray-300 hover:bg-[#1E1E1E] transition-all"
+                    className="rounded-xl border border-slate-600 bg-[#18181b] px-4 py-2 text-xs font-semibold text-gray-300 hover:bg-[#18181b] transition-all"
                   >
                     Annuler
                   </button>

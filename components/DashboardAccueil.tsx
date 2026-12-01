@@ -162,13 +162,13 @@ export default function DashboardAccueil({
   return (
     <div className="space-y-5 text-[#F5EFEA]">
       {/* ── 1. Actions rapides terrain ───────────────────────────────────── */}
-      <header className="rounded-2xl border border-white/10 bg-[#1B1511] p-4 sm:p-5 shadow-xs">
+      <header className="rounded-2xl border border-[#27272a] bg-[#18181b] p-4 sm:p-5 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-base font-bold text-[#F5EFEA] sm:text-lg">
               Actions rapides du jour
             </h2>
-            <p className="text-xs text-[#B8A99E]">
+            <p className="text-xs text-[#a1a1aa]">
               Dictée vocale instantanée, planning consolidé et bulletin météo complet.
             </p>
           </div>
@@ -184,14 +184,14 @@ export default function DashboardAccueil({
             </div>
             <Link
               href="/terrain"
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-white/10 bg-[#120F0D] px-3.5 py-2 text-xs font-bold text-[#F5EFEA] transition-colors hover:border-[#D96B27]/40 hover:bg-[#221B17]"
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[#3f3f46] bg-[#27272a] px-3.5 py-2 text-xs font-bold text-[#F5EFEA] transition-colors hover:border-[#D96B27]/40 hover:bg-[#27272a]"
             >
               <CalendarDays className="h-4 w-4 text-[#D96B27]" />
               Planning multi-métiers
             </Link>
             <Link
               href="/terrain/meteo"
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-white/10 bg-[#120F0D] px-3.5 py-2 text-xs font-bold text-[#F5EFEA] transition-colors hover:border-[#D96B27]/40 hover:bg-[#221B17]"
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[#3f3f46] bg-[#27272a] px-3.5 py-2 text-xs font-bold text-[#F5EFEA] transition-colors hover:border-[#D96B27]/40 hover:bg-[#27272a]"
             >
               <CloudSun className="h-4 w-4 text-[#D96B27]" />
               Météo complète
@@ -218,7 +218,7 @@ export default function DashboardAccueil({
               <span>{titreBulle}</span>
             </div>
             {texteDictee && (
-              <p className="mt-1.5 whitespace-pre-wrap text-[#B8A99E]">{texteDictee}</p>
+              <p className="mt-1.5 whitespace-pre-wrap text-[#a1a1aa]">{texteDictee}</p>
             )}
             {erreurDictee && <p className="mt-1 font-medium text-red-300">{erreurDictee}</p>}
           </div>
@@ -233,7 +233,7 @@ export default function DashboardAccueil({
 
       {/* ── 3. Impact météo sur les chantiers actifs (compact, sans doublon) ── */}
       {blocMeteo && (
-        <section className="rounded-2xl border border-white/10 bg-[#1B1511] p-4 sm:p-5 shadow-xs">
+        <section className="rounded-2xl border border-[#27272a] bg-[#18181b] p-4 sm:p-5 shadow-xs">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <h2 className="flex items-center gap-2 text-base font-bold text-[#F5EFEA] sm:text-lg">
               <CloudSun className="h-5 w-5 shrink-0 text-[#D96B27]" />
@@ -255,7 +255,7 @@ export default function DashboardAccueil({
         <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-2">
           {/* Colonne gauche : Chantiers à préparer */}
           {chantiersAPreparer && (
-            <section className="rounded-2xl border border-white/10 bg-[#1B1511] p-4 sm:p-5 shadow-xs">
+            <section className="rounded-2xl border border-[#27272a] bg-[#18181b] p-4 sm:p-5 shadow-xs">
               <div className="mb-3 flex items-center justify-between gap-2">
                 <h2 className="flex items-center gap-2 text-base font-bold text-[#F5EFEA]">
                   <HardHat className="h-5 w-5 shrink-0 text-[#D96B27]" />
@@ -270,7 +270,7 @@ export default function DashboardAccueil({
               </div>
 
               {chantiersAPreparer.length === 0 ? (
-                <div className="rounded-xl border border-dashed border-white/10 bg-[#120F0D] p-4 text-center text-xs text-[#8E7F74]">
+                <div className="rounded-xl border border-dashed border-[#3f3f46] bg-[#27272a] p-4 text-center text-xs text-[#a1a1aa]">
                   Aucun chantier en attente de préparation.
                 </div>
               ) : (
@@ -281,7 +281,7 @@ export default function DashboardAccueil({
                       <li key={c.id}>
                         <Link
                           href={urlHubChantier(c.id, c.metier)}
-                          className="group block rounded-xl border border-white/10 bg-[#120F0D] p-3.5 transition-all hover:border-[#D96B27]/50 hover:bg-[#221B17]"
+                          className="group block rounded-xl border border-[#3f3f46] bg-[#27272a] p-3.5 transition-all hover:border-[#D96B27]/50 hover:bg-[#27272a]"
                         >
                           <div className="flex items-start justify-between gap-2">
                             <div className="min-w-0">
@@ -294,11 +294,11 @@ export default function DashboardAccueil({
                                 {c.nom || 'Chantier sans nom'}
                               </p>
                             </div>
-                            <ArrowRight className="h-4 w-4 shrink-0 text-[#8E7F74] transition-transform group-hover:translate-x-1 group-hover:text-[#D96B27]" />
+                            <ArrowRight className="h-4 w-4 shrink-0 text-[#a1a1aa] transition-transform group-hover:translate-x-1 group-hover:text-[#D96B27]" />
                           </div>
                           {c.adresse && (
-                            <p className="mt-1 flex items-center gap-1 text-xs text-[#B8A99E]">
-                              <MapPin className="h-3 w-3 shrink-0 text-[#8E7F74]" />
+                            <p className="mt-1 flex items-center gap-1 text-xs text-[#a1a1aa]">
+                              <MapPin className="h-3 w-3 shrink-0 text-[#a1a1aa]" />
                               <span className="truncate">{c.adresse}</span>
                             </p>
                           )}
@@ -312,7 +312,7 @@ export default function DashboardAccueil({
           )}
 
           {/* Colonne droite : Alertes & Dernières notes */}
-          <section className="rounded-2xl border border-white/10 bg-[#1B1511] p-4 sm:p-5 shadow-xs space-y-5">
+          <section className="rounded-2xl border border-[#27272a] bg-[#18181b] p-4 sm:p-5 shadow-xs space-y-5">
             {notifications && (
               <div>
                 <div className="mb-2.5 flex items-center justify-between gap-2">
@@ -328,7 +328,7 @@ export default function DashboardAccueil({
                 </div>
 
                 {notifications.length === 0 ? (
-                  <div className="rounded-xl border border-dashed border-white/10 bg-[#120F0D] p-4 text-center text-xs text-[#8E7F74]">
+                  <div className="rounded-xl border border-dashed border-[#3f3f46] bg-[#27272a] p-4 text-center text-xs text-[#a1a1aa]">
                     Aucune alerte pour le moment.
                   </div>
                 ) : (
@@ -338,11 +338,11 @@ export default function DashboardAccueil({
                       const contenu = (
                         <>
                           <div className="flex items-center justify-between gap-2">
-                            <span className="rounded-full border border-white/10 bg-[#1B1511] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#B8A99E]">
+                            <span className="rounded-full border border-[#27272a] bg-[#18181b] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#a1a1aa]">
                               Alerte
                             </span>
                             {n.created_at && (
-                              <span className="shrink-0 text-[11px] text-[#8E7F74]">
+                              <span className="shrink-0 text-[11px] text-[#a1a1aa]">
                                 {new Date(n.created_at).toLocaleDateString('fr-FR')}
                               </span>
                             )}
@@ -357,7 +357,7 @@ export default function DashboardAccueil({
                             {n.titre}
                           </p>
                           {n.message && (
-                            <p className="mt-1 line-clamp-2 text-xs text-[#B8A99E]">{n.message}</p>
+                            <p className="mt-1 line-clamp-2 text-xs text-[#a1a1aa]">{n.message}</p>
                           )}
                         </>
                       );
@@ -365,7 +365,7 @@ export default function DashboardAccueil({
                       return (
                         <li
                           key={n.id}
-                          className="rounded-xl border border-white/10 bg-[#120F0D] p-3 transition-colors hover:border-[#D96B27]/40 hover:bg-[#221B17]"
+                          className="rounded-xl border border-[#3f3f46] bg-[#27272a] p-3 transition-colors hover:border-[#D96B27]/40 hover:bg-[#27272a]"
                         >
                           {lienNormalise ? (
                             <Link href={lienNormalise} className="group block">
@@ -397,7 +397,7 @@ export default function DashboardAccueil({
               </div>
 
               {dernieresNotes.length === 0 ? (
-                <div className="rounded-xl border border-dashed border-white/10 bg-[#120F0D] p-4 text-center text-xs text-[#8E7F74]">
+                <div className="rounded-xl border border-dashed border-[#3f3f46] bg-[#27272a] p-4 text-center text-xs text-[#a1a1aa]">
                   Aucune note récente. Dictez-en une ci-dessus.
                 </div>
               ) : (
@@ -406,20 +406,20 @@ export default function DashboardAccueil({
                     <Link
                       key={n.id}
                       href="/terrain/notes"
-                      className="group block rounded-xl border border-white/10 bg-[#120F0D] p-3 transition-colors hover:border-[#D96B27]/40 hover:bg-[#221B17]"
+                      className="group block rounded-xl border border-[#3f3f46] bg-[#27272a] p-3 transition-colors hover:border-[#D96B27]/40 hover:bg-[#27272a]"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="rounded-full border border-white/10 bg-[#1B1511] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#B8A99E]">
+                        <span className="rounded-full border border-[#27272a] bg-[#18181b] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#a1a1aa]">
                           Note
                         </span>
-                        <span className="shrink-0 text-[11px] text-[#8E7F74]">
+                        <span className="shrink-0 text-[11px] text-[#a1a1aa]">
                           {n.created_at ? new Date(n.created_at).toLocaleDateString('fr-FR') : ''}
                         </span>
                       </div>
                       <h3 className="mt-1.5 line-clamp-1 text-sm font-bold text-[#F5EFEA] group-hover:text-[#D96B27]">
                         {n.titre || 'Note sans titre'}
                       </h3>
-                      <p className="mt-0.5 line-clamp-2 text-xs text-[#B8A99E]">{n.contenu}</p>
+                      <p className="mt-0.5 line-clamp-2 text-xs text-[#a1a1aa]">{n.contenu}</p>
                     </Link>
                   ))}
                 </div>

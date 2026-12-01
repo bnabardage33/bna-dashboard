@@ -8,8 +8,8 @@ export default function Error({
   reset: () => void;
 }) {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#121212] text-gray-300 p-6">
-      <div className="bg-[#1E1E1E] p-8 rounded-2xl border border-white/5 max-w-md text-center space-y-4">
+    <div className="min-h-screen flex items-center justify-center bg-[#09090b] text-gray-300 p-6">
+      <div className="bg-[#18181b] p-8 rounded-2xl border border-[#27272a] max-w-md text-center space-y-4">
         <h2 className="text-xl font-bold text-red-400">Une erreur est survenue</h2>
         <p className="text-sm text-gray-400">
           {error.message || "Erreur inattendue. Veuillez réessayer."}

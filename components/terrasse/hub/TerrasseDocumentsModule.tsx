@@ -89,8 +89,8 @@ export default function TerrasseDocumentsModule({
   return (
     <div className="space-y-6 animate-in fade-in duration-200">
       {/* 1. En-tête & Action Devis Calepinage */}
-      <section className="rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511] p-5 sm:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
+      <section className="rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b] p-5 sm:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#27272a] pb-4">
           <div className="flex items-center gap-3">
             <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#D96B27]/20 bg-[#D96B27]/10 text-[#D96B27]">
               <FileSpreadsheet className="h-6 w-6" />
@@ -124,7 +124,7 @@ export default function TerrasseDocumentsModule({
               <h4 className="text-sm font-bold text-[#F5EFEA]">
                 Chiffrage Instantané depuis le Calepinage Terrasse
               </h4>
-              <p className="text-xs text-[#8E7F74] mt-0.5">
+              <p className="text-xs text-[#a1a1aa] mt-0.5">
                 Générez automatiquement un devis détaillé avec les métrés exacts ({surfaceM2.toFixed(1)} m² de lames, lambourdes, plots réglables, fixations et main-d&apos;œuvre).
               </p>
             </div>
@@ -132,7 +132,7 @@ export default function TerrasseDocumentsModule({
 
           <Link
             href={`/bureau/devis-factures?chantier_id=${chantierId}&from_terrasse=1`}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#D96B27]/40 bg-[#1B1511] px-4 py-2 text-xs font-bold text-[#D96B27] shadow-sm hover:bg-[#D96B27] hover:text-white transition-all shrink-0 self-start sm:self-auto"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#D96B27]/40 bg-[#18181b] px-4 py-2 text-xs font-bold text-[#D96B27] shadow-sm hover:bg-[#D96B27] hover:text-white transition-all shrink-0 self-start sm:self-auto"
           >
             <span>Pré-remplir un devis</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -141,9 +141,9 @@ export default function TerrasseDocumentsModule({
       </section>
 
       {/* 2. Liste des devis rattachés */}
-      <section className="rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511] p-5 sm:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
+      <section className="rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b] p-5 sm:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
         <div className="mb-4 flex items-center justify-between">
-          <h4 className="text-xs font-bold uppercase tracking-wider text-[#8E7F74]">
+          <h4 className="text-xs font-bold uppercase tracking-wider text-[#a1a1aa]">
             Devis Associés au Chantier ({devis.length})
           </h4>
         </div>
@@ -151,13 +151,13 @@ export default function TerrasseDocumentsModule({
         {loading ? (
           <p className="py-4 text-center text-xs text-gray-400">Chargement des devis...</p>
         ) : devis.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-white/10 p-6 text-center text-xs text-gray-500">
+          <div className="rounded-2xl border border-dashed border-[#27272a] p-6 text-center text-xs text-gray-500">
             Aucun devis n&apos;est actuellement rattaché à ce chantier terrasse.
           </div>
         ) : (
-          <div className="overflow-hidden rounded-xl border border-white/10">
+          <div className="overflow-hidden rounded-xl border border-[#27272a]">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#F7F7F6] text-[#8E7F74]">
+              <thead className="bg-[#F7F7F6] text-[#a1a1aa]">
                 <tr>
                   <th className="px-4 py-2.5 font-bold">N° Devis</th>
                   <th className="px-4 py-2.5 font-bold">Date d&apos;émission</th>
@@ -166,16 +166,16 @@ export default function TerrasseDocumentsModule({
                   <th className="px-4 py-2.5 text-right font-bold">Accès</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/10 text-[#F5EFEA]">
+              <tbody className="divide-y divide-[#27272a] text-[#F5EFEA]">
                 {devis.map((d) => (
-                  <tr key={d.id} className="hover:bg-[#120F0D]">
+                  <tr key={d.id} className="hover:bg-[#27272a]">
                     <td className="px-4 py-3 font-bold text-[#D96B27]">{d.numero}</td>
                     <td className="px-4 py-3 font-medium">
                       {new Date(d.date_emission).toLocaleDateString("fr-FR")}
                     </td>
-                    <td className="px-4 py-3 text-[#B8A99E]">{d.objet || "Pose de terrasse"}</td>
+                    <td className="px-4 py-3 text-[#a1a1aa]">{d.objet || "Pose de terrasse"}</td>
                     <td className="px-4 py-3">
-                      <span className="rounded-md border border-white/10 bg-[#120F0D] px-2 py-0.5 text-[11px] font-bold text-[#B8A99E]">
+                      <span className="rounded-md border border-[#3f3f46] bg-[#27272a] px-2 py-0.5 text-[11px] font-bold text-[#a1a1aa]">
                         {d.statut}
                       </span>
                     </td>
@@ -197,21 +197,21 @@ export default function TerrasseDocumentsModule({
       </section>
 
       {/* 3. Liste des factures rattachées */}
-      <section className="rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511] p-5 sm:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
-        <h4 className="mb-4 text-xs font-bold uppercase tracking-wider text-[#8E7F74]">
+      <section className="rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b] p-5 sm:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
+        <h4 className="mb-4 text-xs font-bold uppercase tracking-wider text-[#a1a1aa]">
           Factures & Situations de Travaux ({factures.length})
         </h4>
 
         {loading ? (
           <p className="py-4 text-center text-xs text-gray-400">Chargement des factures...</p>
         ) : factures.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-white/10 p-6 text-center text-xs text-gray-500">
+          <div className="rounded-2xl border border-dashed border-[#27272a] p-6 text-center text-xs text-gray-500">
             Aucune facture n&apos;a encore été émise pour ce chantier terrasse.
           </div>
         ) : (
-          <div className="overflow-hidden rounded-xl border border-white/10">
+          <div className="overflow-hidden rounded-xl border border-[#27272a]">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#F7F7F6] text-[#8E7F74]">
+              <thead className="bg-[#F7F7F6] text-[#a1a1aa]">
                 <tr>
                   <th className="px-4 py-2.5 font-bold">N° Facture</th>
                   <th className="px-4 py-2.5 font-bold">Type</th>
@@ -220,16 +220,16 @@ export default function TerrasseDocumentsModule({
                   <th className="px-4 py-2.5 text-right font-bold">Accès</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/10 text-[#F5EFEA]">
+              <tbody className="divide-y divide-[#27272a] text-[#F5EFEA]">
                 {factures.map((f) => (
-                  <tr key={f.id} className="hover:bg-[#120F0D]">
+                  <tr key={f.id} className="hover:bg-[#27272a]">
                     <td className="px-4 py-3 font-bold text-[#F5EFEA]">{f.numero}</td>
                     <td className="px-4 py-3 font-medium capitalize">{f.type_facture || "Acompte"}</td>
                     <td className="px-4 py-3">
                       {new Date(f.date_emission).toLocaleDateString("fr-FR")}
                     </td>
                     <td className="px-4 py-3">
-                      <span className="rounded-md border border-white/10 bg-[#120F0D] px-2 py-0.5 text-[11px] font-bold text-[#B8A99E]">
+                      <span className="rounded-md border border-[#3f3f46] bg-[#27272a] px-2 py-0.5 text-[11px] font-bold text-[#a1a1aa]">
                         {f.statut}
                       </span>
                     </td>
@@ -251,7 +251,7 @@ export default function TerrasseDocumentsModule({
       </section>
 
       {/* 4. Retenue de Garantie (5%) */}
-      <section className="rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511] p-5 sm:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
+      <section className="rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b] p-5 sm:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
         <RetenueGarantieChantier
           chantierId={chantierId}
           chantierNom={chantierNom}

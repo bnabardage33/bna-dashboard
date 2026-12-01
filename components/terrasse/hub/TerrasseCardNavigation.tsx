@@ -165,7 +165,7 @@ export default function TerrasseCardNavigation({
             Modules du Chantier Terrasse
           </h2>
         </div>
-        <span className="text-xs font-medium text-[#8E7F74]">
+        <span className="text-xs font-medium text-[#a1a1aa]">
           Sélectionnez une carte pour ouvrir son espace
         </span>
       </div>
@@ -178,7 +178,7 @@ export default function TerrasseCardNavigation({
               key={m.cle}
               type="button"
               onClick={() => onSelectionnerModule(m.cle)}
-              className="group relative flex flex-col text-left rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511] p-5 shadow-[0_10px_30px_rgba(0,0,0,0.03)] transition-all duration-200 hover:-translate-y-1 hover:border-[#D96B27]/60 hover:shadow-[0_15px_35px_rgba(184,91,43,0.08)] focus:outline-none focus:ring-2 focus:ring-[#B85B2B]"
+              className="group relative flex flex-col text-left rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b] p-5 shadow-[0_10px_30px_rgba(0,0,0,0.03)] transition-all duration-200 hover:-translate-y-1 hover:border-[#D96B27]/60 hover:shadow-[0_15px_35px_rgba(184,91,43,0.08)] focus:outline-none focus:ring-2 focus:ring-[#B85B2B]"
             >
               {/* En-tête de carte */}
               <div className="mb-3 flex items-start justify-between gap-2">
@@ -194,7 +194,7 @@ export default function TerrasseCardNavigation({
                       ? "bg-sky-50 text-sky-800 border border-sky-200"
                       : m.indicateur.couleur === "cuivre"
                       ? "bg-[#D96B27]/10 text-[#D96B27] border border-[#D96B27]/20"
-                      : "bg-[#120F0D] text-[#8E7F74] border border-white/10"
+                      : "bg-[#27272a] text-[#a1a1aa] border border-[#3f3f46]"
                   }`}
                 >
                   {m.indicateur.label}
@@ -208,12 +208,12 @@ export default function TerrasseCardNavigation({
               <p className="mt-0.5 text-xs font-semibold text-[#D96B27]">
                 {m.sousTitre}
               </p>
-              <p className="mt-2 text-xs leading-relaxed text-[#8E7F74] line-clamp-3">
+              <p className="mt-2 text-xs leading-relaxed text-[#a1a1aa] line-clamp-3">
                 {m.description}
               </p>
 
               {/* Action / Flèche */}
-              <div className="mt-auto pt-4 flex items-center justify-between border-t border-white/10 text-xs font-bold text-[#8E7F74] transition-colors group-hover:text-[#D96B27]">
+              <div className="mt-auto pt-4 flex items-center justify-between border-t border-[#27272a] text-xs font-bold text-[#a1a1aa] transition-colors group-hover:text-[#D96B27]">
                 <span>Accéder au module</span>
                 <ArrowRight className="h-4 w-4 text-[#D96B27] transition-transform duration-200 group-hover:translate-x-1" />
               </div>

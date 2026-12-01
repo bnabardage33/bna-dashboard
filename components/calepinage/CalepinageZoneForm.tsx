@@ -53,7 +53,7 @@ const CarteOuverture = memo(function CarteOuverture({
   onSupprimer: (o: Opening) => void;
 }) {
   return (
-    <li className="relative flex items-center gap-3 rounded-xl border border-[#333] bg-[#1E1E1E] p-3">
+    <li className="relative flex items-center gap-3 rounded-xl border border-[#333] bg-[#18181b] p-3">
       <span
         className={`shrink-0 rounded-full px-3 py-1 text-xs font-bold ${STYLE_TYPE[ouverture.type]}`}
       >
@@ -201,7 +201,7 @@ export default function CalepinageZoneForm({
       {toast && (
         <div
           role="status"
-          className={`fixed left-1/2 top-16 z-[300] max-w-[90vw] -translate-x-1/2 rounded-xl border bg-[#1E1E1E] px-4 py-3 text-sm font-bold shadow-xl shadow-black/40 ${
+          className={`fixed left-1/2 top-16 z-[300] max-w-[90vw] -translate-x-1/2 rounded-xl border bg-[#18181b] px-4 py-3 text-sm font-bold shadow-xl shadow-black/40 ${
             toast.erreur ? "border-red-500/40 text-red-400" : "border-emerald-500/40 text-emerald-400"
           }`}
         >
@@ -216,7 +216,7 @@ export default function CalepinageZoneForm({
             type="button"
             aria-label="Retour"
             onClick={onBack}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-xl text-gray-300 active:bg-[#1E1E1E]"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-xl text-gray-300 active:bg-[#18181b]"
           >
             ←
           </button>
@@ -241,7 +241,7 @@ export default function CalepinageZoneForm({
 
       <main className="flex-1 space-y-4 p-4">
         {/* 2. Paramètres (lecture seule, accordion) */}
-        <section className="rounded-xl border border-[#333] bg-[#1E1E1E]">
+        <section className="rounded-xl border border-[#333] bg-[#18181b]">
           <button
             type="button"
             aria-expanded={paramsOuverts}

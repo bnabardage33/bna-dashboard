@@ -108,8 +108,8 @@ export function PlanningItemModal({
 
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/75 backdrop-blur-xs p-4">
-      <div className="w-full max-w-md rounded-2xl border border-white/15 bg-[#1B1511] p-5 shadow-2xl text-white space-y-4">
-        <div className="flex items-start justify-between gap-3 border-b border-white/10 pb-3">
+      <div className="w-full max-w-md rounded-2xl border border-[#3f3f46] bg-[#18181b] p-5 shadow-2xl text-white space-y-4">
+        <div className="flex items-start justify-between gap-3 border-b border-[#27272a] pb-3">
           <div className="flex items-start gap-2.5 min-w-0">
             <span
               className="mt-1.5 h-3 w-3 rounded-full shrink-0"
@@ -126,11 +126,11 @@ export function PlanningItemModal({
                   {natureCfg.label}
                 </span>
                 {item.metier && (
-                  <span className="inline-block rounded-full border border-white/15 bg-white/5 px-2 py-0.5 text-[10px] font-semibold text-white/75">
+                  <span className="inline-block rounded-full border border-[#3f3f46] bg-white/5 px-2 py-0.5 text-[10px] font-semibold text-white/75">
                     {item.metier}
                   </span>
                 )}
-                <span className="inline-block rounded-full border border-white/15 bg-[#120F0D] px-2 py-0.5 text-[10px] font-semibold text-amber-200/80">
+                <span className="inline-block rounded-full border border-[#3f3f46] bg-[#27272a] px-2 py-0.5 text-[10px] font-semibold text-amber-200/80">
                   {item.statutLabel}
                 </span>
               </div>
@@ -186,7 +186,7 @@ export function PlanningItemModal({
                 <span className="text-white/70">Avancement chantier</span>
                 <span className="text-[#F59E0B]">{item.avancement}%</span>
               </div>
-              <div className="h-2 w-full rounded-full bg-black/40 border border-white/10 overflow-hidden">
+              <div className="h-2 w-full rounded-full bg-black/40 border border-[#27272a] overflow-hidden">
                 <div
                   className="h-full bg-gradient-to-r from-[#D96B27] to-[#F59E0B]"
                   style={{ width: `${item.avancement}%` }}
@@ -196,7 +196,7 @@ export function PlanningItemModal({
           )}
 
           {item.notes && (
-            <div className="rounded-xl border border-white/10 bg-[#120F0D] p-3">
+            <div className="rounded-xl border border-[#3f3f46] bg-[#27272a] p-3">
               <p className="text-[10px] font-bold uppercase tracking-wider text-white/45 mb-1">
                 Consignes &amp; Notes
               </p>
@@ -209,7 +209,7 @@ export function PlanningItemModal({
         {item.type === "chantier" && item.chantierId && (
           <form
             onSubmit={handleSaveChantierDates}
-            className="rounded-xl border border-white/10 bg-[#120F0D] p-3 space-y-2.5"
+            className="rounded-xl border border-[#3f3f46] bg-[#27272a] p-3 space-y-2.5"
           >
             <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#D96B27]">
               <Calendar className="h-3.5 w-3.5" />
@@ -222,7 +222,7 @@ export function PlanningItemModal({
                   type="date"
                   value={dateDebut}
                   onChange={(e) => setDateDebut(e.target.value)}
-                  className="w-full h-9 rounded-lg border border-white/15 bg-[#1B1511] px-2 text-xs text-white focus:border-[#D96B27] focus:outline-none"
+                  className="w-full h-9 rounded-lg border border-[#3f3f46] bg-[#18181b] px-2 text-xs text-white focus:border-[#D96B27] focus:outline-none"
                 />
               </div>
               <div>
@@ -231,7 +231,7 @@ export function PlanningItemModal({
                   type="date"
                   value={dateFin}
                   onChange={(e) => setDateFin(e.target.value)}
-                  className="w-full h-9 rounded-lg border border-white/15 bg-[#1B1511] px-2 text-xs text-white focus:border-[#D96B27] focus:outline-none"
+                  className="w-full h-9 rounded-lg border border-[#3f3f46] bg-[#18181b] px-2 text-xs text-white focus:border-[#D96B27] focus:outline-none"
                 />
               </div>
             </div>
@@ -262,7 +262,7 @@ export function PlanningItemModal({
         )}
 
         {/* Actions */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-white/10">
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#27272a]">
           <div className="flex flex-wrap items-center gap-2">
             {item.type === "rdv" && !confirmDelete && (
               <>
@@ -302,7 +302,7 @@ export function PlanningItemModal({
                 <button
                   type="button"
                   onClick={() => setConfirmDelete(false)}
-                  className="h-9 px-2.5 rounded-xl border border-white/15 text-xs text-white/70 hover:text-white cursor-pointer"
+                  className="h-9 px-2.5 rounded-xl border border-[#3f3f46] text-xs text-white/70 hover:text-white cursor-pointer"
                 >
                   Annuler
                 </button>
@@ -324,7 +324,7 @@ export function PlanningItemModal({
           <button
             type="button"
             onClick={onClose}
-            className="h-9 px-3.5 rounded-xl border border-white/15 bg-[#120F0D] text-xs font-semibold text-white/75 hover:text-white cursor-pointer"
+            className="h-9 px-3.5 rounded-xl border border-[#3f3f46] bg-[#27272a] text-xs font-semibold text-white/75 hover:text-white cursor-pointer"
           >
             Fermer
           </button>

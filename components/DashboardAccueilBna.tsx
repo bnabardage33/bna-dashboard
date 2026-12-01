@@ -345,7 +345,7 @@ export default function DashboardAccueilBna() {
           >
             <Link
               href="/terrain/chantier"
-              className="rounded-2xl border border-white/10 bg-[#1B1511]/90 p-4 hover:border-[#D96B27]/50 transition-colors"
+              className="rounded-2xl border border-[#27272a] bg-[#18181b]/90 p-4 hover:border-[#D96B27]/50 transition-colors"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider">
@@ -365,7 +365,7 @@ export default function DashboardAccueilBna() {
 
             <Link
               href="/bureau/devis-factures"
-              className="rounded-2xl border border-white/10 bg-[#1B1511]/90 p-4 hover:border-[#D96B27]/50 transition-colors"
+              className="rounded-2xl border border-[#27272a] bg-[#18181b]/90 p-4 hover:border-[#D96B27]/50 transition-colors"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider">
@@ -383,7 +383,7 @@ export default function DashboardAccueilBna() {
 
             <Link
               href="/bureau/factures"
-              className="rounded-2xl border border-white/10 bg-[#1B1511]/90 p-4 hover:border-[#D96B27]/50 transition-colors"
+              className="rounded-2xl border border-[#27272a] bg-[#18181b]/90 p-4 hover:border-[#D96B27]/50 transition-colors"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider">
@@ -401,7 +401,7 @@ export default function DashboardAccueilBna() {
 
             <Link
               href="/planning"
-              className="rounded-2xl border border-white/10 bg-[#1B1511]/90 p-4 hover:border-[#D96B27]/60 transition-colors cursor-pointer"
+              className="rounded-2xl border border-[#27272a] bg-[#18181b]/90 p-4 hover:border-[#D96B27]/60 transition-colors cursor-pointer"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider">
@@ -423,7 +423,7 @@ export default function DashboardAccueilBna() {
           {/* Rangée 2 : Météo Chantier + Accès rapides */}
           <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             {/* Carte Météo Chantier */}
-            <div className="rounded-2xl border border-white/10 bg-[#1B1511]/90 p-4 sm:p-5 flex flex-col justify-between gap-3">
+            <div className="rounded-2xl border border-[#27272a] bg-[#18181b]/90 p-4 sm:p-5 flex flex-col justify-between gap-3">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <div className="flex items-center gap-2">
@@ -482,7 +482,7 @@ export default function DashboardAccueilBna() {
                 ].map((slot) => (
                   <div
                     key={slot.label}
-                    className="rounded-xl border border-white/10 bg-black/25 p-2 text-center"
+                    className="rounded-xl border border-[#27272a] bg-black/25 p-2 text-center"
                   >
                     <p className="text-[10px] font-semibold text-gray-400">{slot.label}</p>
                     <p className="mt-1 text-sm font-bold text-white">
@@ -497,7 +497,7 @@ export default function DashboardAccueilBna() {
             </div>
 
             {/* Carte Accès rapides */}
-            <div className="rounded-2xl border border-white/10 bg-[#1B1511]/90 p-4 sm:p-5">
+            <div className="rounded-2xl border border-[#27272a] bg-[#18181b]/90 p-4 sm:p-5">
               <div className="mb-3 flex items-center justify-between">
                 <h2 className="text-sm font-bold text-white">Accès rapides</h2>
                 <span className="text-[11px] text-amber-200/70">Actions métier</span>
@@ -505,7 +505,7 @@ export default function DashboardAccueilBna() {
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                 <Link
                   href="/bureau/clients"
-                  className="flex flex-col items-center justify-center gap-1 rounded-xl border border-white/10 bg-black/25 p-3 text-center hover:border-[#D96B27]/50 hover:bg-[#D96B27]/15 transition-colors"
+                  className="flex flex-col items-center justify-center gap-1 rounded-xl border border-[#27272a] bg-black/25 p-3 text-center hover:border-[#D96B27]/50 hover:bg-[#D96B27]/15 transition-colors"
                 >
                   <UserCheck className="h-5 w-5 text-[#D96B27]" />
                   <span className="text-[11px] font-semibold text-gray-200 leading-tight">
@@ -518,7 +518,7 @@ export default function DashboardAccueilBna() {
 
                 <Link
                   href="/calepinage"
-                  className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-black/25 p-3 text-center hover:border-[#D96B27]/50 hover:bg-[#D96B27]/15 transition-colors"
+                  className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-[#27272a] bg-black/25 p-3 text-center hover:border-[#D96B27]/50 hover:bg-[#D96B27]/15 transition-colors"
                 >
                   <Layers className="h-5 w-5 text-[#D96B27]" />
                   <span className="text-[11px] font-semibold text-gray-200 leading-tight">
@@ -528,7 +528,7 @@ export default function DashboardAccueilBna() {
 
                 <Link
                   href="/terrain/terrasse"
-                  className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-black/25 p-3 text-center hover:border-[#D96B27]/50 hover:bg-[#D96B27]/15 transition-colors"
+                  className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-[#27272a] bg-black/25 p-3 text-center hover:border-[#D96B27]/50 hover:bg-[#D96B27]/15 transition-colors"
                 >
                   <Ruler className="h-5 w-5 text-[#D96B27]" />
                   <span className="text-[11px] font-semibold text-gray-200 leading-tight">
@@ -538,7 +538,7 @@ export default function DashboardAccueilBna() {
 
                 <Link
                   href="/terrain/cloture"
-                  className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-black/25 p-3 text-center hover:border-[#D96B27]/50 hover:bg-[#D96B27]/15 transition-colors"
+                  className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-[#27272a] bg-black/25 p-3 text-center hover:border-[#D96B27]/50 hover:bg-[#D96B27]/15 transition-colors"
                 >
                   <Fence className="h-5 w-5 text-[#D96B27]" />
                   <span className="text-[11px] font-semibold text-gray-200 leading-tight">
@@ -548,7 +548,7 @@ export default function DashboardAccueilBna() {
 
                 <Link
                   href="/bureau/sav"
-                  className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-black/25 p-3 text-center hover:border-[#D96B27]/50 hover:bg-[#D96B27]/15 transition-colors"
+                  className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-[#27272a] bg-black/25 p-3 text-center hover:border-[#D96B27]/50 hover:bg-[#D96B27]/15 transition-colors"
                 >
                   <Wrench className="h-5 w-5 text-[#D96B27]" />
                   <span className="text-[11px] font-semibold text-gray-200 leading-tight">
@@ -573,7 +573,7 @@ export default function DashboardAccueilBna() {
           {/* Rangée 3 : Chantiers en cours + Répartition des métiers */}
           <section className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-4">
             {/* Chantiers en cours */}
-            <div className="rounded-2xl border border-white/10 bg-[#1B1511]/90 p-4 sm:p-5">
+            <div className="rounded-2xl border border-[#27272a] bg-[#18181b]/90 p-4 sm:p-5">
               <div className="mb-3 flex items-center justify-between gap-2">
                 <h2 className="flex items-center gap-2 text-sm font-bold text-white">
                   <HardHat className="h-4 w-4 text-[#D96B27]" />
@@ -593,7 +593,7 @@ export default function DashboardAccueilBna() {
                   Chargement des chantiers...
                 </p>
               ) : chantiersActifs.length === 0 ? (
-                <div className="rounded-xl border border-dashed border-white/10 bg-black/20 p-6 text-center text-xs text-gray-400">
+                <div className="rounded-xl border border-dashed border-[#27272a] bg-black/20 p-6 text-center text-xs text-gray-400">
                   Aucun chantier actif pour le moment.{" "}
                   <Link href="/terrain/chantier" className="font-bold text-[#D96B27] hover:underline">
                     Créer un chantier
@@ -605,7 +605,7 @@ export default function DashboardAccueilBna() {
                   <div className="hidden md:block overflow-x-auto">
                     <table className="w-full text-left text-xs">
                       <thead>
-                        <tr className="border-b border-white/10 text-[11px] uppercase tracking-wider text-gray-400">
+                        <tr className="border-b border-[#27272a] text-[11px] uppercase tracking-wider text-gray-400">
                           <th className="pb-2 font-semibold">Chantier</th>
                           <th className="pb-2 font-semibold">Métier</th>
                           <th className="pb-2 font-semibold">Avancement</th>
@@ -633,7 +633,7 @@ export default function DashboardAccueilBna() {
                                 </Link>
                               </td>
                               <td className="py-2.5 pr-3">
-                                <span className="rounded-full border border-white/10 bg-white/[0.05] px-2 py-0.5 text-[10px] font-semibold text-amber-100/80">
+                                <span className="rounded-full border border-[#27272a] bg-white/[0.05] px-2 py-0.5 text-[10px] font-semibold text-amber-100/80">
                                   {met}
                                 </span>
                               </td>
@@ -675,13 +675,13 @@ export default function DashboardAccueilBna() {
                         <Link
                           key={c.id}
                           href={href}
-                          className="block rounded-xl border border-white/10 bg-black/25 p-3 hover:border-[#D96B27]/40"
+                          className="block rounded-xl border border-[#27272a] bg-black/25 p-3 hover:border-[#D96B27]/40"
                         >
                           <div className="flex items-center justify-between gap-2">
                             <span className="text-xs font-bold text-white truncate">
                               {c.nom || c.client_nom || "Chantier"}
                             </span>
-                            <span className="rounded-full border border-white/10 bg-white/[0.06] px-2 py-0.5 text-[10px] font-semibold text-amber-200">
+                            <span className="rounded-full border border-[#27272a] bg-white/[0.06] px-2 py-0.5 text-[10px] font-semibold text-amber-200">
                               {met}
                             </span>
                           </div>
@@ -708,7 +708,7 @@ export default function DashboardAccueilBna() {
             </div>
 
             {/* Répartition des métiers (Donut SVG) */}
-            <div className="rounded-2xl border border-white/10 bg-[#1B1511]/90 p-4 sm:p-5 flex flex-col justify-between">
+            <div className="rounded-2xl border border-[#27272a] bg-[#18181b]/90 p-4 sm:p-5 flex flex-col justify-between">
               <div className="mb-2 flex items-center justify-between">
                 <h2 className="text-sm font-bold text-white">Répartition des métiers</h2>
                 <span className="text-[11px] text-gray-400">{repartitionMetiers.total} dossiers</span>
@@ -771,7 +771,7 @@ export default function DashboardAccueilBna() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 gap-2 pt-2 border-t border-white/10 text-center">
+              <div className="grid grid-cols-3 gap-2 pt-2 border-t border-[#27272a] text-center">
                 <div>
                   <div className="flex items-center justify-center gap-1.5 text-[11px] text-gray-300">
                     <span className="h-2 w-2 rounded-full bg-[#D96B27]" />

@@ -153,11 +153,11 @@ export default function EnvoyerCommandeModal({
       onClick={onClose}
     >
       <div
-        className="bg-surface w-full max-w-xl max-h-[90vh] flex flex-col rounded-2xl border border-white/10 shadow-2xl text-white overflow-hidden animate-in fade-in"
+        className="bg-surface w-full max-w-xl max-h-[90vh] flex flex-col rounded-2xl border border-[#27272a] shadow-2xl text-white overflow-hidden animate-in fade-in"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-white/10 px-6 py-4 shrink-0 bg-[#252525]">
+        <div className="flex items-center justify-between border-b border-[#3f3f46] px-6 py-4 shrink-0 bg-[#27272a]">
           <div className="flex items-center gap-2.5">
             <div className="p-2 rounded-xl bg-red-600/20 text-red-400">
               <Mail className="h-5 w-5" />
@@ -174,7 +174,7 @@ export default function EnvoyerCommandeModal({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-gray-400 hover:bg-[#1E1E1E] hover:text-white transition-colors"
+            className="rounded-lg p-1.5 text-gray-400 hover:bg-[#18181b] hover:text-white transition-colors"
             aria-label="Fermer"
           >
             ✕
@@ -184,7 +184,7 @@ export default function EnvoyerCommandeModal({
         {/* Corps avec scroll si nécessaire */}
         <div className="p-6 overflow-y-auto space-y-5 flex-1">
           {/* Badge Provider Outlook V1 */}
-          <div className="flex items-center justify-between p-3 rounded-xl bg-slate-900/60 border border-white/15/50 text-xs">
+          <div className="flex items-center justify-between p-3 rounded-xl bg-slate-900/60 border border-[#3f3f46]/50 text-xs">
             <span className="text-gray-300 font-medium flex items-center gap-1.5">
               <span>📮</span> Provider actif : <strong className="text-white">Outlook Personnel (SMTP)</strong>
             </span>
@@ -229,7 +229,7 @@ export default function EnvoyerCommandeModal({
                   value={destinataireEmail}
                   onChange={(e) => setDestinataireEmail(e.target.value)}
                   placeholder="contact@fournisseur.fr"
-                  className="w-full rounded-xl border border-white/15 bg-slate-900/50 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-red-500 focus:outline-none"
+                  className="w-full rounded-xl border border-[#3f3f46] bg-slate-900/50 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-red-500 focus:outline-none"
                 />
               </div>
 
@@ -242,7 +242,7 @@ export default function EnvoyerCommandeModal({
                   value={destinataireNom}
                   onChange={(e) => setDestinataireNom(e.target.value)}
                   placeholder="Ex : M. Dupont (Commercial)"
-                  className="w-full rounded-xl border border-white/15 bg-slate-900/50 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-red-500 focus:outline-none"
+                  className="w-full rounded-xl border border-[#3f3f46] bg-slate-900/50 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-red-500 focus:outline-none"
                 />
               </div>
             </div>
@@ -257,7 +257,7 @@ export default function EnvoyerCommandeModal({
                 required
                 value={objet}
                 onChange={(e) => setObjet(e.target.value)}
-                className="w-full rounded-xl border border-white/15 bg-slate-900/50 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-red-500 focus:outline-none"
+                className="w-full rounded-xl border border-[#3f3f46] bg-slate-900/50 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-red-500 focus:outline-none"
               />
             </div>
 
@@ -271,12 +271,12 @@ export default function EnvoyerCommandeModal({
                 value={messagePersonnalise}
                 onChange={(e) => setMessagePersonnalise(e.target.value)}
                 placeholder="Précisions de livraison, code d'accès chantier ou contact chef de chantier..."
-                className="w-full rounded-xl border border-white/15 bg-slate-900/50 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-red-500 focus:outline-none"
+                className="w-full rounded-xl border border-[#3f3f46] bg-slate-900/50 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-red-500 focus:outline-none"
               />
             </div>
 
             {/* Badge Pièce Jointe PDF */}
-            <div className="flex items-center gap-2 p-2.5 rounded-xl border border-white/10 bg-black/20 text-xs text-gray-300">
+            <div className="flex items-center gap-2 p-2.5 rounded-xl border border-[#27272a] bg-black/20 text-xs text-gray-300">
               <Paperclip className="h-4 w-4 text-red-400 shrink-0" />
               <div className="flex-1 truncate">
                 <span className="font-semibold text-white">Bon_de_Commande_{refCommande}.pdf</span>
@@ -289,7 +289,7 @@ export default function EnvoyerCommandeModal({
           </form>
 
           {/* Section Historique des envois */}
-          <div className="pt-2 border-t border-white/10">
+          <div className="pt-2 border-t border-[#27272a]">
             <div className="flex items-center justify-between mb-2">
               <span className="text-2xs font-bold uppercase tracking-wider text-gray-400 flex items-center gap-1">
                 <Clock className="h-3 w-3" /> Historique des envois
@@ -320,7 +320,7 @@ export default function EnvoyerCommandeModal({
                   return (
                     <div
                       key={h.id}
-                      className="flex items-center justify-between p-2 rounded-lg bg-black/20 border border-white/5 text-2xs"
+                      className="flex items-center justify-between p-2 rounded-lg bg-black/20 border border-[#27272a] text-2xs"
                     >
                       <div className="truncate">
                         <span className="text-gray-300 font-medium">
@@ -355,12 +355,12 @@ export default function EnvoyerCommandeModal({
         </div>
 
         {/* Footer */}
-        <div className="p-4 border-t border-white/10 flex justify-end gap-3 bg-[#252525] shrink-0">
+        <div className="p-4 border-t border-[#3f3f46] flex justify-end gap-3 bg-[#27272a] shrink-0">
           <button
             type="button"
             onClick={onClose}
             disabled={loading}
-            className="rounded-xl border border-slate-600 px-4 py-2 text-xs font-semibold text-gray-300 hover:bg-[#1E1E1E] transition-colors disabled:opacity-50"
+            className="rounded-xl border border-slate-600 px-4 py-2 text-xs font-semibold text-gray-300 hover:bg-[#18181b] transition-colors disabled:opacity-50"
           >
             Fermer
           </button>

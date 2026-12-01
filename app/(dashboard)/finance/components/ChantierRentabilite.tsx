@@ -56,8 +56,8 @@ export default function ChantierRentabilite({
 
   if (isLoading) {
     return (
-      <div className="flex h-64 items-center justify-center rounded-xl border border-white/10 bg-[#1E1E1E]/50">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-white/10 border-t-transparent"></div>
+      <div className="flex h-64 items-center justify-center rounded-xl border border-[#27272a] bg-[#18181b]/50">
+        <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#27272a] border-t-transparent"></div>
       </div>
     );
   }
@@ -85,10 +85,10 @@ export default function ChantierRentabilite({
         </div>
       )}
 
-      <div className="rounded-xl border border-white/10 bg-[#1B1511] overflow-hidden">
+      <div className="rounded-xl border border-[#27272a] bg-[#18181b] overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm text-[#B8A99E]">
-            <thead className="border-b border-white/10 bg-[#221B17] text-xs uppercase text-[#B8A99E]">
+          <table className="w-full text-left text-sm text-[#a1a1aa]">
+            <thead className="border-b border-[#3f3f46] bg-[#27272a] text-xs uppercase text-[#a1a1aa]">
               <tr>
                 <th className="px-4 py-3 font-medium">Chantier</th>
                 <th className="px-4 py-3 font-medium text-center">TVA</th>
@@ -101,7 +101,7 @@ export default function ChantierRentabilite({
                 <th className="px-4 py-3 font-medium text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/10">
+            <tbody className="divide-y divide-[#27272a]">
               {rentabilites
                 .filter(
                   (r) =>
@@ -132,7 +132,7 @@ export default function ChantierRentabilite({
                             </span>
                           )}
                         </div>
-                        <div className="text-xs text-[#8E7F74]">{r.client_nom}</div>
+                        <div className="text-xs text-[#a1a1aa]">{r.client_nom}</div>
                       </td>
                       <td className="px-4 py-3 text-center">
                         <select
@@ -142,7 +142,7 @@ export default function ChantierRentabilite({
                             void handleChangerTva(r.chantier_id, parseFloat(e.target.value))
                           }
                           title={OPTIONS_TVA_BTP.map((o) => o.aide).join(" | ")}
-                          className="rounded-lg border border-white/10 bg-[#120F0D] px-2 py-1 text-xs font-semibold text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none"
+                          className="rounded-lg border border-[#3f3f46] bg-[#27272a] px-2 py-1 text-xs font-semibold text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none"
                         >
                           <option value={20}>20%</option>
                           <option value={10}>10%</option>
@@ -155,7 +155,7 @@ export default function ChantierRentabilite({
                     <td className="px-4 py-3 text-center">
                       <div className="flex flex-col items-center gap-1">
                         <span className="text-xs font-bold text-gray-400">{r.avancement_reel || 0}%</span>
-                        <div className="w-16 h-1.5 bg-[#1E1E1E] rounded-full overflow-hidden">
+                        <div className="w-16 h-1.5 bg-[#18181b] rounded-full overflow-hidden">
                           <div className="h-full bg-cyan-400 rounded-full" style={{ width: `${Math.min(r.avancement_reel || 0, 100)}%` }}></div>
                         </div>
                       </div>
@@ -180,7 +180,7 @@ export default function ChantierRentabilite({
                       </span>
                     </td>
                     <td className="px-4 py-3 text-center">
-                      <span className="inline-flex rounded-full bg-[#1E1E1E] px-2 py-1 text-2xs font-semibold uppercase text-gray-300">
+                      <span className="inline-flex rounded-full bg-[#18181b] px-2 py-1 text-2xs font-semibold uppercase text-gray-300">
                         {r.statut || "en_cours"}
                       </span>
                     </td>
@@ -189,7 +189,7 @@ export default function ChantierRentabilite({
                         <button
                           onClick={() => setPrintingBilan(r)}
                           disabled={!!printingBilan}
-                          className="flex items-center justify-center rounded p-1.5 text-gray-400 hover:bg-[#1E1E1E] hover:text-gray-400 transition-colors disabled:opacity-50"
+                          className="flex items-center justify-center rounded p-1.5 text-gray-400 hover:bg-[#18181b] hover:text-gray-400 transition-colors disabled:opacity-50"
                           title="Générer le Bilan Analytique"
                         >
                           <BarChart2 className="h-4 w-4" />
@@ -197,7 +197,7 @@ export default function ChantierRentabilite({
                         <button
                           onClick={() => handleSupprimerChantier(r.chantier_id, r.nom)}
                           disabled={supprimantId === r.chantier_id}
-                          className="flex items-center justify-center rounded p-1.5 text-gray-400 hover:bg-[#1E1E1E] hover:text-rose-400 transition-colors disabled:opacity-50"
+                          className="flex items-center justify-center rounded p-1.5 text-gray-400 hover:bg-[#18181b] hover:text-rose-400 transition-colors disabled:opacity-50"
                           title="Supprimer le chantier"
                         >
                           <Trash2 className="h-4 w-4" />

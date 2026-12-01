@@ -43,11 +43,11 @@ const EMOJI_VIGILANCE: Record<string, string> = {
 };
 
 const COULEUR_BORDURE: Record<string, string> = {
-  vert: "border-white/10",
-  jaune: "border-white/10",
-  orange: "border-white/10",
+  vert: "border-[#27272a]",
+  jaune: "border-[#27272a]",
+  orange: "border-[#27272a]",
   rouge: "border-red-500/40",
-  indisponible: "border-white/10",
+  indisponible: "border-[#27272a]",
 };
 
 // Libellés du RISQUE TECHNIQUE (distinct de la vigilance officielle).
@@ -240,7 +240,7 @@ export default function BureauRapportsIntemperiesPage() {
           className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
             filtre === "tous"
               ? "bg-[#D96B27] text-white"
-              : "border border-white/10 bg-[#1B1511] text-gray-300 hover:border-[#D96B27]/40"
+              : "border border-[#27272a] bg-[#18181b] text-gray-300 hover:border-[#D96B27]/40"
           }`}
         >
           Tous ({rapports.length})
@@ -250,7 +250,7 @@ export default function BureauRapportsIntemperiesPage() {
           className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
             filtre === "a_valider"
               ? "bg-[#D96B27] text-white"
-              : "border border-white/10 bg-[#1B1511] text-gray-300 hover:border-[#D96B27]/40"
+              : "border border-[#27272a] bg-[#18181b] text-gray-300 hover:border-[#D96B27]/40"
           }`}
         >
           À valider ({aValiderCount})
@@ -260,7 +260,7 @@ export default function BureauRapportsIntemperiesPage() {
           className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
             filtre === "arretes"
               ? "bg-[#D96B27] text-white"
-              : "border border-white/10 bg-[#1B1511] text-gray-300 hover:border-[#D96B27]/40"
+              : "border border-[#27272a] bg-[#18181b] text-gray-300 hover:border-[#D96B27]/40"
           }`}
         >
           Journées arrêtées
@@ -277,8 +277,8 @@ export default function BureauRapportsIntemperiesPage() {
             <Link
               key={r.id}
               href={`/rapports-intemperies/${r.id}`}
-              className={`block rounded-xl border bg-[#1B1511] p-4 transition-colors hover:border-[#D96B27]/50 ${
-                COULEUR_BORDURE[r.vigilance_officielle] ?? "border-white/10"
+              className={`block rounded-xl border bg-[#18181b] p-4 transition-colors hover:border-[#D96B27]/50 ${
+                COULEUR_BORDURE[r.vigilance_officielle] ?? "border-[#27272a]"
               }`}
             >
               <div className="flex items-center justify-between gap-2">
@@ -307,7 +307,7 @@ export default function BureauRapportsIntemperiesPage() {
                     }}
                     title={`Supprimer ${r.numero || "ce rapport"}`}
                     aria-label={`Supprimer le rapport ${r.numero || r.id}`}
-                    className="rounded-lg border border-white/10 bg-[#120F0D] p-1.5 text-gray-400 transition-colors hover:border-red-500/50 hover:bg-red-950/40 hover:text-red-300"
+                    className="rounded-lg border border-[#3f3f46] bg-[#27272a] p-1.5 text-gray-400 transition-colors hover:border-red-500/50 hover:bg-red-950/40 hover:text-red-300"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
@@ -340,7 +340,7 @@ export default function BureauRapportsIntemperiesPage() {
           }}
         >
           <div
-            className="w-full max-w-md rounded-2xl border border-[#D96B27]/30 bg-[#1B1511] p-5 shadow-2xl"
+            className="w-full max-w-md rounded-2xl border border-[#D96B27]/30 bg-[#18181b] p-5 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-3">
@@ -362,13 +362,13 @@ export default function BureauRapportsIntemperiesPage() {
                 disabled={suppressionEnCours}
                 onClick={() => setRapportASupprimer(null)}
                 aria-label="Fermer"
-                className="rounded-lg p-1 text-gray-400 hover:bg-[#120F0D] hover:text-white disabled:opacity-50"
+                className="rounded-lg p-1 text-gray-400 hover:bg-[#27272a] hover:text-white disabled:opacity-50"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <p className="mt-3 rounded-xl border border-white/10 bg-[#120F0D] p-3 text-xs text-gray-300">
+            <p className="mt-3 rounded-xl border border-[#3f3f46] bg-[#27272a] p-3 text-xs text-gray-300">
               Cette action est définitive. Le rapport{" "}
               <span className="font-semibold text-white">
                 {rapportASupprimer.numero || rapportASupprimer.id}
@@ -381,7 +381,7 @@ export default function BureauRapportsIntemperiesPage() {
                 type="button"
                 disabled={suppressionEnCours}
                 onClick={() => setRapportASupprimer(null)}
-                className="rounded-xl border border-white/10 bg-[#120F0D] px-3.5 py-2 text-xs font-semibold text-gray-300 hover:border-white/20 hover:text-white disabled:opacity-50"
+                className="rounded-xl border border-[#3f3f46] bg-[#27272a] px-3.5 py-2 text-xs font-semibold text-gray-300 hover:border-white/20 hover:text-white disabled:opacity-50"
               >
                 Annuler
               </button>

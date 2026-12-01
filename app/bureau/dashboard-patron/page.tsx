@@ -216,7 +216,7 @@ export default function DashboardPatronPage() {
               value={inputTreso}
               onChange={(e) => setInputTreso(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && enregistrerTreso()}
-              className="mt-1 rounded-lg border border-white/10 bg-[#121212] px-3 py-2 text-sm text-white w-40"
+              className="mt-1 rounded-lg border border-[#27272a] bg-[#121212] px-3 py-2 text-sm text-white w-40"
               aria-label="Trésorerie actuelle"
             />
           </div>
@@ -305,7 +305,7 @@ export default function DashboardPatronPage() {
       </Surface>
 
       {data.synthese_par_metier && data.synthese_par_metier.length > 0 && (
-        <Surface className="p-4 border border-white/10 bg-[#1B1511]" radius="2xl">
+        <Surface className="p-4 border border-[#27272a] bg-[#18181b]" radius="2xl">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
             <h2 className="text-sm font-bold text-[#F5EFEA]">
               Répartition par corps d&apos;état (3 métiers)
@@ -326,7 +326,7 @@ export default function DashboardPatronPage() {
                   className={`rounded-xl px-3 py-1 text-xs font-semibold border transition-colors cursor-pointer ${
                     metierFilter === opt.key
                       ? "border-[#D96B27] bg-[#D96B27] text-white"
-                      : "border-white/10 bg-[#120F0D] text-[#B8A99E] hover:text-white"
+                      : "border-[#3f3f46] bg-[#27272a] text-[#a1a1aa] hover:text-white"
                   }`}
                 >
                   {opt.label}
@@ -347,8 +347,8 @@ export default function DashboardPatronPage() {
                   }
                   className={`text-left rounded-xl border p-3.5 transition-all cursor-pointer ${
                     actif
-                      ? "border-white/15 bg-[#120F0D] hover:border-[#D96B27]/50"
-                      : "border-white/5 bg-[#120F0D]/40 opacity-50"
+                      ? "border-[#3f3f46] bg-[#27272a] hover:border-[#D96B27]/50"
+                      : "border-[#27272a] bg-[#27272a]/40 opacity-50"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -357,18 +357,18 @@ export default function DashboardPatronPage() {
                     >
                       {cfg.label}
                     </span>
-                    <span className="text-[11px] text-[#8E7F74]">
+                    <span className="text-[11px] text-[#a1a1aa]">
                       {m.nb_chantiers} chantier(s)
                     </span>
                   </div>
                   <div className="mt-2.5 flex items-baseline justify-between gap-2">
-                    <span className="text-xs text-[#B8A99E]">Budget HT</span>
+                    <span className="text-xs text-[#a1a1aa]">Budget HT</span>
                     <span className="text-sm font-bold text-[#F5EFEA]">
                       {fmtEuro(m.budget_ht)}
                     </span>
                   </div>
                   <div className="mt-1 flex items-baseline justify-between gap-2">
-                    <span className="text-xs text-[#B8A99E]">Marge HT</span>
+                    <span className="text-xs text-[#a1a1aa]">Marge HT</span>
                     <span
                       className={`text-sm font-bold ${
                         m.marge_ht >= 0 ? "text-emerald-400" : "text-rose-400"
@@ -400,7 +400,7 @@ export default function DashboardPatronPage() {
               .map((c, i) => {
                 const cfg = METIER_BADGE_CONFIG[normaliserMetierCode(c.metier)];
                 return (
-                  <div key={c.id} className="rounded-lg border border-white/10 bg-[#121212]/50 p-3">
+                  <div key={c.id} className="rounded-lg border border-[#27272a] bg-[#09090b]/50 p-3">
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-xs font-medium text-white truncate">
                         {i + 1}. {c.nom}
@@ -443,7 +443,7 @@ export default function DashboardPatronPage() {
               .map((c, i) => {
                 const cfg = METIER_BADGE_CONFIG[normaliserMetierCode(c.metier)];
                 return (
-                  <div key={c.id} className="rounded-lg border border-rose-500/20 bg-[#121212]/50 p-3">
+                  <div key={c.id} className="rounded-lg border border-rose-500/20 bg-[#09090b]/50 p-3">
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-xs font-medium text-white truncate">
                         {i + 1}. {c.nom}
@@ -484,7 +484,7 @@ export default function DashboardPatronPage() {
               <p className="text-xs text-gray-500 italic">Aucune dépense en attente</p>
             )}
           </div>
-          <p className="text-2xs text-gray-500 mt-3 border-t border-white/10 pt-2">
+          <p className="text-2xs text-gray-500 mt-3 border-t border-[#27272a] pt-2">
             Total à payer : <span className="text-rose-400 font-bold">{fmtEuro(depenses_a_payer)}</span>
             {parametres.charges_fixes_mensuelles > 0 && (
               <span> · dont charges fixes {fmtEuro(parametres.charges_fixes_mensuelles)}/mois (reparties sur la projection)</span>
@@ -511,12 +511,12 @@ export default function DashboardPatronPage() {
                 {a.action && (
                   <div className="flex items-center gap-1.5 shrink-0">
                     {a.action.mailto && (
-                      <a href={a.action.mailto} className="text-xs font-medium text-gray-200 hover:text-white px-3 py-1.5 rounded-lg bg-white/5 border border-white/10">
+                      <a href={a.action.mailto} className="text-xs font-medium text-gray-200 hover:text-white px-3 py-1.5 rounded-lg bg-white/5 border border-[#27272a]">
                         Relancer
                       </a>
                     )}
                     {a.action.href && (
-                      <a href={a.action.href} className="flex items-center gap-1 text-xs font-medium text-gray-200 hover:text-white px-3 py-1.5 rounded-lg bg-white/5 border border-white/10">
+                      <a href={a.action.href} className="flex items-center gap-1 text-xs font-medium text-gray-200 hover:text-white px-3 py-1.5 rounded-lg bg-white/5 border border-[#27272a]">
                         {a.action.label}
                         <ArrowRight size={12} />
                       </a>

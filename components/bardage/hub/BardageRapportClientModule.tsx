@@ -14,7 +14,7 @@ export default function BardageRapportClientModule({
   return (
     <div className="space-y-6">
       {/* En-tête du module Rapport Client Bardage */}
-      <div className="rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511] p-5 sm:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
+      <div className="rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b] p-5 sm:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#D96B27]/20 bg-[#D96B27]/10 text-[#D96B27]">
@@ -24,7 +24,7 @@ export default function BardageRapportClientModule({
               <h3 className="text-base font-bold text-[#F5EFEA]">
                 Compte-Rendu d&apos;Intervention &amp; Rapport Client
               </h3>
-              <p className="text-xs text-[#8E7F74]">
+              <p className="text-xs text-[#a1a1aa]">
                 Synthèse d&apos;activité, relevés météo, photos d&apos;avancement et transmission directe au client
               </p>
             </div>

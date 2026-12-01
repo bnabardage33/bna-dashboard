@@ -15,7 +15,7 @@ export default async function Home() {
   }
 
   return (
-    <div className="min-h-screen bg-[#120F0D]">
+    <div className="min-h-screen bg-[#09090b]">
       <DashboardAccueilBna />
     </div>
   );

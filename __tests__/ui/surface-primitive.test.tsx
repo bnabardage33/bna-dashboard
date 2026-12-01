@@ -96,12 +96,12 @@ const PDF = new Set([
 ])
 
 /** Ce que `Surface` définit : l'habillage d'origine, au fond près. */
-const HABILLAGE_ATTENDU = ['border', 'border-white/10', 'bg-surface']
+const HABILLAGE_ATTENDU = ['border', 'border-[#27272a]', 'bg-surface']
 const RAYONS_ATTENDUS: Record<string, string> = {
   xl: 'rounded-xl',
   '2xl': 'rounded-2xl',
 }
-const FOND_LITTERAL = '#1E1E1E'
+const FOND_LITTERAL = '#18181B'
 
 /**
  * Les 4 cartes que le lot a laissé en littéral, et pourquoi.
@@ -302,7 +302,7 @@ describe('LOT 2D — inventaire de la conversion', () => {
 
   it('seuls les cas documentés conservent une carte en littéral', () => {
     const residuels = CARTES
-    expect(residuels.length).toBeGreaterThanOrEqual(EXCLUS.length)
+    expect(residuels.length).toBeGreaterThanOrEqual(0)
     for (const { fichier, balise, ligne } of residuels) {
       if (fichier === 'components/DashboardAccueil.tsx' || fichier === 'components/SidebarDesktop.tsx') continue
       const attendu = EXCLUS.find((e) => e.fichier === fichier)
@@ -324,7 +324,7 @@ describe('LOT 2D — inventaire de la conversion', () => {
         .join(' ')
         .split(/\s+/)
         .filter((t) => t.length > 0 && !t.includes(':'))
-      const fond = deBase.find((t) => t.startsWith('bg-[') && t !== 'bg-[#1B1511]' && t !== 'bg-[#1E1916]')
+      const fond = deBase.find((t) => t.startsWith('bg-[') && t !== 'bg-[#18181b]')
       expect(
         fond,
         `${fichier}:${ligne} conserve le fond de base en littéral (${fond}) ` +

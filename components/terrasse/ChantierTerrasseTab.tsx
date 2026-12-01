@@ -267,8 +267,8 @@ export default function ChantierTerrasseTab({
 
   if (loading) {
     return (
-      <div className="flex h-64 items-center justify-center rounded-2xl border border-white/10 bg-[#120F0D]">
-        <div className="flex items-center gap-3 text-sm text-[#8E7F74]">
+      <div className="flex h-64 items-center justify-center rounded-2xl border border-[#3f3f46] bg-[#27272a]">
+        <div className="flex items-center gap-3 text-sm text-[#a1a1aa]">
           <Loader2 className="h-5 w-5 animate-spin text-[#D96B27]" />
           Chargement du module Terrasse DTU 51.4…
         </div>
@@ -279,7 +279,7 @@ export default function ChantierTerrasseTab({
   return (
     <div className="space-y-5">
       {/* Barre d'en-tête du sous-onglet Terrasse */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511] p-4 sm:p-5 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b] p-4 sm:p-5 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
         <div>
           <div className="flex items-center gap-2">
             <span className="text-base">🪵</span>
@@ -290,7 +290,7 @@ export default function ChantierTerrasseTab({
               Indépendant Bardage
             </span>
           </div>
-          <p className="mt-1 text-xs text-[#8E7F74]">
+          <p className="mt-1 text-xs text-[#a1a1aa]">
             Platelage extérieur bois, lambourdage, plots réglables, escaliers et garde-corps
           </p>
         </div>
@@ -315,7 +315,7 @@ export default function ChantierTerrasseTab({
           <button
             onClick={handleExportPdf}
             disabled={exportingPdf}
-            className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#120F0D] hover:bg-[#221B17] hover:border-[#D96B27]/40 px-3.5 py-2 text-xs font-semibold text-[#F5EFEA] transition shadow-xs disabled:opacity-50"
+            className="flex items-center gap-1.5 rounded-xl border border-[#3f3f46] bg-[#27272a] hover:bg-[#27272a] hover:border-[#D96B27]/40 px-3.5 py-2 text-xs font-semibold text-[#F5EFEA] transition shadow-xs disabled:opacity-50"
             title="Exporter la fiche technique et rapport de conformité DTU 51.4 en PDF"
           >
             {exportingPdf ? <Loader2 size={13} className="animate-spin" /> : <FileText size={13} />}
@@ -325,7 +325,7 @@ export default function ChantierTerrasseTab({
           <button
             onClick={handleExportExcel}
             disabled={exportingExcel}
-            className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#120F0D] hover:bg-[#221B17] hover:border-[#D96B27]/40 px-3.5 py-2 text-xs font-semibold text-[#F5EFEA] transition shadow-xs disabled:opacity-50"
+            className="flex items-center gap-1.5 rounded-xl border border-[#3f3f46] bg-[#27272a] hover:bg-[#27272a] hover:border-[#D96B27]/40 px-3.5 py-2 text-xs font-semibold text-[#F5EFEA] transition shadow-xs disabled:opacity-50"
             title="Exporter le quantitatif complet en Excel"
           >
             {exportingExcel ? <Loader2 size={13} className="animate-spin" /> : <FileSpreadsheet size={13} />}
@@ -346,13 +346,13 @@ export default function ChantierTerrasseTab({
           onglets défilent au doigt au lieu de déborder ; sur desktop, tout
           tient, le comportement est inchangé. (Motif identique à la fiche
           chantier, app/terrain/chantier/[id]/page.tsx.) */}
-      <div className="flex gap-2 overflow-x-auto scrollbar-hide border-b border-white/10 pb-3 -mx-1 px-1">
+      <div className="flex gap-2 overflow-x-auto scrollbar-hide border-b border-[#27272a] pb-3 -mx-1 px-1">
         <button
           onClick={() => setSousOnglet("config")}
           className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-4 py-2 text-xs font-bold transition-all ${
             sousOnglet === "config"
               ? "bg-[#23272B] text-white shadow-xs"
-              : "bg-[#120F0D] text-[#8E7F74] hover:text-[#F5EFEA] hover:bg-[#221B17] border border-white/10"
+              : "bg-[#27272a] text-[#a1a1aa] hover:text-[#F5EFEA] hover:bg-[#27272a] border border-[#3f3f46]"
           }`}
         >
           <SlidersHorizontal size={14} />
@@ -364,7 +364,7 @@ export default function ChantierTerrasseTab({
           className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-4 py-2 text-xs font-bold transition-all ${
             sousOnglet === "plan2d"
               ? "bg-[#23272B] text-white shadow-xs"
-              : "bg-[#120F0D] text-[#8E7F74] hover:text-[#F5EFEA] hover:bg-[#221B17] border border-white/10"
+              : "bg-[#27272a] text-[#a1a1aa] hover:text-[#F5EFEA] hover:bg-[#27272a] border border-[#3f3f46]"
           }`}
         >
           <LayoutGrid size={14} />
@@ -376,7 +376,7 @@ export default function ChantierTerrasseTab({
           className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-4 py-2 text-xs font-bold transition-all ${
             sousOnglet === "vue3d"
               ? "bg-[#23272B] text-white shadow-xs"
-              : "bg-[#120F0D] text-[#8E7F74] hover:text-[#F5EFEA] hover:bg-[#221B17] border border-white/10"
+              : "bg-[#27272a] text-[#a1a1aa] hover:text-[#F5EFEA] hover:bg-[#27272a] border border-[#3f3f46]"
           }`}
         >
           <Rotate3d size={14} />
@@ -388,7 +388,7 @@ export default function ChantierTerrasseTab({
           className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-4 py-2 text-xs font-bold transition-all ${
             sousOnglet === "reservations"
               ? "bg-[#23272B] text-white shadow-xs"
-              : "bg-[#120F0D] text-[#8E7F74] hover:text-[#F5EFEA] hover:bg-[#221B17] border border-white/10"
+              : "bg-[#27272a] text-[#a1a1aa] hover:text-[#F5EFEA] hover:bg-[#27272a] border border-[#3f3f46]"
           }`}
         >
           <Box size={14} />
@@ -400,7 +400,7 @@ export default function ChantierTerrasseTab({
           className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-4 py-2 text-xs font-bold transition-all ${
             sousOnglet === "quantitatif"
               ? "bg-[#23272B] text-white shadow-xs"
-              : "bg-[#120F0D] text-[#8E7F74] hover:text-[#F5EFEA] hover:bg-[#221B17] border border-white/10"
+              : "bg-[#27272a] text-[#a1a1aa] hover:text-[#F5EFEA] hover:bg-[#27272a] border border-[#3f3f46]"
           }`}
         >
           <FileSpreadsheet size={14} />
@@ -430,13 +430,13 @@ export default function ChantierTerrasseTab({
 
       {sousOnglet === "reservations" && (
         <div className="space-y-6">
-          <div className="rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511] p-5 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
+          <div className="rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b] p-5 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
             <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
               <div>
                 <h3 className="text-xs font-bold uppercase tracking-wider text-[#D96B27] flex items-center gap-2">
                   🕳️ Réservations & Trémies dans le platelage
                 </h3>
-                <p className="mt-1 text-xs text-[#8E7F74]">
+                <p className="mt-1 text-xs text-[#a1a1aa]">
                   Découpes intégrées (piscines, trappes de visite, skimmers, arbres, poteaux) avec renforts de lambourdes automatiques.
                 </p>
               </div>
@@ -469,7 +469,7 @@ export default function ChantierTerrasseTab({
                 </button>
                 <button
                   onClick={() => handleAddReservation("poteau")}
-                  className="flex items-center gap-1 rounded-xl bg-[#120F0D] border border-white/10 px-3 py-1.5 text-xs font-bold text-[#F5EFEA] hover:bg-[#221B17] transition shadow-2xs"
+                  className="flex items-center gap-1 rounded-xl bg-[#27272a] border border-[#3f3f46] px-3 py-1.5 text-xs font-bold text-[#F5EFEA] hover:bg-[#27272a] transition shadow-2xs"
                 >
                   <Plus size={12} /> + Poteau
                 </button>
@@ -477,14 +477,14 @@ export default function ChantierTerrasseTab({
             </div>
 
             {reservations.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-[#DCDCDC] bg-[#120F0D] p-8 text-center text-xs text-[#8E7F74]">
+              <div className="rounded-xl border border-dashed border-[#DCDCDC] bg-[#27272a] p-8 text-center text-xs text-[#a1a1aa]">
                 Aucune réservation configurée. Cliquez sur les boutons ci-dessus pour intégrer une piscine, une trappe ou un obstacle.
               </div>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="border-b border-white/10 text-3xs font-semibold uppercase text-[#8E7F74]">
+                    <tr className="border-b border-[#27272a] text-3xs font-semibold uppercase text-[#a1a1aa]">
                       <th className="py-2.5 px-3">Type</th>
                       <th className="py-2.5 px-3">Nom</th>
                       <th className="py-2.5 px-3">Pos X (m)</th>
@@ -495,9 +495,9 @@ export default function ChantierTerrasseTab({
                       <th className="py-2.5 px-3 text-right">Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-white/10">
+                  <tbody className="divide-y divide-[#27272a]">
                     {reservations.map((res, idx) => (
-                      <tr key={idx} className="hover:bg-[#120F0D] transition">
+                      <tr key={idx} className="hover:bg-[#27272a] transition">
                         <td className="py-2.5 px-3 font-semibold text-[#F5EFEA] capitalize">
                           {res.type_reservation === "piscine" && "🏊 Piscine"}
                           {res.type_reservation === "trappe" && "🚪 Trappe"}
@@ -511,7 +511,7 @@ export default function ChantierTerrasseTab({
                             type="text"
                             value={res.nom}
                             onChange={(e) => handleUpdateReservation(idx, { nom: e.target.value })}
-                            className="rounded-lg border border-white/10 bg-[#120F0D] focus:bg-[#1E1916] px-2 py-1 text-xs text-[#F5EFEA] focus:border-[#D96B27]"
+                            className="rounded-lg border border-[#3f3f46] bg-[#27272a] focus:bg-[#18181b] px-2 py-1 text-xs text-[#F5EFEA] focus:border-[#D96B27]"
                           />
                         </td>
                         <td className="py-2.5 px-3">
@@ -521,7 +521,7 @@ export default function ChantierTerrasseTab({
                             min="0"
                             value={res.x}
                             onChange={(e) => handleUpdateReservation(idx, { x: parseFloat(e.target.value) || 0 })}
-                            className="w-20 rounded-lg border border-white/10 bg-[#120F0D] focus:bg-[#1E1916] px-2 py-1 text-xs text-[#F5EFEA] focus:border-[#D96B27]"
+                            className="w-20 rounded-lg border border-[#3f3f46] bg-[#27272a] focus:bg-[#18181b] px-2 py-1 text-xs text-[#F5EFEA] focus:border-[#D96B27]"
                           />
                         </td>
                         <td className="py-2.5 px-3">
@@ -531,7 +531,7 @@ export default function ChantierTerrasseTab({
                             min="0"
                             value={res.y}
                             onChange={(e) => handleUpdateReservation(idx, { y: parseFloat(e.target.value) || 0 })}
-                            className="w-20 rounded-lg border border-white/10 bg-[#120F0D] focus:bg-[#1E1916] px-2 py-1 text-xs text-[#F5EFEA] focus:border-[#D96B27]"
+                            className="w-20 rounded-lg border border-[#3f3f46] bg-[#27272a] focus:bg-[#18181b] px-2 py-1 text-xs text-[#F5EFEA] focus:border-[#D96B27]"
                           />
                         </td>
                         <td className="py-2.5 px-3">
@@ -542,7 +542,7 @@ export default function ChantierTerrasseTab({
                               min="0.1"
                               value={res.largeur ?? 0.6}
                               onChange={(e) => handleUpdateReservation(idx, { largeur: parseFloat(e.target.value) || 0.6 })}
-                              className="w-20 rounded-lg border border-white/10 bg-[#120F0D] focus:bg-[#1E1916] px-2 py-1 text-xs text-[#F5EFEA] focus:border-[#D96B27]"
+                              className="w-20 rounded-lg border border-[#3f3f46] bg-[#27272a] focus:bg-[#18181b] px-2 py-1 text-xs text-[#F5EFEA] focus:border-[#D96B27]"
                             />
                           )}
                         </td>
@@ -554,7 +554,7 @@ export default function ChantierTerrasseTab({
                               min="0.1"
                               value={res.longueur ?? 0.6}
                               onChange={(e) => handleUpdateReservation(idx, { longueur: parseFloat(e.target.value) || 0.6 })}
-                              className="w-20 rounded-lg border border-white/10 bg-[#120F0D] focus:bg-[#1E1916] px-2 py-1 text-xs text-[#F5EFEA] focus:border-[#D96B27]"
+                              className="w-20 rounded-lg border border-[#3f3f46] bg-[#27272a] focus:bg-[#18181b] px-2 py-1 text-xs text-[#F5EFEA] focus:border-[#D96B27]"
                             />
                           )}
                         </td>
@@ -566,7 +566,7 @@ export default function ChantierTerrasseTab({
                               min="0.1"
                               value={res.diametre ?? 0.8}
                               onChange={(e) => handleUpdateReservation(idx, { diametre: parseFloat(e.target.value) || 0.8 })}
-                              className="w-20 rounded-lg border border-white/10 bg-[#120F0D] focus:bg-[#1E1916] px-2 py-1 text-xs text-[#F5EFEA] focus:border-[#D96B27]"
+                              className="w-20 rounded-lg border border-[#3f3f46] bg-[#27272a] focus:bg-[#18181b] px-2 py-1 text-xs text-[#F5EFEA] focus:border-[#D96B27]"
                             />
                           )}
                         </td>
@@ -638,7 +638,7 @@ export default function ChantierTerrasseTab({
                     <div className="mt-3 space-y-3 text-xs">
                       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                         <div>
-                          <label className="block text-3xs font-semibold text-[#B8A99E] mb-1">
+                          <label className="block text-3xs font-semibold text-[#a1a1aa] mb-1">
                             Mode de plateau
                           </label>
                           <select
@@ -651,7 +651,7 @@ export default function ChantierTerrasseTab({
                                 },
                               })
                             }
-                            className="w-full rounded-lg border border-[#DCDCDC] bg-[#1B1511] px-2.5 py-1.5 text-xs text-[#F5EFEA] focus:border-[#D96B27]"
+                            className="w-full rounded-lg border border-[#DCDCDC] bg-[#18181b] px-2.5 py-1.5 text-xs text-[#F5EFEA] focus:border-[#D96B27]"
                           >
                             <option value="1_plateau">1 Plateau monobloc</option>
                             <option value="2_demi_plateaux">2 Demi-plateaux (ouverture centrale symétrique)</option>
@@ -659,7 +659,7 @@ export default function ChantierTerrasseTab({
                         </div>
 
                         <div>
-                          <label className="block text-3xs font-semibold text-[#B8A99E] mb-1">
+                          <label className="block text-3xs font-semibold text-[#a1a1aa] mb-1">
                             Sens de refoulement
                           </label>
                           <select
@@ -676,7 +676,7 @@ export default function ChantierTerrasseTab({
                                 },
                               })
                             }
-                            className="w-full rounded-lg border border-[#DCDCDC] bg-[#1B1511] px-2.5 py-1.5 text-xs text-[#F5EFEA] focus:border-[#D96B27]"
+                            className="w-full rounded-lg border border-[#DCDCDC] bg-[#18181b] px-2.5 py-1.5 text-xs text-[#F5EFEA] focus:border-[#D96B27]"
                           >
                             <option value="droite">➡️ Vers la droite (latéral)</option>
                             <option value="gauche">⬅️ Vers la gauche (latéral)</option>
@@ -686,7 +686,7 @@ export default function ChantierTerrasseTab({
                         </div>
 
                         <div>
-                          <label className="block text-3xs font-semibold text-[#B8A99E] mb-1">
+                          <label className="block text-3xs font-semibold text-[#a1a1aa] mb-1">
                             Motorisation (NF P90-308)
                           </label>
                           <select
@@ -699,7 +699,7 @@ export default function ChantierTerrasseTab({
                                 },
                               })
                             }
-                            className="w-full rounded-lg border border-[#DCDCDC] bg-[#1B1511] px-2.5 py-1.5 text-xs text-[#F5EFEA] focus:border-[#D96B27]"
+                            className="w-full rounded-lg border border-[#DCDCDC] bg-[#18181b] px-2.5 py-1.5 text-xs text-[#F5EFEA] focus:border-[#D96B27]"
                           >
                             <option value="aucune">Manuelle (sans moteur)</option>
                             <option value="solaire">☀️ Solaire autonome 24V (Batteries + Panneau PV)</option>
@@ -710,7 +710,7 @@ export default function ChantierTerrasseTab({
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                         <div>
-                          <label className="block text-3xs font-semibold text-[#B8A99E] mb-1">
+                          <label className="block text-3xs font-semibold text-[#a1a1aa] mb-1">
                             Hauteur châssis alu (mm)
                           </label>
                           <input
@@ -727,12 +727,12 @@ export default function ChantierTerrasseTab({
                                 },
                               })
                             }
-                            className="w-full rounded-lg border border-[#DCDCDC] bg-[#1B1511] px-2.5 py-1.5 text-xs text-[#F5EFEA] focus:border-[#D96B27]"
+                            className="w-full rounded-lg border border-[#DCDCDC] bg-[#18181b] px-2.5 py-1.5 text-xs text-[#F5EFEA] focus:border-[#D96B27]"
                           />
                         </div>
 
                         <div>
-                          <label className="block text-3xs font-semibold text-[#B8A99E] mb-1">
+                          <label className="block text-3xs font-semibold text-[#a1a1aa] mb-1">
                             Jeu périphérique (mm)
                           </label>
                           <input
@@ -749,19 +749,19 @@ export default function ChantierTerrasseTab({
                                 },
                               })
                             }
-                            className="w-full rounded-lg border border-[#DCDCDC] bg-[#1B1511] px-2.5 py-1.5 text-xs text-[#F5EFEA] focus:border-[#D96B27]"
+                            className="w-full rounded-lg border border-[#DCDCDC] bg-[#18181b] px-2.5 py-1.5 text-xs text-[#F5EFEA] focus:border-[#D96B27]"
                           />
                         </div>
 
                         <div>
-                          <label className="block text-3xs font-semibold text-[#B8A99E] mb-1">
+                          <label className="block text-3xs font-semibold text-[#a1a1aa] mb-1">
                             Charge exploitation plateau
                           </label>
                           <input
                             type="text"
                             disabled
                             value="2,5 kN/m² (250 kg/m²)"
-                            className="w-full rounded-lg border border-white/10 bg-[#120F0D] px-2.5 py-1.5 text-xs text-gray-500 cursor-not-allowed"
+                            className="w-full rounded-lg border border-[#3f3f46] bg-[#27272a] px-2.5 py-1.5 text-xs text-gray-500 cursor-not-allowed"
                           />
                         </div>
                       </div>
@@ -769,7 +769,7 @@ export default function ChantierTerrasseTab({
                       {/* DISSOCIATION ESTHÉTIQUE ESSENCE / FINITION PLATEAU MOBILE */}
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-sky-100">
                         <div>
-                          <label className="block text-3xs font-semibold text-[#B8A99E] mb-1">
+                          <label className="block text-3xs font-semibold text-[#a1a1aa] mb-1">
                             Finition / Essence plateau mobile
                           </label>
                           <select
@@ -782,7 +782,7 @@ export default function ChantierTerrasseTab({
                                 },
                               })
                             }
-                            className="w-full rounded-lg border border-[#DCDCDC] bg-[#1B1511] px-2.5 py-1.5 text-xs text-[#F5EFEA] focus:border-[#D96B27]"
+                            className="w-full rounded-lg border border-[#DCDCDC] bg-[#18181b] px-2.5 py-1.5 text-xs text-[#F5EFEA] focus:border-[#D96B27]"
                           >
                             <option value="">Identique à la plage fixe ({config.essence_bois})</option>
                             <option value="ipe">Bois exotique Ipé (brun foncé)</option>
@@ -798,7 +798,7 @@ export default function ChantierTerrasseTab({
                         {(mob.essence_bois === "composite" ||
                           (!mob.essence_bois && config.essence_bois === "composite")) && (
                           <div>
-                            <label className="block text-3xs font-semibold text-[#B8A99E] mb-1">
+                            <label className="block text-3xs font-semibold text-[#a1a1aa] mb-1">
                               Teinte composite du plateau mobile
                             </label>
                             <select
@@ -811,7 +811,7 @@ export default function ChantierTerrasseTab({
                                   },
                                 })
                               }
-                              className="w-full rounded-lg border border-[#DCDCDC] bg-[#1B1511] px-2.5 py-1.5 text-xs text-[#F5EFEA] focus:border-[#D96B27]"
+                              className="w-full rounded-lg border border-[#DCDCDC] bg-[#18181b] px-2.5 py-1.5 text-xs text-[#F5EFEA] focus:border-[#D96B27]"
                             >
                               <option value="anthracite">Gris Anthracite (RAL 7016)</option>
                               <option value="brun">Brun Havane / Marron chaud</option>

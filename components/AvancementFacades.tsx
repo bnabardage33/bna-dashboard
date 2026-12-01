@@ -439,7 +439,7 @@ export default function AvancementFacades({
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center p-8 text-xs font-semibold text-[#8E7F74]">
+      <div className="flex items-center justify-center p-8 text-xs font-semibold text-[#a1a1aa]">
         <Loader2 className="mr-2 h-4 w-4 animate-spin text-[#D96B27]" /> Chargement de l&apos;avancement du chantier...
       </div>
     );
@@ -448,8 +448,8 @@ export default function AvancementFacades({
   return (
     <div className="space-y-6">
       {/* 1. En-tête Général du Suivi d'Avancement (Thème clair BNA) */}
-      <div className="rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511] p-5 sm:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
+      <div className="rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b] p-5 sm:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#27272a] pb-4">
           <div className="flex items-center gap-3">
             <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#D96B27]/20 bg-[#D96B27]/10 text-[#D96B27]">
               <Building2 className="h-5 w-5" />
@@ -458,7 +458,7 @@ export default function AvancementFacades({
               <h2 className="text-base sm:text-lg font-bold text-[#F5EFEA]">
                 Avancement du Chantier &amp; Suivi des Façades
               </h2>
-              <p className="text-xs text-[#8E7F74]">
+              <p className="text-xs text-[#a1a1aa]">
                 Configuration personnalisée ({facades.length} façade{facades.length > 1 ? "s" : ""}) · {totalEtapes} étapes techniques totales
               </p>
             </div>
@@ -466,9 +466,9 @@ export default function AvancementFacades({
 
           {/* Indicateurs de synthèse en haut à droite */}
           <div className="flex items-center gap-2 sm:gap-3">
-            <div className="flex items-center gap-3 rounded-xl bg-[#120F0D] px-3.5 py-1.5 border border-white/10">
+            <div className="flex items-center gap-3 rounded-xl bg-[#27272a] px-3.5 py-1.5 border border-[#3f3f46]">
               <div className="text-right">
-                <p className="text-[10px] font-bold uppercase tracking-wider text-[#8E7F74]">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-[#a1a1aa]">
                   Avancement Global
                 </p>
                 <p
@@ -481,7 +481,7 @@ export default function AvancementFacades({
               </div>
               <div className="h-7 w-px bg-white/10" />
               <div className="text-right">
-                <p className="text-[10px] font-bold uppercase tracking-wider text-[#8E7F74]">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-[#a1a1aa]">
                   Étapes Validées
                 </p>
                 <p className="text-xs sm:text-sm font-bold text-[#F5EFEA]">
@@ -497,7 +497,7 @@ export default function AvancementFacades({
               className={`flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition ${
                 configOuverte
                   ? "border-[#D96B27] bg-[#D96B27]/10 text-[#D96B27]"
-                  : "border-white/10 bg-[#120F0D] text-[#F5EFEA] hover:border-[#D96B27]"
+                  : "border-[#3f3f46] bg-[#27272a] text-[#F5EFEA] hover:border-[#D96B27]"
               }`}
               title="Configurer le nombre et les noms des façades"
             >
@@ -517,14 +517,14 @@ export default function AvancementFacades({
                   Configuration des Façades du Chantier
                 </h3>
               </div>
-              <p className="text-2xs text-[#8E7F74]">
+              <p className="text-2xs text-[#a1a1aa]">
                 Adapter le nombre de façades (1 à 4) et saisir les noms réels du chantier.
               </p>
             </div>
 
             {/* Sélecteur du nombre de façades (1, 2, 3 ou 4) */}
             <div>
-              <label className="block text-2xs font-bold uppercase tracking-wider text-[#8E7F74] mb-2">
+              <label className="block text-2xs font-bold uppercase tracking-wider text-[#a1a1aa] mb-2">
                 Nombre de façades à traiter
               </label>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -538,7 +538,7 @@ export default function AvancementFacades({
                       className={`flex flex-col items-center justify-center rounded-xl border p-2.5 sm:p-3 transition text-center ${
                         estSelectionne
                           ? "border-[#D96B27] bg-[#D96B27] text-white shadow-sm"
-                          : "border-white/10 bg-[#1B1511] text-[#F5EFEA] hover:border-[#D96B27]/50"
+                          : "border-[#27272a] bg-[#18181b] text-[#F5EFEA] hover:border-[#D96B27]/50"
                       }`}
                     >
                       <span className="text-sm sm:text-base font-black">
@@ -546,7 +546,7 @@ export default function AvancementFacades({
                       </span>
                       <span
                         className={`text-3xs mt-0.5 ${
-                          estSelectionne ? "text-white/80" : "text-[#8E7F74]"
+                          estSelectionne ? "text-white/80" : "text-[#a1a1aa]"
                         }`}
                       >
                         {nb * 4} étapes totales
@@ -559,13 +559,13 @@ export default function AvancementFacades({
 
             {/* Saisie des noms personnalisés de chaque façade */}
             <div>
-              <label className="block text-2xs font-bold uppercase tracking-wider text-[#8E7F74] mb-2">
+              <label className="block text-2xs font-bold uppercase tracking-wider text-[#a1a1aa] mb-2">
                 Noms des façades actives
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {facades.map((f, idx) => (
                   <div key={f.id} className="space-y-1">
-                    <label className="text-3xs font-semibold text-[#8E7F74]">
+                    <label className="text-3xs font-semibold text-[#a1a1aa]">
                       Façade n°{idx + 1} ({f.id})
                     </label>
                     <input
@@ -573,7 +573,7 @@ export default function AvancementFacades({
                       value={f.label}
                       onChange={(e) => handleChangerNomFacade(idx, e.target.value)}
                       placeholder={`Ex: Façade ${idx + 1}, Façade rue, Pignon...`}
-                      className="w-full rounded-xl border border-white/10 bg-[#1B1511] px-3 py-2 text-xs font-semibold text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none"
+                      className="w-full rounded-xl border border-[#27272a] bg-[#18181b] px-3 py-2 text-xs font-semibold text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none"
                     />
                   </div>
                 ))}
@@ -604,7 +604,7 @@ export default function AvancementFacades({
                     onClick={() =>
                       setAvertissementReduction({ ouvert: false, nouveauNb: nbFacadesChoisi, facadesImpactees: [] })
                     }
-                    className="rounded-lg border border-amber-300 bg-[#1B1511] px-3 py-1.5 text-xs font-semibold text-[#B8A99E] hover:bg-[#120F0D]"
+                    className="rounded-lg border border-amber-300 bg-[#18181b] px-3 py-1.5 text-xs font-semibold text-[#a1a1aa] hover:bg-[#27272a]"
                   >
                     Annuler
                   </button>
@@ -643,13 +643,13 @@ export default function AvancementFacades({
           return (
             <div
               key={facade.id}
-              className="rounded-2xl border border-white/10 bg-[#1B1511] overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.03)] transition-all"
+              className="rounded-2xl border border-[#27272a] bg-[#18181b] overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.03)] transition-all"
             >
               {/* En-tête de la façade */}
               <button
                 type="button"
                 onClick={() => toggleExpandFacade(facade.id)}
-                className="w-full flex items-center justify-between p-4 bg-[#120F0D]/80 hover:bg-[#221B17]/80 transition-colors text-left"
+                className="w-full flex items-center justify-between p-4 bg-[#09090b]/80 hover:bg-[#27272a]/80 transition-colors text-left"
               >
                 <div className="flex items-center gap-3">
                   <span
@@ -665,7 +665,7 @@ export default function AvancementFacades({
                     <span className="font-bold text-sm text-[#F5EFEA]">
                       {facade.label}
                     </span>
-                    <span className="text-3xs text-[#8E7F74] block sm:inline sm:ml-2">
+                    <span className="text-3xs text-[#a1a1aa] block sm:inline sm:ml-2">
                       (Façade active {index + 1}/{facades.length})
                     </span>
                   </div>
@@ -676,22 +676,22 @@ export default function AvancementFacades({
                     className={`text-xs px-2.5 py-1 rounded-full font-bold border ${
                       facadeComplete
                         ? "bg-emerald-500/15 text-emerald-300 border-emerald-200"
-                        : "bg-[#1B1511] text-[#8E7F74] border-white/10"
+                        : "bg-[#18181b] text-[#a1a1aa] border-[#27272a]"
                     }`}
                   >
                     {etapesCochees} / 4 étapes
                   </span>
                   {isExpanded ? (
-                    <ChevronUp size={18} className="text-[#8E7F74]" />
+                    <ChevronUp size={18} className="text-[#a1a1aa]" />
                   ) : (
-                    <ChevronDown size={18} className="text-[#8E7F74]" />
+                    <ChevronDown size={18} className="text-[#a1a1aa]" />
                   )}
                 </div>
               </button>
 
               {/* Corps de la façade avec les 4 étapes techniques indépendantes */}
               {isExpanded && (
-                <div className="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[#1B1511]">
+                <div className="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[#18181b]">
                   {ETAPES_TECHNIQUES.map((etape, etapeIdx) => {
                     const isChecked = etat[facade.id]?.[etape.id] ?? false;
 
@@ -703,7 +703,7 @@ export default function AvancementFacades({
                         className={`flex items-center justify-between p-3.5 rounded-xl border text-left transition-all active:scale-[0.99] min-h-[52px] ${
                           isChecked
                             ? "bg-emerald-500/15/80 border-emerald-300 text-emerald-900 shadow-xs"
-                            : "bg-[#120F0D] border-white/10 text-[#F5EFEA] hover:border-[#D96B27]/40 hover:bg-[#221B17]"
+                            : "bg-[#27272a] border-[#3f3f46] text-[#F5EFEA] hover:border-[#D96B27]/40 hover:bg-[#27272a]"
                         }`}
                       >
                         <div className="flex items-center gap-3">
@@ -738,8 +738,8 @@ export default function AvancementFacades({
       </div>
 
       {/* 4. Observations du jour & Dictée Vocale IA */}
-      <div className="rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511] p-5 sm:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)] space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
+      <div className="rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b] p-5 sm:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)] space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#27272a] pb-3">
           <label
             htmlFor="chp-observations-du-jour"
             className="text-xs font-bold uppercase tracking-wider text-[#F5EFEA]"
@@ -756,7 +756,7 @@ export default function AvancementFacades({
               etatDictee === "enregistrement"
                 ? "bg-red-600 text-white animate-pulse"
                 : dicteeEnTraitement
-                ? "bg-[#221B17] text-gray-400 cursor-not-allowed"
+                ? "bg-[#27272a] text-gray-400 cursor-not-allowed"
                 : "bg-[#D96B27]/10 text-[#D96B27] hover:bg-[#D96B27]/20 border border-[#D96B27]/30"
             }`}
           >
@@ -783,7 +783,7 @@ export default function AvancementFacades({
           onChange={(e) => setObservations(e.target.value)}
           placeholder="Ex: Vent modéré, pose du bardage terminée sur la façade principale, début de l'isolation sur la façade arrière..."
           rows={3}
-          className="w-full bg-[#120F0D] border border-white/10 rounded-xl p-3 text-xs font-medium text-[#F5EFEA] placeholder-gray-400 focus:outline-none focus:border-[#D96B27] focus:bg-[#1E1916] transition"
+          className="w-full bg-[#27272a] border border-[#3f3f46] rounded-xl p-3 text-xs font-medium text-[#F5EFEA] placeholder-gray-400 focus:outline-none focus:border-[#D96B27] focus:bg-[#18181b] transition"
         />
 
         {etatDictee === "ia" && (
@@ -792,13 +792,13 @@ export default function AvancementFacades({
           </p>
         )}
         {etatDictee === "inactif" && (
-          <p className="text-3xs text-[#8E7F74]">
+          <p className="text-3xs text-[#a1a1aa]">
             Exemple de dictée : « {facades[0]?.label || "Façade 1"} terminée à 100%, {facades[1]?.label || "Façade 2"} à 50%, conditions météo favorables. »
           </p>
         )}
 
         {/* Action d'enregistrement de l'avancement */}
-        <div className="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+        <div className="pt-3 border-t border-[#27272a] flex flex-wrap items-center justify-between gap-3">
           <div>
             {saveSuccess && (
               <span className="flex items-center gap-1.5 text-xs font-bold text-emerald-600 animate-in fade-in">

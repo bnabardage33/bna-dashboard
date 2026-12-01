@@ -168,11 +168,11 @@ export default function CadencesMainOeuvreSection({ metier }: CadencesMainOeuvre
         : "Clôture";
 
   return (
-    <section className="rounded-2xl border border-white/10 bg-[#1B1511] text-zinc-900 overflow-hidden shadow-xs">
+    <section className="rounded-2xl border border-[#27272a] bg-[#18181b] text-zinc-900 overflow-hidden shadow-xs">
       <button
         type="button"
         onClick={() => setOuvert((v) => !v)}
-        className="w-full flex items-center justify-between gap-3 px-4 py-3.5 text-left hover:bg-[#120F0D] transition-colors"
+        className="w-full flex items-center justify-between gap-3 px-4 py-3.5 text-left hover:bg-[#27272a] transition-colors"
       >
         <div className="flex items-center gap-3">
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#D96B27]/10 text-[#D96B27] border border-[#D96B27]/20">
@@ -182,27 +182,27 @@ export default function CadencesMainOeuvreSection({ metier }: CadencesMainOeuvre
             <h2 className="text-sm font-bold text-[#F5EFEA]">
               Cadences &amp; Taux horaire main-d&apos;œuvre
             </h2>
-            <p className="text-xs text-[#B8A99E]">
+            <p className="text-xs text-[#a1a1aa]">
               Alimente automatiquement les heures prévues sur vos chantiers, le planning et la main-d&apos;œuvre dans vos devis.
             </p>
-            <p className="text-[11px] text-[#8E7F74] mt-0.5">
+            <p className="text-[11px] text-[#a1a1aa] mt-0.5">
               Paramétrage des temps unitaires ({metierLibelle}) et taux horaires entreprise (table{" "}
               <code className="font-mono text-[11px] font-semibold text-[#D96B27]">catalogue_temps</code>)
             </p>
           </div>
         </div>
-        <div className="flex items-center gap-3 text-xs text-[#B8A99E]">
-          <span className="hidden sm:inline font-mono bg-[#120F0D] border border-white/10 px-2.5 py-1 rounded-lg text-[#F5EFEA]">
+        <div className="flex items-center gap-3 text-xs text-[#a1a1aa]">
+          <span className="hidden sm:inline font-mono bg-[#27272a] border border-[#3f3f46] px-2.5 py-1 rounded-lg text-[#F5EFEA]">
             Vente : {fmtEuro(cadences.taux_horaire_vente_ht)} · Chargé : {fmtEuro(cadences.taux_horaire_charge_ht)}
           </span>
-          {ouvert ? <ChevronUp className="h-4 w-4 text-[#8E7F74]" /> : <ChevronDown className="h-4 w-4 text-[#8E7F74]" />}
+          {ouvert ? <ChevronUp className="h-4 w-4 text-[#a1a1aa]" /> : <ChevronDown className="h-4 w-4 text-[#a1a1aa]" />}
         </div>
       </button>
 
       {ouvert && (
-        <div className="border-t border-white/10 px-4 py-4 space-y-5">
+        <div className="border-t border-[#27272a] px-4 py-4 space-y-5">
           {chargement ? (
-            <p className="text-xs text-[#8E7F74]">Chargement des cadences...</p>
+            <p className="text-xs text-[#a1a1aa]">Chargement des cadences...</p>
           ) : (
             <>
               <div>
@@ -213,7 +213,7 @@ export default function CadencesMainOeuvreSection({ metier }: CadencesMainOeuvre
                   {CHAMPS_TAUX_HORAIRES.map((champ) => (
                     <label
                       key={champ.cle}
-                      className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#120F0D] px-3.5 py-2.5"
+                      className="flex items-center justify-between gap-3 rounded-xl border border-[#3f3f46] bg-[#27272a] px-3.5 py-2.5"
                     >
                       <span className="text-xs font-medium text-[#F5EFEA]">{champ.label}</span>
                       <div className="flex items-center gap-1.5">
@@ -228,9 +228,9 @@ export default function CadencesMainOeuvreSection({ metier }: CadencesMainOeuvre
                               [champ.cle]: Number(e.target.value),
                             }))
                           }
-                          className="w-24 rounded-lg border border-white/10 bg-[#1B1511] px-2.5 py-1 text-right text-xs font-mono font-semibold text-zinc-900 focus:border-[#D96B27] focus:outline-none"
+                          className="w-24 rounded-lg border border-[#27272a] bg-[#18181b] px-2.5 py-1 text-right text-xs font-mono font-semibold text-zinc-900 focus:border-[#D96B27] focus:outline-none"
                         />
-                        <span className="text-[11px] text-[#B8A99E] w-12">{champ.unite}</span>
+                        <span className="text-[11px] text-[#a1a1aa] w-12">{champ.unite}</span>
                       </div>
                     </label>
                   ))}
@@ -245,7 +245,7 @@ export default function CadencesMainOeuvreSection({ metier }: CadencesMainOeuvre
                   {champsMetier.map((champ) => (
                     <label
                       key={champ.cle}
-                      className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#120F0D] px-3.5 py-2.5"
+                      className="flex items-center justify-between gap-3 rounded-xl border border-[#3f3f46] bg-[#27272a] px-3.5 py-2.5"
                     >
                       <span className="text-xs font-medium text-[#F5EFEA]">{champ.label}</span>
                       <div className="flex items-center gap-1.5 shrink-0">
@@ -260,9 +260,9 @@ export default function CadencesMainOeuvreSection({ metier }: CadencesMainOeuvre
                               [champ.cle]: Number(e.target.value),
                             }))
                           }
-                          className="w-20 rounded-lg border border-white/10 bg-[#1B1511] px-2.5 py-1 text-right text-xs font-mono font-semibold text-zinc-900 focus:border-[#D96B27] focus:outline-none"
+                          className="w-20 rounded-lg border border-[#27272a] bg-[#18181b] px-2.5 py-1 text-right text-xs font-mono font-semibold text-zinc-900 focus:border-[#D96B27] focus:outline-none"
                         />
-                        <span className="text-[11px] text-[#B8A99E] w-10">{champ.unite}</span>
+                        <span className="text-[11px] text-[#a1a1aa] w-10">{champ.unite}</span>
                       </div>
                     </label>
                   ))}
@@ -285,7 +285,7 @@ export default function CadencesMainOeuvreSection({ metier }: CadencesMainOeuvre
                 <button
                   type="button"
                   onClick={handleReinitialiser}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#120F0D] px-3.5 py-2 text-xs font-semibold text-[#B8A99E] hover:bg-[#221B17] hover:text-[#F5EFEA]"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#3f3f46] bg-[#27272a] px-3.5 py-2 text-xs font-semibold text-[#a1a1aa] hover:bg-[#27272a] hover:text-[#F5EFEA]"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                   Valeurs par défaut

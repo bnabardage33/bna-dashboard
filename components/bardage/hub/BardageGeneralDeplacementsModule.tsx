@@ -219,7 +219,7 @@ export default function BardageGeneralDeplacementsModule({
   return (
     <div className="space-y-6">
       {/* 1. Bloc Sécurité & PPSPS Express IA */}
-      <div className="rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511] p-5 sm:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
+      <div className="rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b] p-5 sm:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#D96B27]/20 bg-[#D96B27]/10 text-[#D96B27]">
@@ -229,7 +229,7 @@ export default function BardageGeneralDeplacementsModule({
               <h3 className="text-sm font-bold text-[#F5EFEA] tracking-tight">
                 PPSPS Express (Consignes de Sécurité IA)
               </h3>
-              <p className="text-xs text-[#8E7F74]">
+              <p className="text-xs text-[#a1a1aa]">
                 Génération instantanée des 5 règles d&apos;or de sécurité selon le matériau et l&apos;accès en hauteur.
               </p>
             </div>
@@ -259,7 +259,7 @@ export default function BardageGeneralDeplacementsModule({
               <button
                 type="button"
                 onClick={() => setConsignesSecurite(null)}
-                className="text-xs font-semibold text-[#8E7F74] hover:text-[#F5EFEA] underline"
+                className="text-xs font-semibold text-[#a1a1aa] hover:text-[#F5EFEA] underline"
               >
                 Fermer les consignes
               </button>
@@ -270,8 +270,8 @@ export default function BardageGeneralDeplacementsModule({
 
       {/* 2. Formulaire des Informations Générales du Chantier (Épuré et Réorganisé) */}
       <form onSubmit={handleSauvegarder}>
-        <div className="rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511] p-5 sm:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)] space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
+        <div className="rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b] p-5 sm:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)] space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#27272a] pb-3">
             <div className="flex items-center gap-2">
               <Building2 className="h-5 w-5 text-[#D96B27]" />
               <h3 className="text-xs font-bold uppercase tracking-wider text-[#F5EFEA]">
@@ -282,7 +282,7 @@ export default function BardageGeneralDeplacementsModule({
               <button
                 type="button"
                 onClick={handleCopierCode}
-                className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#120F0D] hover:bg-[#221B17] px-3 py-1.5 text-xs font-semibold text-[#F5EFEA] transition"
+                className="flex items-center gap-1.5 rounded-xl border border-[#3f3f46] bg-[#27272a] hover:bg-[#27272a] px-3 py-1.5 text-xs font-semibold text-[#F5EFEA] transition"
                 title="Copier le code d'accès client"
               >
                 {copiedCode ? (
@@ -297,34 +297,34 @@ export default function BardageGeneralDeplacementsModule({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <div>
-              <label className="text-xs font-semibold text-[#8E7F74]">Client</label>
-              <p className="mt-1 font-bold text-xs text-[#F5EFEA] px-3 py-2 rounded-xl bg-[#120F0D] border border-white/10">
+              <label className="text-xs font-semibold text-[#a1a1aa]">Client</label>
+              <p className="mt-1 font-bold text-xs text-[#F5EFEA] px-3 py-2 rounded-xl bg-[#27272a] border border-[#3f3f46]">
                 {clientNom || "Client non renseigné"}
               </p>
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-[#8E7F74]">Date de début</label>
+              <label className="text-xs font-semibold text-[#a1a1aa]">Date de début</label>
               <input
                 type="date"
                 value={dateDebut}
                 onChange={(e) => setDateDebut(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-white/10 bg-[#120F0D] hover:bg-[#221B17] focus:bg-[#1E1916] px-3 py-2 text-xs font-semibold text-[#F5EFEA] focus:border-[#D96B27]"
+                className="mt-1 w-full rounded-xl border border-[#3f3f46] bg-[#27272a] hover:bg-[#27272a] focus:bg-[#18181b] px-3 py-2 text-xs font-semibold text-[#F5EFEA] focus:border-[#D96B27]"
               />
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-[#8E7F74]">Date de fin prévisionnelle</label>
+              <label className="text-xs font-semibold text-[#a1a1aa]">Date de fin prévisionnelle</label>
               <input
                 type="date"
                 value={dateFin}
                 onChange={(e) => setDateFin(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-white/10 bg-[#120F0D] hover:bg-[#221B17] focus:bg-[#1E1916] px-3 py-2 text-xs font-semibold text-[#F5EFEA] focus:border-[#D96B27]"
+                className="mt-1 w-full rounded-xl border border-[#3f3f46] bg-[#27272a] hover:bg-[#27272a] focus:bg-[#18181b] px-3 py-2 text-xs font-semibold text-[#F5EFEA] focus:border-[#D96B27]"
               />
             </div>
 
             <div className="sm:col-span-2">
-              <label className="text-xs font-semibold text-[#8E7F74]">Adresse du chantier</label>
+              <label className="text-xs font-semibold text-[#a1a1aa]">Adresse du chantier</label>
               <input
                 type="text"
                 value={adresse}
@@ -333,7 +333,7 @@ export default function BardageGeneralDeplacementsModule({
                   setAdresseArrivee(e.target.value);
                 }}
                 placeholder="Ex. 12 rue des Vignes, 33000 Bordeaux"
-                className="mt-1 w-full rounded-xl border border-white/10 bg-[#120F0D] hover:bg-[#221B17] focus:bg-[#1E1916] px-3 py-2 text-xs font-semibold text-[#F5EFEA] focus:border-[#D96B27]"
+                className="mt-1 w-full rounded-xl border border-[#3f3f46] bg-[#27272a] hover:bg-[#27272a] focus:bg-[#18181b] px-3 py-2 text-xs font-semibold text-[#F5EFEA] focus:border-[#D96B27]"
               />
               {adresse && (
                 <a
@@ -350,11 +350,11 @@ export default function BardageGeneralDeplacementsModule({
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-[#8E7F74]">Statut opérationnel</label>
+              <label className="text-xs font-semibold text-[#a1a1aa]">Statut opérationnel</label>
               <select
                 value={statut}
                 onChange={(e) => setStatut(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-white/10 bg-[#120F0D] hover:bg-[#221B17] focus:bg-[#1E1916] px-3 py-2 text-xs font-semibold text-[#F5EFEA] focus:border-[#D96B27]"
+                className="mt-1 w-full rounded-xl border border-[#3f3f46] bg-[#27272a] hover:bg-[#27272a] focus:bg-[#18181b] px-3 py-2 text-xs font-semibold text-[#F5EFEA] focus:border-[#D96B27]"
               >
                 <option value="prevu">Prévu</option>
                 <option value="en_cours">En cours</option>
@@ -364,8 +364,8 @@ export default function BardageGeneralDeplacementsModule({
           </div>
 
           {/* Action d'enregistrement dédiée aux informations générales */}
-          <div className="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-2xs text-[#8E7F74]">
+          <div className="pt-3 border-t border-[#27272a] flex flex-wrap items-center justify-between gap-3">
+            <p className="text-2xs text-[#a1a1aa]">
               L&apos;adresse alimente le calcul automatique des trajets et des frais de déplacement ci-dessous.
             </p>
             <div className="flex items-center gap-3">
@@ -392,8 +392,8 @@ export default function BardageGeneralDeplacementsModule({
       </form>
 
       {/* 3. Frais de Déplacement & Trajets Associés (HARMONISÉ SUR LE HUB TERRASSE - THEME CLAIR BNA) */}
-      <section className="rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511] p-5 sm:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+      <section className="rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b] p-5 sm:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-[#27272a] pb-4">
           <div className="flex items-center gap-3">
             <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#D96B27]/20 bg-[#D96B27]/10 text-[#D96B27]">
               <Car className="h-5 w-5" />
@@ -402,21 +402,21 @@ export default function BardageGeneralDeplacementsModule({
               <h3 className="text-lg font-bold text-[#F5EFEA]">
                 Frais de Déplacement &amp; Trajets Associés
               </h3>
-              <p className="text-xs text-[#8E7F74]">
+              <p className="text-xs text-[#a1a1aa]">
                 Calcul kilométrique, barème d&apos;indemnités et liaison directe avec les devis bardage
               </p>
             </div>
           </div>
 
           {historique.length > 0 && (
-            <div className="flex items-center gap-3 rounded-xl bg-[#120F0D] px-3.5 py-1.5 border border-white/10">
+            <div className="flex items-center gap-3 rounded-xl bg-[#27272a] px-3.5 py-1.5 border border-[#3f3f46]">
               <div className="text-right">
-                <p className="text-[10px] font-bold uppercase tracking-wider text-[#8E7F74]">Total trajets</p>
+                <p className="text-[10px] font-bold uppercase tracking-wider text-[#a1a1aa]">Total trajets</p>
                 <p className="text-sm font-bold text-[#D96B27]">{fmtEuro(totalHT)}</p>
               </div>
               <div className="h-6 w-px bg-white/10" />
               <div className="text-right">
-                <p className="text-[10px] font-bold uppercase tracking-wider text-[#8E7F74]">Cumul distance</p>
+                <p className="text-[10px] font-bold uppercase tracking-wider text-[#a1a1aa]">Cumul distance</p>
                 <p className="text-sm font-bold text-[#F5EFEA]">{totalKmAR.toFixed(1)} km</p>
               </div>
             </div>
@@ -424,13 +424,13 @@ export default function BardageGeneralDeplacementsModule({
         </div>
 
         {/* Formulaire de calcul d'un trajet */}
-        <div className="mb-6 rounded-2xl border border-white/10 bg-[#120F0D] p-4 sm:p-5">
+        <div className="mb-6 rounded-2xl border border-[#3f3f46] bg-[#27272a] p-4 sm:p-5">
           <p className="mb-3 text-xs font-bold uppercase tracking-wider text-[#D96B27]">
             Évaluer un trajet pour ce chantier
           </p>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block text-xs font-semibold text-[#8E7F74]">
+              <label className="mb-1 block text-xs font-semibold text-[#a1a1aa]">
                 Départ (Dépôt / Entreprise)
               </label>
               <div className="relative">
@@ -439,14 +439,14 @@ export default function BardageGeneralDeplacementsModule({
                   value={adresseDepart}
                   onChange={(e) => setAdresseDepart(e.target.value)}
                   placeholder="Adresse de départ..."
-                  className="w-full rounded-xl border border-white/10 bg-[#1B1511] px-3 py-2 text-sm text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none"
+                  className="w-full rounded-xl border border-[#27272a] bg-[#18181b] px-3 py-2 text-sm text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none"
                 />
                 <MapPin className="pointer-events-none absolute right-3 top-2.5 h-4 w-4 text-gray-400" />
               </div>
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-semibold text-[#8E7F74]">
+              <label className="mb-1 block text-xs font-semibold text-[#a1a1aa]">
                 Arrivée (Adresse Bardage)
               </label>
               <div className="relative">
@@ -455,7 +455,7 @@ export default function BardageGeneralDeplacementsModule({
                   value={adresseArrivee}
                   onChange={(e) => setAdresseArrivee(e.target.value)}
                   placeholder="Adresse du chantier bardage..."
-                  className="w-full rounded-xl border border-white/10 bg-[#1B1511] px-3 py-2 text-sm text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none"
+                  className="w-full rounded-xl border border-[#27272a] bg-[#18181b] px-3 py-2 text-sm text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none"
                 />
                 <MapPin className="pointer-events-none absolute right-3 top-2.5 h-4 w-4 text-gray-400" />
               </div>
@@ -500,7 +500,7 @@ export default function BardageGeneralDeplacementsModule({
                   <button
                     type="button"
                     onClick={resetEvaluation}
-                    className="rounded-lg border border-white/15 bg-[#1B1511] px-3 py-1.5 text-xs font-semibold text-[#B8A99E] hover:bg-[#120F0D] active:scale-[0.98]"
+                    className="rounded-lg border border-[#3f3f46] bg-[#18181b] px-3 py-1.5 text-xs font-semibold text-[#a1a1aa] hover:bg-[#27272a] active:scale-[0.98]"
                   >
                     Effacer
                   </button>
@@ -521,20 +521,20 @@ export default function BardageGeneralDeplacementsModule({
 
         {/* Historique des trajets enregistrés pour ce chantier */}
         <div>
-          <h4 className="mb-3 text-xs font-bold uppercase tracking-wider text-[#8E7F74]">
+          <h4 className="mb-3 text-xs font-bold uppercase tracking-wider text-[#a1a1aa]">
             Trajets &amp; Déplacements Enregistrés ({historique.length})
           </h4>
 
           {isLoadingHistorique ? (
             <p className="py-4 text-center text-xs text-gray-400">Chargement des trajets...</p>
           ) : historique.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-white/10 p-6 text-center text-xs text-gray-500">
+            <div className="rounded-2xl border border-dashed border-[#27272a] p-6 text-center text-xs text-gray-500">
               Aucun déplacement n&apos;est encore associé à ce chantier bardage. Utilisez le formulaire ci-dessus pour évaluer et enregistrer un premier trajet.
             </div>
           ) : (
-            <div className="overflow-x-auto rounded-xl border border-white/10">
+            <div className="overflow-x-auto rounded-xl border border-[#27272a]">
               <table className="w-full text-left text-xs min-w-[600px]">
-                <thead className="bg-[#F7F7F6] text-[#8E7F74]">
+                <thead className="bg-[#F7F7F6] text-[#a1a1aa]">
                   <tr>
                     <th className="px-4 py-2.5 font-bold">Date</th>
                     <th className="px-4 py-2.5 font-bold">Trajet Aller / Retour</th>
@@ -544,9 +544,9 @@ export default function BardageGeneralDeplacementsModule({
                     <th className="px-4 py-2.5 text-right font-bold">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/10 text-[#F5EFEA]">
+                <tbody className="divide-y divide-[#27272a] text-[#F5EFEA]">
                   {historique.map((dep) => (
-                    <tr key={dep.id} className="hover:bg-[#120F0D]">
+                    <tr key={dep.id} className="hover:bg-[#27272a]">
                       <td className="px-4 py-3 font-medium whitespace-nowrap">
                         {new Date(dep.date).toLocaleDateString("fr-FR")}
                       </td>
@@ -579,7 +579,7 @@ export default function BardageGeneralDeplacementsModule({
                                   [dep.id]: e.target.value,
                                 }))
                               }
-                              className="rounded-lg border border-white/10 bg-[#1B1511] px-2 py-1 text-[11px] text-[#F5EFEA] focus:outline-none"
+                              className="rounded-lg border border-[#27272a] bg-[#18181b] px-2 py-1 text-[11px] text-[#F5EFEA] focus:outline-none"
                             >
                               <option value="">Sélectionner devis...</option>
                               {devisLikables.map((d) => (

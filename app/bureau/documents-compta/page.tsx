@@ -336,7 +336,7 @@ export default function DocumentsComptaPage() {
             className={`text-sm whitespace-nowrap transition-all ${
               onglet === 'scanner'
                 ? "bg-red-600 text-white font-medium rounded-full px-4 py-2 shadow-md"
-                : "bg-[#1E1E1E]/80 text-gray-400 hover:text-white rounded-full px-4 py-2 border border-white/5"
+                : "bg-[#18181b]/80 text-gray-400 hover:text-white rounded-full px-4 py-2 border border-[#27272a]"
             }`}
           >
             📷 Scanner
@@ -346,7 +346,7 @@ export default function DocumentsComptaPage() {
             className={`text-sm whitespace-nowrap transition-all ${
               onglet === 'documents'
                 ? "bg-red-600 text-white font-medium rounded-full px-4 py-2 shadow-md"
-                : "bg-[#1E1E1E]/80 text-gray-400 hover:text-white rounded-full px-4 py-2 border border-white/5"
+                : "bg-[#18181b]/80 text-gray-400 hover:text-white rounded-full px-4 py-2 border border-[#27272a]"
             }`}
           >
             📁 Documents ({documents.length})
@@ -361,14 +361,14 @@ export default function DocumentsComptaPage() {
                 <button
                   type="button"
                   onClick={() => setType('bl')}
-                  className={`flex-1 py-2.5 rounded-xl text-sm font-bold transition-colors ${type === 'bl' ? 'bg-red-600 text-white' : 'bg-transparent border border-white/10 text-gray-400'}`}
+                  className={`flex-1 py-2.5 rounded-xl text-sm font-bold transition-colors ${type === 'bl' ? 'bg-red-600 text-white' : 'bg-transparent border border-[#27272a] text-gray-400'}`}
                 >
                   Bon de Livraison
                 </button>
                 <button
                   type="button"
                   onClick={() => setType('ticket')}
-                  className={`flex-1 py-2.5 rounded-xl text-sm font-bold transition-colors ${type === 'ticket' ? 'bg-red-600 text-white' : 'bg-transparent border border-white/10 text-gray-400'}`}
+                  className={`flex-1 py-2.5 rounded-xl text-sm font-bold transition-colors ${type === 'ticket' ? 'bg-red-600 text-white' : 'bg-transparent border border-[#27272a] text-gray-400'}`}
                 >
                   Ticket
                 </button>
@@ -381,7 +381,7 @@ export default function DocumentsComptaPage() {
                 type="date"
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="w-full bg-transparent rounded-xl px-4 py-3 text-sm text-white border border-white/10 focus:border-white/30 outline-none"
+                className="w-full bg-transparent rounded-xl px-4 py-3 text-sm text-white border border-[#27272a] focus:border-white/30 outline-none"
               />
             </div>
 
@@ -393,7 +393,7 @@ export default function DocumentsComptaPage() {
                   step="0.01"
                   value={montantHt}
                   onChange={(e) => setMontantHt(e.target.value)}
-                  className="w-full bg-transparent rounded-xl px-4 py-3 text-sm text-white border border-white/10 focus:border-white/30 outline-none"
+                  className="w-full bg-transparent rounded-xl px-4 py-3 text-sm text-white border border-[#27272a] focus:border-white/30 outline-none"
                 />
               </div>
               <div>
@@ -403,12 +403,12 @@ export default function DocumentsComptaPage() {
                   step="0.1"
                   value={tauxTva}
                   onChange={(e) => setTauxTva(e.target.value)}
-                  className="w-full bg-transparent rounded-xl px-4 py-3 text-sm text-white border border-white/10 focus:border-white/30 outline-none"
+                  className="w-full bg-transparent rounded-xl px-4 py-3 text-sm text-white border border-[#27272a] focus:border-white/30 outline-none"
                 />
               </div>
             </div>
 
-            <div className="rounded-xl border border-white/10 bg-white/5 p-3 grid grid-cols-2 gap-3 text-center">
+            <div className="rounded-xl border border-[#27272a] bg-white/5 p-3 grid grid-cols-2 gap-3 text-center">
               <div>
                 <p className="text-2xs uppercase tracking-wide text-gray-400 font-bold">TVA</p>
                 <p className="text-sm font-black text-white">{montantTvaCalcule.toFixed(2)} EUR</p>
@@ -424,7 +424,7 @@ export default function DocumentsComptaPage() {
               <select id="chp-rattacher-a-un-chantier"
                 value={chantierId}
                 onChange={(e) => setChantierId(e.target.value)}
-                className="w-full bg-transparent rounded-xl px-4 py-3 text-sm text-white border border-white/10 focus:border-white/30 outline-none"
+                className="w-full bg-transparent rounded-xl px-4 py-3 text-sm text-white border border-[#27272a] focus:border-white/30 outline-none"
               >
                 <option value="">-- Aucun --</option>
                 {chantiers.map((c) => (
@@ -442,7 +442,7 @@ export default function DocumentsComptaPage() {
                 <select id="chp-fournisseur"
                   value={fournisseurId}
                   onChange={(e) => setFournisseurId(e.target.value)}
-                  className="w-full bg-transparent rounded-xl px-4 py-3 text-sm text-white border border-white/10 focus:border-white/30 outline-none"
+                  className="w-full bg-transparent rounded-xl px-4 py-3 text-sm text-white border border-[#27272a] focus:border-white/30 outline-none"
                 >
                   <option value="">-- Aucun --</option>
                   {fournisseurs.map((f) => (
@@ -455,7 +455,7 @@ export default function DocumentsComptaPage() {
                 <select id="chp-categorie"
                   value={categorie}
                   onChange={(e) => setCategorie(e.target.value)}
-                  className="w-full bg-transparent rounded-xl px-4 py-3 text-sm text-white border border-white/10 focus:border-white/30 outline-none"
+                  className="w-full bg-transparent rounded-xl px-4 py-3 text-sm text-white border border-[#27272a] focus:border-white/30 outline-none"
                 >
                   {CATEGORIES.map((c) => (
                     <option key={c.value} value={c.value}>{c.label}</option>
@@ -467,7 +467,7 @@ export default function DocumentsComptaPage() {
             <div>
               <label htmlFor="chp-note-optionnel" className="text-xs font-bold text-white mb-1 block">Note (optionnel)</label>
               <input id="chp-note-optionnel"
-                className="w-full bg-transparent rounded-xl px-4 py-3 text-sm text-white border border-white/10 focus:border-white/30 outline-none"
+                className="w-full bg-transparent rounded-xl px-4 py-3 text-sm text-white border border-[#27272a] focus:border-white/30 outline-none"
                 placeholder="ex: Materiaux Leroy Merlin"
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
@@ -475,7 +475,7 @@ export default function DocumentsComptaPage() {
             </div>
 
             <div
-              className="border-2 border-dashed border-white/10 rounded-xl p-6 flex flex-col items-center justify-center cursor-pointer gap-2 bg-transparent active:bg-white/10 transition"
+              className="border-2 border-dashed border-[#27272a] rounded-xl p-6 flex flex-col items-center justify-center cursor-pointer gap-2 bg-transparent active:bg-white/10 transition"
               onClick={() => fileRef.current?.click()}
             >
               {preview ? (
@@ -497,7 +497,7 @@ export default function DocumentsComptaPage() {
             </div>
 
             {ocrEnCours && (
-              <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2.5 text-xs text-gray-300">
+              <div className="flex items-center gap-2 rounded-xl border border-[#27272a] bg-white/5 px-3 py-2.5 text-xs text-gray-300">
                 <Loader2 size={14} className="animate-spin text-red-400" />
                 Lecture du ticket / BL par l'IA…
               </div>
@@ -511,7 +511,7 @@ export default function DocumentsComptaPage() {
             )}
 
             {fpPropose && (
-              <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2.5">
+              <div className="flex items-center gap-2 rounded-xl border border-[#27272a] bg-white/5 px-3 py-2.5">
                 <span className="text-xs text-gray-300">
                   Fournisseur détecté : <b className="text-white">{fpPropose}</b>
                 </span>
@@ -552,7 +552,7 @@ export default function DocumentsComptaPage() {
         )}
 
         {success && (
-          <div className="bg-green-900/20 border border-white/10 rounded-xl p-3 flex items-center gap-2">
+          <div className="bg-green-900/20 border border-[#27272a] rounded-xl p-3 flex items-center gap-2">
             <Check size={16} className="text-red-400 shrink-0" />
             <p className="text-xs text-red-400 font-bold">Document enregistré !{chantierId && ' Dépense chantier créée.'}</p>
           </div>
@@ -578,7 +578,7 @@ export default function DocumentsComptaPage() {
                     key={d.id}
                     onClick={() => window.open(d.url_image, '_blank')}
                     className={`flex items-center gap-3 rounded-xl border p-2 cursor-pointer active:bg-white/5 ${
-                      d.chantier_id ? 'border-emerald-500/30' : 'border-white/10'
+                      d.chantier_id ? 'border-emerald-500/30' : 'border-[#27272a]'
                     }`}
                   >
                     <Image src={d.url_image} alt={d.type} className="w-14 h-14 rounded-lg object-cover shrink-0" width={100} height={100} />

@@ -159,11 +159,11 @@ export default function BureauMeteoPage() {
       )}
 
       {loading ? (
-        <div className="rounded-2xl border border-white/10 bg-[#1E1E1E]/40 p-12 text-center text-xs text-gray-400">
+        <div className="rounded-2xl border border-[#27272a] bg-[#18181b]/40 p-12 text-center text-xs text-gray-400">
           Chargement de la météo des chantiers…
         </div>
       ) : chantiers.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-white/10 bg-[#1E1E1E]/30 p-12 text-center space-y-3">
+        <div className="rounded-2xl border border-dashed border-[#27272a] bg-[#18181b]/30 p-12 text-center space-y-3">
           <p className="text-sm font-medium text-gray-400">Aucun chantier en cours. La veille intempéries reprendra dès qu'un chantier démarrera.</p>
         </div>
       ) : (
@@ -171,8 +171,8 @@ export default function BureauMeteoPage() {
           {chantiers.map((ch) => (
             <div
               key={ch.id}
-              className={`flex flex-col justify-between rounded-2xl border bg-[#1E1E1E] p-4.5 shadow-md transition-all ${
-                ch.intemperieAujourdhui ? "border-red-500/60 bg-red-950/10" : "border-white/10"
+              className={`flex flex-col justify-between rounded-2xl border bg-[#18181b] p-4.5 shadow-md transition-all ${
+                ch.intemperieAujourdhui ? "border-red-500/60 bg-red-950/10" : "border-[#27272a]"
               }`}
             >
               <div className="space-y-3">
@@ -203,7 +203,7 @@ export default function BureauMeteoPage() {
                     <div
                       key={j.date}
                       className={`flex items-center justify-between rounded-xl border px-3 py-2 text-xs ${
-                        j.intemperie ? "border-red-500/30 bg-red-950/20" : "border-white/10 bg-transparent"
+                        j.intemperie ? "border-red-500/30 bg-red-950/20" : "border-[#27272a] bg-transparent"
                       }`}
                     >
                       <div className={j.intemperie ? "font-bold text-red-400" : "font-semibold text-gray-300"}>
@@ -227,7 +227,7 @@ export default function BureauMeteoPage() {
               {ch.intemperieAujourdhui && (
                 <button
                   onClick={() => notifierClient(ch)}
-                  className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs font-bold text-gray-200 transition-colors hover:border-red-600/50 hover:bg-red-600/10 hover:text-red-400"
+                  className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-[#27272a] bg-white/5 px-3 py-2 text-xs font-bold text-gray-200 transition-colors hover:border-red-600/50 hover:bg-red-600/10 hover:text-red-400"
                 >
                   <Mail size={14} />
                   Notifier client

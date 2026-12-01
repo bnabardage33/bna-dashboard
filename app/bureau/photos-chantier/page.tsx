@@ -160,7 +160,7 @@ export default function PhotosChantierAdmin() {
             ) : (
               <div className="relative">
                 <select id="chp-chantier"
-                  className="w-full bg-transparent rounded-xl px-4 py-3 text-sm font-bold border border-transparent focus:border-white/10 outline-none appearance-none cursor-pointer"
+                  className="w-full bg-transparent rounded-xl px-4 py-3 text-sm font-bold border border-transparent focus:border-[#27272a] outline-none appearance-none cursor-pointer"
                   value={chantier_id}
                   onChange={e => setChantier_id(e.target.value)}
                 >
@@ -185,7 +185,7 @@ export default function PhotosChantierAdmin() {
           <div>
             <label htmlFor="chp-titre-description" className="text-xs font-bold text-white mb-1 block">Titre / Description</label>
             <input id="chp-titre-description"
-              className="w-full bg-transparent rounded-xl px-4 py-3 text-sm border border-transparent focus:border-white/10 outline-none"
+              className="w-full bg-transparent rounded-xl px-4 py-3 text-sm border border-transparent focus:border-[#27272a] outline-none"
               placeholder="ex: Pose de l'isolant — Façade Nord"
               value={titre}
               onChange={e => setTitre(e.target.value)}
@@ -194,7 +194,7 @@ export default function PhotosChantierAdmin() {
 
           {/* ZONE PHOTO */}
           <div
-            className="border-2 border-dashed border-white/10 rounded-xl p-6 flex flex-col items-center justify-center cursor-pointer gap-2 bg-transparent active:bg-white/10 transition"
+            className="border-2 border-dashed border-[#27272a] rounded-xl p-6 flex flex-col items-center justify-center cursor-pointer gap-2 bg-transparent active:bg-white/10 transition"
             onClick={() => fileRef.current?.click()}
           >
             {preview ? (
@@ -225,7 +225,7 @@ export default function PhotosChantierAdmin() {
 
           {/* SUCCÈS */}
           {success && (
-            <div className="bg-green-900/20 border border-white/10 rounded-xl p-3 flex items-center gap-2">
+            <div className="bg-green-900/20 border border-[#27272a] rounded-xl p-3 flex items-center gap-2">
               <Check size={16} className="text-red-400 shrink-0" />
               <p className="text-xs text-red-400 font-bold">Photo envoyée avec succès !</p>
             </div>
@@ -249,7 +249,7 @@ export default function PhotosChantierAdmin() {
           <Surface className="p-4" radius="2xl">
             <div className="flex items-center justify-between mb-3">
               <h2 className="font-bold text-white">Photos envoyées</h2>
-              <span className="bg-[#1E1E1E] text-white text-2xs font-bold px-2 py-0.5 rounded-full">{photos.length}</span>
+              <span className="bg-[#18181b] text-white text-2xs font-bold px-2 py-0.5 rounded-full">{photos.length}</span>
             </div>
             {loadingPhotos ? (
               <div className="flex justify-center py-8">
@@ -260,7 +260,7 @@ export default function PhotosChantierAdmin() {
             ) : (
               <div className="grid grid-cols-2 gap-3">
                 {photos.map(p => (
-                  <div key={p.id} className="relative rounded-xl overflow-hidden border border-white/10 group">
+                  <div key={p.id} className="relative rounded-xl overflow-hidden border border-[#27272a] group">
                     <Image src={p.url_image} alt={p.titre} className="w-full aspect-square object-cover"  width={100} height={100} />
                     <div className="absolute bottom-0 left-0 right-0 bg-black/70 text-white text-2xs px-2 py-1 font-bold truncate">{p.titre}</div>
                     {/* Bouton delete visible sur mobile tap */}
@@ -279,7 +279,7 @@ export default function PhotosChantierAdmin() {
         )}
 
         {/* SQL HINT SI ERREUR SUPABASE */}
-        <div className="mt-6 bg-[#1E1E1E] border border-dashed border-white/20 rounded-2xl p-4">
+        <div className="mt-6 bg-[#18181b] border border-dashed border-white/20 rounded-2xl p-4">
           <p className="text-2xs font-bold text-gray-400 mb-2">🔒 Si l'upload échoue (RLS), exécute ce SQL dans Supabase :</p>
           <pre className="text-2xs text-gray-400 bg-white/5 p-2 rounded-lg overflow-x-auto whitespace-pre-wrap">{`-- TABLE: autorise tout depuis le serveur (service_role bypasse déjà)
 -- Si tu veux aussi l'accès depuis le navigateur (anon):

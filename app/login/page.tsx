@@ -195,26 +195,26 @@ export default function LoginPage() {
   return (
     <div
       id="login-page"
-      className="fixed inset-0 z-[100000] overflow-y-auto bg-[#120F0D] text-white selection:bg-[#D96B27]/30 selection:text-amber-200"
+      className="fixed inset-0 z-[100000] overflow-y-auto bg-[#09090b] text-white selection:bg-[#D96B27]/30 selection:text-amber-200"
     >
-      <div className="min-h-screen bg-[#120F0D] grid lg:grid-cols-2">
+      <div className="min-h-screen bg-[#09090b] grid lg:grid-cols-2">
         {/* Panneau identitaire gauche (bandeau immersif sur mobile/tablette, colonne complète sur lg:) */}
-        <section className="relative flex flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[#161311] via-[#1C1510] to-[#261911] px-6 py-10 sm:py-12 lg:px-12 lg:border-r lg:border-white/[0.06]">
+        <section className="relative flex flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[#09090b] via-[#18181b] to-[#18181b] px-6 py-10 sm:py-12 lg:px-12 lg:border-r lg:border-[#27272a]">
           {/* Motif géométrique architectural évoquant les lames de bardage */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 grid grid-cols-6 opacity-80"
           >
-            <div className="border-r border-white/[0.04]" />
-            <div className="border-r border-white/[0.04]" />
-            <div className="border-r border-white/[0.04]" />
-            <div className="border-r border-white/[0.04]" />
-            <div className="border-r border-white/[0.04]" />
+            <div className="border-r border-[#27272a]" />
+            <div className="border-r border-[#27272a]" />
+            <div className="border-r border-[#27272a]" />
+            <div className="border-r border-[#27272a]" />
+            <div className="border-r border-[#27272a]" />
             <div />
           </div>
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-40 border-t border-white/[0.04] opacity-70"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-40 border-t border-[#27272a] opacity-70"
             style={{
               backgroundImage:
                 "repeating-linear-gradient(180deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 18px)",
@@ -261,8 +261,8 @@ export default function LoginPage() {
         </section>
 
         {/* Panneau de connexion droite */}
-        <main className="flex items-center justify-center px-4 py-8 sm:px-8 lg:px-12 bg-[#120F0D]">
-          <div className="relative w-full max-w-[420px] overflow-hidden rounded-2xl border border-white/10 bg-[#1B1613]/95 p-6 sm:p-8 shadow-2xl">
+        <main className="flex items-center justify-center px-4 py-8 sm:px-8 lg:px-12 bg-[#27272a]">
+          <div className="relative w-full max-w-[420px] overflow-hidden rounded-2xl border border-[#27272a] bg-[#18181b]/95 p-6 sm:p-8 shadow-2xl">
             {/* Liseré supérieur cuivré subtil */}
             <div
               aria-hidden="true"
@@ -287,7 +287,7 @@ export default function LoginPage() {
                   onChange={(e) => setEmail(e.target.value)}
                   autoComplete="email webauthn"
                   required
-                  className="w-full h-12 bg-[#120F0D] border border-white/15 rounded-xl px-4 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-[#D96B27] focus:ring-1 focus:ring-[#D96B27] transition-all"
+                  className="w-full h-12 bg-[#27272a] border border-[#3f3f46] rounded-xl px-4 text-sm text-white placeholder:text-[#a1a1aa] focus:outline-none focus:border-[#D96B27] focus:ring-1 focus:ring-[#D96B27] transition-all"
                 />
               </div>
 
@@ -299,7 +299,7 @@ export default function LoginPage() {
                   onChange={(e) => setPassword(e.target.value)}
                   autoComplete="current-password"
                   required
-                  className="w-full h-12 bg-[#120F0D] border border-white/15 rounded-xl px-4 pr-12 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-[#D96B27] focus:ring-1 focus:ring-[#D96B27] transition-all"
+                  className="w-full h-12 bg-[#27272a] border border-[#3f3f46] rounded-xl px-4 pr-12 text-sm text-white placeholder:text-[#a1a1aa] focus:outline-none focus:border-[#D96B27] focus:ring-1 focus:ring-[#D96B27] transition-all"
                 />
                 <button
                   type="button"
@@ -339,18 +339,18 @@ export default function LoginPage() {
               {biometricSupported && (
                 <>
                   <div className="relative flex items-center py-1">
-                    <div className="flex-grow border-t border-white/10" />
+                    <div className="flex-grow border-t border-[#27272a]" />
                     <span className="mx-3 shrink-0 text-[11px] font-medium uppercase tracking-widest text-white/40">
                       ou
                     </span>
-                    <div className="flex-grow border-t border-white/10" />
+                    <div className="flex-grow border-t border-[#27272a]" />
                   </div>
 
                   <button
                     type="button"
                     onClick={handleBiometricLogin}
                     disabled={loading || biometricLoading}
-                    className="w-full h-12 rounded-xl border border-white/15 bg-[#120F0D] hover:border-[#D96B27]/60 hover:bg-[#161311] text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#D96B27]/40 active:scale-[0.99] transition-all disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2.5 cursor-pointer"
+                    className="w-full h-12 rounded-xl border border-[#3f3f46] bg-[#27272a] hover:border-[#D96B27]/60 hover:bg-[#18181b] text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#D96B27]/40 active:scale-[0.99] transition-all disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2.5 cursor-pointer"
                   >
                     {biometricLoading ? (
                       <>

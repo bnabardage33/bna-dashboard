@@ -694,10 +694,10 @@ export default function FinChantierPage() {
   const nbReservesLevees = pvs.filter((p) => p.statut === "reserves_levees").length;
 
   return (
-    <div className="-mt-4 -mb-12 -mx-4 sm:mx-0 min-h-screen bg-[#120F0D] text-[#F5EFEA] px-4 py-6 sm:py-8">
+    <div className="-mt-4 -mb-12 -mx-4 sm:mx-0 min-h-screen bg-[#09090b] text-[#F5EFEA] px-4 py-6 sm:py-8">
       <div className="mx-auto w-full max-w-6xl space-y-6 pb-24">
         {/* En-tête blanc épuré + Terracotta #B85B2B */}
-        <section className="rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511] p-5 sm:p-7 shadow-[0_10px_30px_rgba(0,0,0,0.04)]">
+        <section className="rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b] p-5 sm:p-7 shadow-[0_10px_30px_rgba(0,0,0,0.04)]">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="text-xs font-bold uppercase tracking-[2.5px] text-[#D96B27]">
@@ -706,7 +706,7 @@ export default function FinChantierPage() {
               <h1 className="mt-1 text-xl sm:text-2xl md:text-3xl font-bold text-[#F5EFEA]">
                 Fin de chantier &amp; Réceptions
               </h1>
-              <p className="mt-1 text-xs sm:text-sm text-[#8E7F74]">
+              <p className="mt-1 text-xs sm:text-sm text-[#a1a1aa]">
                 Procès-verbaux de réception (Art. 1792-6), métrés multi-métiers, notices d&apos;entretien et retenues de garantie 5 %.
               </p>
             </div>
@@ -720,13 +720,13 @@ export default function FinChantierPage() {
           </div>
 
           {/* Sélecteur de vue : PVs vs Retenues de garantie */}
-          <div className="mt-5 flex border-b border-white/10 gap-6 text-xs font-bold">
+          <div className="mt-5 flex border-b border-[#27272a] gap-6 text-xs font-bold">
             <button
               onClick={() => setVueOnglet("pvs")}
               className={`pb-3 transition-colors border-b-2 ${
                 vueOnglet === "pvs"
                   ? "border-[#D96B27] text-[#D96B27]"
-                  : "border-transparent text-[#8E7F74] hover:text-[#F5EFEA]"
+                  : "border-transparent text-[#a1a1aa] hover:text-[#F5EFEA]"
               }`}
             >
               📋 Procès-Verbaux de Réception ({totalPV})
@@ -736,7 +736,7 @@ export default function FinChantierPage() {
               className={`pb-3 transition-colors border-b-2 flex items-center gap-2 ${
                 vueOnglet === "retenues"
                   ? "border-[#D96B27] text-[#D96B27]"
-                  : "border-transparent text-[#8E7F74] hover:text-[#F5EFEA]"
+                  : "border-transparent text-[#a1a1aa] hover:text-[#F5EFEA]"
               }`}
             >
               <span>💰 Retenues de Garantie 5 % &amp; Réserves</span>
@@ -751,15 +751,15 @@ export default function FinChantierPage() {
 
       {vueOnglet === "retenues" ? (
         <div className="space-y-4">
-          <div className="rounded-2xl border border-white/10 bg-[#1B1511] flex flex-wrap items-center justify-between gap-3 p-4 shadow-xs">
+          <div className="rounded-2xl border border-[#27272a] bg-[#18181b] flex flex-wrap items-center justify-between gap-3 p-4 shadow-xs">
             <div>
               <p className="text-xs font-bold text-[#F5EFEA]">Chantier concerné :</p>
-              <p className="text-[11px] text-[#8E7F74]">Consulter le compte séquestre de retenue de garantie et les réserves</p>
+              <p className="text-[11px] text-[#a1a1aa]">Consulter le compte séquestre de retenue de garantie et les réserves</p>
             </div>
             <select
               value={chantierRetenueId || chantiers[0]?.id || ""}
               onChange={(e) => setChantierRetenueId(e.target.value)}
-              className="rounded-xl border border-white/10 bg-[#120F0D] px-3.5 py-2 text-xs text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none min-w-[260px]"
+              className="rounded-xl border border-[#3f3f46] bg-[#27272a] px-3.5 py-2 text-xs text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none min-w-[260px]"
             >
               {chantiers.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -781,35 +781,35 @@ export default function FinChantierPage() {
         <>
           {/* KPI Cards blanches */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <div className="rounded-2xl border border-white/10 bg-[#1B1511] p-4 shadow-xs">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-[#8E7F74]">Total PV Émis</p>
+        <div className="rounded-2xl border border-[#27272a] bg-[#18181b] p-4 shadow-xs">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-[#a1a1aa]">Total PV Émis</p>
           <p className="mt-0.5 text-2xl font-black text-[#F5EFEA] font-mono">{totalPV}</p>
-          <p className="text-[11px] text-[#8E7F74]">Chantiers clôturés</p>
+          <p className="text-[11px] text-[#a1a1aa]">Chantiers clôturés</p>
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-[#1B1511] p-4 shadow-xs">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-[#8E7F74]">Sans Réserve</p>
+        <div className="rounded-2xl border border-[#27272a] bg-[#18181b] p-4 shadow-xs">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-[#a1a1aa]">Sans Réserve</p>
           <p className="mt-0.5 text-2xl font-black text-emerald-300 font-mono">{nbSansReserve}</p>
-          <p className="text-[11px] text-[#8E7F74]">GPA &amp; Décennale actives</p>
+          <p className="text-[11px] text-[#a1a1aa]">GPA &amp; Décennale actives</p>
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-[#1B1511] p-4 shadow-xs">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-[#8E7F74]">Avec Réserves</p>
+        <div className="rounded-2xl border border-[#27272a] bg-[#18181b] p-4 shadow-xs">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-[#a1a1aa]">Avec Réserves</p>
           <p className="mt-0.5 text-2xl font-black text-amber-600 font-mono">{nbAvecReserves}</p>
-          <p className="text-[11px] text-[#8E7F74]">En cours de levée</p>
+          <p className="text-[11px] text-[#a1a1aa]">En cours de levée</p>
         </div>
 
-        <div className="rounded-2xl border border-[#D96B27]/30 bg-[#1B1511] p-4 shadow-xs">
+        <div className="rounded-2xl border border-[#D96B27]/30 bg-[#18181b] p-4 shadow-xs">
           <p className="text-[11px] font-bold uppercase tracking-wider text-[#D96B27]">Réserves Levées</p>
           <p className="mt-0.5 text-2xl font-black text-[#D96B27] font-mono">{nbReservesLevees}</p>
-          <p className="text-[11px] text-[#8E7F74]">Solde déblocable</p>
+          <p className="text-[11px] text-[#a1a1aa]">Solde déblocable</p>
         </div>
       </div>
 
       {/* Barre de Filtres Métiers + Statut + Recherche */}
-      <div className="rounded-2xl border border-white/10 bg-[#1B1511] p-4 shadow-xs space-y-3">
+      <div className="rounded-2xl border border-[#27272a] bg-[#18181b] p-4 shadow-xs space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-1 rounded-xl border border-white/10 bg-[#120F0D] p-1">
+          <div className="flex flex-wrap items-center gap-1 rounded-xl border border-[#3f3f46] bg-[#27272a] p-1">
             {(
               [
                 { id: "tous", label: "Tous métiers" },
@@ -824,8 +824,8 @@ export default function FinChantierPage() {
                 onClick={() => setFiltreMetier(m.id)}
                 className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-all ${
                   filtreMetier === m.id
-                    ? "bg-[#1B1511] text-[#D96B27] shadow-xs"
-                    : "text-[#8E7F74] hover:text-[#F5EFEA]"
+                    ? "bg-[#18181b] text-[#D96B27] shadow-xs"
+                    : "text-[#a1a1aa] hover:text-[#F5EFEA]"
                 }`}
               >
                 {m.label}
@@ -839,7 +839,7 @@ export default function FinChantierPage() {
               value={recherche}
               onChange={(e) => setRecherche(e.target.value)}
               placeholder="Rechercher par n°, chantier, client…"
-              className="w-full rounded-xl border border-white/10 bg-[#120F0D] px-3.5 py-2 text-xs text-[#F5EFEA] placeholder:text-[#8E7F74] focus:border-[#D96B27] focus:bg-[#1E1916] focus:outline-none"
+              className="w-full rounded-xl border border-[#3f3f46] bg-[#27272a] px-3.5 py-2 text-xs text-[#F5EFEA] placeholder:text-[#a1a1aa] focus:border-[#D96B27] focus:bg-[#18181b] focus:outline-none"
             />
           </div>
         </div>
@@ -850,7 +850,7 @@ export default function FinChantierPage() {
             className={`text-xs whitespace-nowrap transition-all ${
               filtre === "tous"
                 ? "bg-[#D96B27] text-white font-bold rounded-full px-4 py-1.5 shadow-xs"
-                : "bg-[#120F0D] text-[#B8A99E] hover:text-[#F5EFEA] rounded-full px-4 py-1.5 border border-white/10"
+                : "bg-[#27272a] text-[#a1a1aa] hover:text-[#F5EFEA] rounded-full px-4 py-1.5 border border-[#3f3f46]"
             }`}
           >
             Tous ({pvs.length})
@@ -860,7 +860,7 @@ export default function FinChantierPage() {
             className={`text-xs whitespace-nowrap transition-all ${
               filtre === "sans_reserve"
                 ? "bg-[#D96B27] text-white font-bold rounded-full px-4 py-1.5 shadow-xs"
-                : "bg-[#120F0D] text-[#B8A99E] hover:text-[#F5EFEA] rounded-full px-4 py-1.5 border border-white/10"
+                : "bg-[#27272a] text-[#a1a1aa] hover:text-[#F5EFEA] rounded-full px-4 py-1.5 border border-[#3f3f46]"
             }`}
           >
             Sans réserve ({nbSansReserve})
@@ -870,7 +870,7 @@ export default function FinChantierPage() {
             className={`text-xs whitespace-nowrap transition-all ${
               filtre === "avec_reserves"
                 ? "bg-[#D96B27] text-white font-bold rounded-full px-4 py-1.5 shadow-xs"
-                : "bg-[#120F0D] text-[#B8A99E] hover:text-[#F5EFEA] rounded-full px-4 py-1.5 border border-white/10"
+                : "bg-[#27272a] text-[#a1a1aa] hover:text-[#F5EFEA] rounded-full px-4 py-1.5 border border-[#3f3f46]"
             }`}
           >
             Avec réserves ({nbAvecReserves})
@@ -880,7 +880,7 @@ export default function FinChantierPage() {
             className={`text-xs whitespace-nowrap transition-all ${
               filtre === "reserves_levees"
                 ? "bg-[#D96B27] text-white font-bold rounded-full px-4 py-1.5 shadow-xs"
-                : "bg-[#120F0D] text-[#B8A99E] hover:text-[#F5EFEA] rounded-full px-4 py-1.5 border border-white/10"
+                : "bg-[#27272a] text-[#a1a1aa] hover:text-[#F5EFEA] rounded-full px-4 py-1.5 border border-[#3f3f46]"
             }`}
           >
             Réserves levées ({nbReservesLevees})
@@ -890,12 +890,12 @@ export default function FinChantierPage() {
 
       {/* Liste des PV en Cartes blanches */}
       {loading ? (
-        <div className="rounded-2xl border border-white/10 bg-[#1B1511] p-12 text-center text-xs text-[#8E7F74]">
+        <div className="rounded-2xl border border-[#27272a] bg-[#18181b] p-12 text-center text-xs text-[#a1a1aa]">
           Chargement des procès-verbaux…
         </div>
       ) : pvsFiltres.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[#DCDCDC] bg-[#1B1511] p-12 text-center space-y-3">
-          <p className="text-sm font-medium text-[#8E7F74]">Aucun procès-verbal de réception pour ce filtre.</p>
+        <div className="rounded-2xl border border-dashed border-[#DCDCDC] bg-[#18181b] p-12 text-center space-y-3">
+          <p className="text-sm font-medium text-[#a1a1aa]">Aucun procès-verbal de réception pour ce filtre.</p>
           <button
             onClick={() => ouvrirNouveauPV()}
             className="rounded-xl bg-[#D96B27] px-4 py-2 text-xs font-bold text-white hover:bg-[#E07A38]"
@@ -921,7 +921,7 @@ export default function FinChantierPage() {
             return (
               <div
                 key={pv.id}
-                className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#1B1511] p-5 shadow-xs transition-all hover:border-[#D96B27]/60"
+                className="flex flex-col justify-between rounded-2xl border border-[#27272a] bg-[#18181b] p-5 shadow-xs transition-all hover:border-[#D96B27]/60"
               >
                 <div className="space-y-3">
                   <div className="flex items-start justify-between gap-2">
@@ -933,10 +933,10 @@ export default function FinChantierPage() {
                           {metierPv}
                         </span>
                         <span className="font-mono text-xs font-bold text-[#F5EFEA]">{pv.numero}</span>
-                        <span className="text-xs text-[#8E7F74]">· {new Date(pv.date_reception).toLocaleDateString("fr-FR")}</span>
+                        <span className="text-xs text-[#a1a1aa]">· {new Date(pv.date_reception).toLocaleDateString("fr-FR")}</span>
                       </div>
                       <h2 className="text-base font-bold text-[#F5EFEA] mt-1">{pv.chantiers?.nom || "Chantier"}</h2>
-                      <p className="text-xs text-[#8E7F74]">{pv.clients?.nom || "Client direct"}</p>
+                      <p className="text-xs text-[#a1a1aa]">{pv.clients?.nom || "Client direct"}</p>
                     </div>
 
                     <span
@@ -960,9 +960,9 @@ export default function FinChantierPage() {
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-2 rounded-xl bg-[#120F0D] p-2.5 border border-white/10 text-center">
+                  <div className="grid grid-cols-3 gap-2 rounded-xl bg-[#27272a] p-2.5 border border-[#3f3f46] text-center">
                     <div>
-                      <p className="text-[10px] uppercase tracking-wide text-[#8E7F74]">
+                      <p className="text-[10px] uppercase tracking-wide text-[#a1a1aa]">
                         {metierPv === "cloture" ? "Linéaire" : "Surface"}
                       </p>
                       <p className="text-xs font-bold text-[#F5EFEA] mt-0.5">
@@ -970,13 +970,13 @@ export default function FinChantierPage() {
                       </p>
                     </div>
                     <div>
-                      <p className="text-[10px] uppercase tracking-wide text-[#8E7F74]">Réserves</p>
+                      <p className="text-[10px] uppercase tracking-wide text-[#a1a1aa]">Réserves</p>
                       <p className="text-xs font-bold text-[#F5EFEA] mt-0.5">
                         {nbRes === 0 ? "0" : `${nbLevees}/${nbRes}`}
                       </p>
                     </div>
                     <div>
-                      <p className="text-[10px] uppercase tracking-wide text-[#8E7F74]">Photos</p>
+                      <p className="text-[10px] uppercase tracking-wide text-[#a1a1aa]">Photos</p>
                       <p className="text-xs font-bold text-[#F5EFEA] mt-0.5">
                         {nbPhotos > 0 ? `📷 ${nbPhotos}` : "0"}
                       </p>
@@ -984,21 +984,21 @@ export default function FinChantierPage() {
                   </div>
                 </div>
 
-                <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3">
+                <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-[#27272a] pt-3">
                   <div className="flex flex-wrap items-center gap-1.5">
                     <button
                       onClick={() => {
                         setPvSelectionne(pv);
                         setModalPdfOuvert(true);
                       }}
-                      className="rounded-xl border border-white/10 bg-[#120F0D] px-3 py-1.5 text-xs font-semibold text-[#F5EFEA] hover:border-[#D96B27] flex items-center gap-1"
+                      className="rounded-xl border border-[#3f3f46] bg-[#27272a] px-3 py-1.5 text-xs font-semibold text-[#F5EFEA] hover:border-[#D96B27] flex items-center gap-1"
                     >
                       📄 PDF
                     </button>
 
                     <button
                       onClick={() => handleCreerFactureSolde(pv)}
-                      className="rounded-xl border border-white/10 bg-[#120F0D] px-3 py-1.5 text-xs font-semibold text-[#F5EFEA] hover:border-[#D96B27] flex items-center gap-1"
+                      className="rounded-xl border border-[#3f3f46] bg-[#27272a] px-3 py-1.5 text-xs font-semibold text-[#F5EFEA] hover:border-[#D96B27] flex items-center gap-1"
                     >
                       🧾 Solde
                     </button>
@@ -1009,7 +1009,7 @@ export default function FinChantierPage() {
                           setPvSelectionne(pv);
                           setModalReservesOuvert(true);
                         }}
-                        className="rounded-xl border border-white/10 bg-[#120F0D] px-2.5 py-1.5 text-xs font-semibold text-[#F5EFEA]"
+                        className="rounded-xl border border-[#3f3f46] bg-[#27272a] px-2.5 py-1.5 text-xs font-semibold text-[#F5EFEA]"
                       >
                         🔧 Réserves
                       </button>
@@ -1034,7 +1034,7 @@ export default function FinChantierPage() {
                   <div className="flex items-center gap-1">
                     <button
                       onClick={() => ouvrirEditionPV(pv)}
-                      className="rounded-xl border border-white/10 bg-[#120F0D] p-1.5 text-xs text-[#B8A99E] hover:text-[#F5EFEA]"
+                      className="rounded-xl border border-[#3f3f46] bg-[#27272a] p-1.5 text-xs text-[#a1a1aa] hover:text-[#F5EFEA]"
                       aria-label="Modifier le PV"
                       title="Modifier le PV"
                     >
@@ -1043,7 +1043,7 @@ export default function FinChantierPage() {
 
                     <button
                       onClick={() => handleSupprimerPV(pv.id, pv.numero)}
-                      className="text-xs text-[#8E7F74] hover:text-red-600 p-1.5 transition-colors"
+                      className="text-xs text-[#a1a1aa] hover:text-red-600 p-1.5 transition-colors"
                       aria-label="Supprimer le PV"
                       title="Supprimer le PV"
                     >
@@ -1078,7 +1078,7 @@ export default function FinChantierPage() {
             className="w-full max-w-3xl max-h-[90vh] overflow-y-auto shadow-2xl p-6 space-y-4 animate-in fade-in"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-white/10 pb-3">
+            <div className="flex items-center justify-between border-b border-[#27272a] pb-3">
               <h3 className="text-sm font-bold text-white">
                 Compte Retenue de Garantie &amp; Réserves — {modalRetenueChantier.nom}
               </h3>
@@ -1104,8 +1104,8 @@ export default function FinChantierPage() {
       {/* ============================================================ */}
       {modalFormOuvert && (
         <div className="fixed inset-0 z-[210] pt-48 flex items-end sm:items-center justify-center bg-black/80 p-0 sm:p-4 backdrop-blur-sm">
-          <div className="relative w-full max-w-4xl rounded-t-3xl sm:rounded-2xl border border-white/10 bg-[#1E1E1E] p-6 shadow-2xl space-y-5 max-h-[85vh] sm:max-h-[90dvh] overflow-y-auto animate-in fade-in">
-            <div className="flex items-center justify-between border-b border-white/10 pb-3">
+          <div className="relative w-full max-w-4xl rounded-t-3xl sm:rounded-2xl border border-[#27272a] bg-[#18181b] p-6 shadow-2xl space-y-5 max-h-[85vh] sm:max-h-[90dvh] overflow-y-auto animate-in fade-in">
+            <div className="flex items-center justify-between border-b border-[#27272a] pb-3">
               <div>
                 <h2 className="text-base font-bold text-white">
                   {formId ? "Modifier le Procès-Verbal de Réception" : "Nouveau Procès-Verbal de Réception de Chantier"}
@@ -1116,7 +1116,7 @@ export default function FinChantierPage() {
               </div>
               <button
                 onClick={() => setModalFormOuvert(false)}
-                className="rounded-lg p-1.5 text-gray-400 hover:bg-[#1E1E1E] hover:text-white"
+                className="rounded-lg p-1.5 text-gray-400 hover:bg-[#18181b] hover:text-white"
                 aria-label="Fermer"
               >
                 ✕
@@ -1181,7 +1181,7 @@ export default function FinChantierPage() {
               </div>
 
               {/* SECTION 3 : PRONONCIATION DE LA RÉCEPTION */}
-              <div className="rounded-xl border border-white/10 bg-transparent p-3.5 space-y-2">
+              <div className="rounded-xl border border-[#27272a] bg-transparent p-3.5 space-y-2">
                 <label id="grp-type-de-reception-prononcee" className="text-xs font-bold uppercase tracking-wide text-gray-300">
                   Type de Réception prononcée
                 </label>
@@ -1191,8 +1191,8 @@ export default function FinChantierPage() {
                     onClick={() => setFormStatut("sans_reserve")}
                     className={`rounded-lg border p-2.5 text-left text-xs transition-colors ${
                       formStatut === "sans_reserve"
-                        ? "border-white/10 bg-white/5 text-gray-400"
-                        : "border-white/10 bg-transparent text-gray-400"
+                        ? "border-[#27272a] bg-white/5 text-gray-400"
+                        : "border-[#27272a] bg-transparent text-gray-400"
                     }`}
                   >
                     <p className="font-bold">✓ Sans Réserve</p>
@@ -1204,8 +1204,8 @@ export default function FinChantierPage() {
                     onClick={() => setFormStatut("avec_reserves")}
                     className={`rounded-lg border p-2.5 text-left text-xs transition-colors ${
                       formStatut === "avec_reserves"
-                        ? "border-white/10 bg-white/5 text-gray-400"
-                        : "border-white/10 bg-transparent text-gray-400"
+                        ? "border-[#27272a] bg-white/5 text-gray-400"
+                        : "border-[#27272a] bg-transparent text-gray-400"
                     }`}
                   >
                     <p className="font-bold">⚠️ Avec Réserves</p>
@@ -1218,7 +1218,7 @@ export default function FinChantierPage() {
                     className={`rounded-lg border p-2.5 text-left text-xs transition-colors ${
                       formStatut === "reserves_levees"
                         ? "border-red-600 bg-sky-950/40 text-gray-400"
-                        : "border-white/10 bg-transparent text-gray-400"
+                        : "border-[#27272a] bg-transparent text-gray-400"
                     }`}
                   >
                     <p className="font-bold">✓ Réserves Levées</p>
@@ -1228,7 +1228,7 @@ export default function FinChantierPage() {
               </div>
 
               {/* SECTION 4 : TABLEAU DES SURFACES & MÉTRÉS EXÉCUTÉS */}
-              <div className="rounded-xl border border-white/10 bg-transparent p-3.5 space-y-3">
+              <div className="rounded-xl border border-[#27272a] bg-transparent p-3.5 space-y-3">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-xs font-bold uppercase tracking-wide text-gray-300 flex items-center gap-1.5">
@@ -1254,7 +1254,7 @@ export default function FinChantierPage() {
                       };
                       setFormZonesMetres([...formZonesMetres, nouvelleZone]);
                     }}
-                    className="rounded bg-[#1E1E1E] px-2.5 py-1 text-xs text-gray-200 hover:bg-[#1E1E1E]"
+                    className="rounded bg-[#18181b] px-2.5 py-1 text-xs text-gray-200 hover:bg-[#18181b]"
                   >
                     + Ajouter une zone
                   </button>
@@ -1265,10 +1265,10 @@ export default function FinChantierPage() {
                     Aucune zone trouvée pour ce chantier. Cliquez sur « + Ajouter une zone » pour saisir les métrés.
                   </p>
                 ) : (
-                  <div className="overflow-x-auto rounded-lg border border-white/10 bg-transparent">
+                  <div className="overflow-x-auto rounded-lg border border-[#27272a] bg-transparent">
                     <table className="w-full text-left text-xs">
                       <thead>
-                        <tr className="border-b border-white/10 text-gray-400 font-semibold uppercase text-2xs">
+                        <tr className="border-b border-[#27272a] text-gray-400 font-semibold uppercase text-2xs">
                           <th className="p-2">Zone</th>
                           <th className="p-2">Type</th>
                           <th className="p-2">Largeur (m)</th>
@@ -1292,7 +1292,7 @@ export default function FinChantierPage() {
                                     )
                                   );
                                 }}
-                                className="w-full rounded border border-white/10 bg-[#1E1E1E] px-2 py-1 text-xs text-white"
+                                className="w-full rounded border border-[#27272a] bg-[#18181b] px-2 py-1 text-xs text-white"
                                 aria-label="Zone"
                               />
                             </td>
@@ -1313,7 +1313,7 @@ export default function FinChantierPage() {
                                     )
                                   );
                                 }}
-                                className="w-16 rounded border border-white/10 bg-[#1E1E1E] px-2 py-1 text-xs text-white"
+                                className="w-16 rounded border border-[#27272a] bg-[#18181b] px-2 py-1 text-xs text-white"
                                 aria-label="Largeur (m)"
                               />
                             </td>
@@ -1333,7 +1333,7 @@ export default function FinChantierPage() {
                                     )
                                   );
                                 }}
-                                className="w-16 rounded border border-white/10 bg-[#1E1E1E] px-2 py-1 text-xs text-white"
+                                className="w-16 rounded border border-[#27272a] bg-[#18181b] px-2 py-1 text-xs text-white"
                                 aria-label="Hauteur (m)"
                               />
                             </td>
@@ -1362,7 +1362,7 @@ export default function FinChantierPage() {
 
               {/* SECTION 5 : TABLEAU COMPLET DES RÉSERVES */}
               {(formStatut === "avec_reserves" || formReserves.length > 0) && (
-                <div className="space-y-3 rounded-xl border border-white/10 bg-white/5 p-3.5">
+                <div className="space-y-3 rounded-xl border border-[#27272a] bg-white/5 p-3.5">
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-xs font-bold text-gray-400 uppercase tracking-wide flex items-center gap-1.5">
@@ -1390,7 +1390,7 @@ export default function FinChantierPage() {
                       {formReserves.map((r, index) => (
                         <div
                           key={r.id}
-                          className="grid grid-cols-1 gap-2 rounded-lg border border-white/10 bg-transparent p-2.5 sm:grid-cols-12 items-center"
+                          className="grid grid-cols-1 gap-2 rounded-lg border border-[#27272a] bg-transparent p-2.5 sm:grid-cols-12 items-center"
                         >
                           <div className="sm:col-span-5">
                             <input
@@ -1399,7 +1399,7 @@ export default function FinChantierPage() {
                               onChange={(e) => updateReserve(r.id, { designation: e.target.value })}
                               placeholder={`Réserve #${index + 1} (ex: Retouche joint d'angle)`}
                               required
-                              className="w-full rounded border border-white/10 bg-[#1E1E1E] px-2 py-1 text-xs text-white"
+                              className="w-full rounded border border-[#27272a] bg-[#18181b] px-2 py-1 text-xs text-white"
                             />
                           </div>
                           <div className="sm:col-span-3">
@@ -1408,7 +1408,7 @@ export default function FinChantierPage() {
                               value={r.localisation}
                               onChange={(e) => updateReserve(r.id, { localisation: e.target.value })}
                               placeholder="Emplacement (ex: Façade Sud - Angle haut)"
-                              className="w-full rounded border border-white/10 bg-[#1E1E1E] px-2 py-1 text-xs text-white"
+                              className="w-full rounded border border-[#27272a] bg-[#18181b] px-2 py-1 text-xs text-white"
                             />
                           </div>
                           <div className="sm:col-span-3">
@@ -1416,7 +1416,7 @@ export default function FinChantierPage() {
                               type="date"
                               value={r.date_limite}
                               onChange={(e) => updateReserve(r.id, { date_limite: e.target.value })}
-                              className="w-full rounded border border-white/10 bg-[#1E1E1E] px-2 py-1 text-xs text-white"
+                              className="w-full rounded border border-[#27272a] bg-[#18181b] px-2 py-1 text-xs text-white"
                               aria-label="Date limite"
                             />
                           </div>
@@ -1438,12 +1438,12 @@ export default function FinChantierPage() {
               )}
 
               {/* SECTION 6 : NOTICE, FICHES TECHNIQUES & ENTRETIEN */}
-              <div className="rounded-xl border border-white/10 bg-transparent p-3.5 space-y-3">
+              <div className="rounded-xl border border-[#27272a] bg-transparent p-3.5 space-y-3">
                 <p className="text-xs font-bold uppercase tracking-wide text-gray-300 flex items-center gap-1.5">
                   <span>📚</span> Notice, Fiches Techniques &amp; Entretien
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                  <label className="flex items-center gap-2 text-gray-300 bg-[#1E1E1E]/80 p-2.5 rounded-lg border border-white/10 cursor-pointer">
+                  <label className="flex items-center gap-2 text-gray-300 bg-[#18181b]/80 p-2.5 rounded-lg border border-[#27272a] cursor-pointer">
                     <input
                       type="checkbox"
                       checked={formNoticeEntretien.remise_fiches_techniques}
@@ -1457,7 +1457,7 @@ export default function FinChantierPage() {
                     <span>Fiches techniques fabricants remises</span>
                   </label>
 
-                  <label className="flex items-center gap-2 text-gray-300 bg-[#1E1E1E]/80 p-2.5 rounded-lg border border-white/10 cursor-pointer">
+                  <label className="flex items-center gap-2 text-gray-300 bg-[#18181b]/80 p-2.5 rounded-lg border border-[#27272a] cursor-pointer">
                     <input
                       type="checkbox"
                       checked={formNoticeEntretien.remise_guide_entretien}
@@ -1471,7 +1471,7 @@ export default function FinChantierPage() {
                     <span>Guide d&apos;entretien remis</span>
                   </label>
 
-                  <label className="flex items-center gap-2 text-gray-300 bg-[#1E1E1E]/80 p-2.5 rounded-lg border border-white/10 cursor-pointer">
+                  <label className="flex items-center gap-2 text-gray-300 bg-[#18181b]/80 p-2.5 rounded-lg border border-[#27272a] cursor-pointer">
                     <input
                       type="checkbox"
                       checked={formNoticeEntretien.remise_attestation_decennale}
@@ -1488,7 +1488,7 @@ export default function FinChantierPage() {
               </div>
 
               {/* SECTION 7 : ANNEXES PHOTOS (2 À 4 CLICHÉS) */}
-              <div className="rounded-xl border border-white/10 bg-transparent p-3.5 space-y-3">
+              <div className="rounded-xl border border-[#27272a] bg-transparent p-3.5 space-y-3">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-xs font-bold uppercase tracking-wide text-gray-300 flex items-center gap-1.5">
@@ -1520,7 +1520,7 @@ export default function FinChantierPage() {
                 </div>
 
                 {formPhotos.length === 0 ? (
-                  <div className="rounded-lg border border-dashed border-white/10 p-4 text-center text-xs text-gray-500">
+                  <div className="rounded-lg border border-dashed border-[#27272a] p-4 text-center text-xs text-gray-500">
                     Aucune photo ajoutée. Vous pouvez joindre 2 à 4 photos de l&apos;ouvrage fini (façades, angles, finitions).
                   </div>
                 ) : (
@@ -1528,7 +1528,7 @@ export default function FinChantierPage() {
                     {formPhotos.map((p, idx) => (
                       <div
                         key={p.id || idx}
-                        className="relative rounded-lg border border-white/10 bg-[#1E1E1E] p-2 space-y-1.5"
+                        className="relative rounded-lg border border-[#27272a] bg-[#18181b] p-2 space-y-1.5"
                       >
                         <div className="aspect-[4/3] w-full overflow-hidden rounded bg-transparent">
                           <Image src={p.url} alt="Aperçu" className="h-full w-full object-cover"  width={100} height={100} />
@@ -1538,7 +1538,7 @@ export default function FinChantierPage() {
                           value={p.titre || ""}
                           onChange={(e) => modifierTitrePhoto(p.id, e.target.value)}
                           placeholder="Légende photo"
-                          className="w-full rounded border border-white/10 bg-transparent px-1.5 py-1 text-3xs text-white"
+                          className="w-full rounded border border-[#27272a] bg-transparent px-1.5 py-1 text-3xs text-white"
                         />
                         <button
                           type="button"
@@ -1555,7 +1555,7 @@ export default function FinChantierPage() {
               </div>
 
               {/* SECTION 8 : CHECKLIST REPLI DE CHANTIER */}
-              <div className="rounded-xl border border-white/10 bg-transparent p-3.5 space-y-2">
+              <div className="rounded-xl border border-[#27272a] bg-transparent p-3.5 space-y-2">
                 <p className="text-xs font-bold uppercase tracking-wide text-gray-300">
                   🧹 Checklist Propreté &amp; Repli du Chantier
                 </p>
@@ -1616,7 +1616,7 @@ export default function FinChantierPage() {
               </div>
 
               {/* SECTION 10 : SIGNATURES TACTILES */}
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 pt-2 border-t border-white/10">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 pt-2 border-t border-[#27272a]">
                 <div className="space-y-2">
                   <SignaturePad
                     label="Signature Client / Maître d'Ouvrage"
@@ -1629,7 +1629,7 @@ export default function FinChantierPage() {
                     value={formSignClientNom}
                     onChange={(e) => setFormSignClientNom(e.target.value)}
                     placeholder="Nom du signataire client"
-                    className="w-full rounded border border-white/10 bg-transparent px-2 py-1.5 text-xs text-white"
+                    className="w-full rounded border border-[#27272a] bg-transparent px-2 py-1.5 text-xs text-white"
                   />
                 </div>
 
@@ -1645,17 +1645,17 @@ export default function FinChantierPage() {
                     value={formSignEntrepriseNom}
                     onChange={(e) => setFormSignEntrepriseNom(e.target.value)}
                     placeholder="Nom du chef de chantier"
-                    className="w-full rounded border border-white/10 bg-transparent px-2 py-1.5 text-xs text-white"
+                    className="w-full rounded border border-[#27272a] bg-transparent px-2 py-1.5 text-xs text-white"
                   />
                 </div>
               </div>
 
               {/* BOUTONS D'ACTION */}
-              <div className="sticky bottom-0 z-10 -mx-6 -mb-6 bg-[#1E1E1E] px-6 py-3 border-t border-white/10 flex items-center justify-end gap-3 shadow-lg">
+              <div className="sticky bottom-0 z-10 -mx-6 -mb-6 bg-[#18181b] px-6 py-3 border-t border-[#27272a] flex items-center justify-end gap-3 shadow-lg">
                 <button
                   type="button"
                   onClick={() => setModalFormOuvert(false)}
-                  className="rounded-xl border border-slate-600 bg-[#1E1E1E] px-4 py-2.5 text-xs font-semibold text-gray-300 hover:bg-[#1E1E1E]"
+                  className="rounded-xl border border-slate-600 bg-[#18181b] px-4 py-2.5 text-xs font-semibold text-gray-300 hover:bg-[#18181b]"
                 >
                   Annuler
                 </button>
@@ -1678,8 +1678,8 @@ export default function FinChantierPage() {
       {/* ============================================================ */}
       {modalReservesOuvert && pvSelectionne && (
         <div className="fixed inset-0 z-[210] pt-48 flex items-end sm:items-center justify-center bg-black/80 p-0 sm:p-4 backdrop-blur-sm">
-          <div className="relative w-full max-w-xl rounded-t-3xl sm:rounded-2xl border border-white/10 bg-[#1E1E1E] p-6 pb-20 sm:pb-6 shadow-2xl space-y-4 max-h-[85vh] sm:max-h-[90dvh] overflow-y-auto animate-in fade-in">
-            <div className="flex items-center justify-between border-b border-white/10 pb-3">
+          <div className="relative w-full max-w-xl rounded-t-3xl sm:rounded-2xl border border-[#27272a] bg-[#18181b] p-6 pb-20 sm:pb-6 shadow-2xl space-y-4 max-h-[85vh] sm:max-h-[90dvh] overflow-y-auto animate-in fade-in">
+            <div className="flex items-center justify-between border-b border-[#27272a] pb-3">
               <div>
                 <h3 className="text-base font-bold text-white">
                   Gestion des Réserves · {pvSelectionne.numero}
@@ -1690,7 +1690,7 @@ export default function FinChantierPage() {
               </div>
               <button
                 onClick={() => setModalReservesOuvert(false)}
-                className="rounded-lg p-1.5 text-gray-400 hover:bg-[#1E1E1E] hover:text-white"
+                className="rounded-lg p-1.5 text-gray-400 hover:bg-[#18181b] hover:text-white"
                 aria-label="Fermer"
               >
                 ✕
@@ -1708,8 +1708,8 @@ export default function FinChantierPage() {
                   onClick={() => toggleLeverReserve(pvSelectionne, r.id)}
                   className={`flex items-center justify-between rounded-xl border p-3 cursor-pointer transition-colors ${
                     r.levee
-                      ? "border-white/10 bg-white/5 text-gray-400"
-                      : "border-white/10 bg-transparent text-gray-200 hover:border-white/10"
+                      ? "border-[#27272a] bg-white/5 text-gray-400"
+                      : "border-[#27272a] bg-transparent text-gray-200 hover:border-[#27272a]"
                   }`}
                 >
                   <div className="flex items-center gap-3">
@@ -1717,7 +1717,7 @@ export default function FinChantierPage() {
                       type="checkbox"
                       checked={r.levee}
                       onChange={() => {}}
-                      className="h-4 w-4 rounded border-slate-600 bg-[#1E1E1E] text-red-400"
+                      className="h-4 w-4 rounded border-slate-600 bg-[#18181b] text-red-400"
                       aria-label={`Constater la levée de la réserve ${r.designation}`}
                     />
                     <div>
@@ -1743,7 +1743,7 @@ export default function FinChantierPage() {
               ))}
             </div>
 
-            <div className="sticky bottom-0 z-10 -mx-6 -mb-6 bg-[#1E1E1E] px-6 py-3 border-t border-white/10 flex items-center justify-between shadow-lg">
+            <div className="sticky bottom-0 z-10 -mx-6 -mb-6 bg-[#18181b] px-6 py-3 border-t border-[#27272a] flex items-center justify-between shadow-lg">
               <button
                 onClick={() => handleCreerFactureSolde(pvSelectionne)}
                 className="text-xs font-semibold text-gray-400 hover:text-gray-400"
@@ -1753,7 +1753,7 @@ export default function FinChantierPage() {
 
               <button
                 onClick={() => setModalReservesOuvert(false)}
-                className="rounded-xl border border-slate-600 bg-[#1E1E1E] px-4 py-2 text-xs font-semibold text-gray-300 hover:bg-[#1E1E1E]"
+                className="rounded-xl border border-slate-600 bg-[#18181b] px-4 py-2 text-xs font-semibold text-gray-300 hover:bg-[#18181b]"
               >
                 Fermer
               </button>
@@ -1768,7 +1768,7 @@ export default function FinChantierPage() {
       {modalPdfOuvert && pvSelectionne && (
         <div className="fixed inset-0 z-[210] pt-48 flex items-center justify-center bg-black/80 p-0 sm:p-4 overflow-y-auto">
           <Surface className="relative w-full max-w-4xl p-6 shadow-2xl space-y-4 my-auto max-h-[85vh] sm:max-h-[90dvh] overflow-y-auto" radius="2xl">
-            <div className="flex items-center justify-between border-b border-white/10 pb-3 print:hidden">
+            <div className="flex items-center justify-between border-b border-[#27272a] pb-3 print:hidden">
               <div className="flex items-center gap-3">
                 <h3 className="text-base font-bold text-white">
                   Procès-Verbal Officiel {pvSelectionne.numero}
@@ -1795,7 +1795,7 @@ export default function FinChantierPage() {
                 </button>
                 <button
                   onClick={() => setModalPdfOuvert(false)}
-                  className="rounded-lg p-1.5 text-gray-400 hover:bg-[#1E1E1E] hover:text-white"
+                  className="rounded-lg p-1.5 text-gray-400 hover:bg-[#18181b] hover:text-white"
                   aria-label="Fermer"
                 >
                   ✕

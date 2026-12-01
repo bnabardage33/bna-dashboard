@@ -1304,7 +1304,7 @@ export default function TerrasseVue3D({
 
   if (!mounted) {
     return (
-      <div className="relative w-full h-[480px] rounded-2xl sm:rounded-3xl border border-white/10 bg-[#0d0f12] flex items-center justify-center">
+      <div className="relative w-full h-[480px] rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#0d0f12] flex items-center justify-center">
         <div className="flex flex-col items-center gap-2 text-gray-400 text-xs">
           <Loader2 className="animate-spin text-amber-500" size={24} />
           <span>Chargement du moteur 3D Three.js...</span>
@@ -1315,15 +1315,15 @@ export default function TerrasseVue3D({
 
   return (
     <div className="space-y-3">
-      <div className="relative w-full rounded-2xl sm:rounded-3xl border border-white/10 bg-[#0d0f12] overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
+      <div className="relative w-full rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#0d0f12] overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
         {/* BARRE D'OUTILS SUPÉRIEURE : Vues Caméra + Mode Éclaté + Curseur Terrasse Mobile */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-black/60 px-3.5 py-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#27272a] bg-black/60 px-3.5 py-2.5">
           {/* Vues Caméra & Éclaté */}
           <div className="flex flex-wrap items-center gap-1.5">
             <button
               type="button"
               onClick={resetCamera}
-              className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-2xs font-semibold bg-white/5 text-gray-200 hover:bg-white/10 border border-white/10"
+              className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-2xs font-semibold bg-white/5 text-gray-200 hover:bg-white/10 border border-[#27272a]"
             >
               <Rotate3d size={13} className="text-amber-400" />
               Isométrique
@@ -1331,14 +1331,14 @@ export default function TerrasseVue3D({
             <button
               type="button"
               onClick={setVueCoupeDtu}
-              className="px-2.5 py-1 rounded-lg text-2xs font-semibold bg-white/5 text-gray-200 hover:bg-white/10 border border-white/10"
+              className="px-2.5 py-1 rounded-lg text-2xs font-semibold bg-white/5 text-gray-200 hover:bg-white/10 border border-[#27272a]"
             >
               Coupe rasante DTU
             </button>
             <button
               type="button"
               onClick={setVueHaut}
-              className="px-2.5 py-1 rounded-lg text-2xs font-semibold bg-white/5 text-gray-200 hover:bg-white/10 border border-white/10"
+              className="px-2.5 py-1 rounded-lg text-2xs font-semibold bg-white/5 text-gray-200 hover:bg-white/10 border border-[#27272a]"
             >
               Vue du dessus
             </button>
@@ -1349,7 +1349,7 @@ export default function TerrasseVue3D({
               className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-2xs font-bold border transition ${
                 eclate
                   ? "bg-amber-500/20 text-amber-300 border-amber-500/50"
-                  : "bg-white/5 text-gray-400 border-white/10 hover:text-white"
+                  : "bg-white/5 text-gray-400 border-[#27272a] hover:text-white"
               }`}
             >
               <Layers size={12} />
@@ -1362,7 +1362,7 @@ export default function TerrasseVue3D({
               className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-2xs font-bold border transition ${
                 highlightOffcuts
                   ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/50"
-                  : "bg-white/5 text-gray-400 border-white/10 hover:text-white"
+                  : "bg-white/5 text-gray-400 border-[#27272a] hover:text-white"
               }`}
             >
               <Recycle size={12} />
@@ -1371,7 +1371,7 @@ export default function TerrasseVue3D({
           </div>
 
           {/* CURSEUR D'OUVERTURE DE LA TERRASSE MOBILE (Layer 6) */}
-          <div className="flex items-center gap-2 bg-white/5 border border-white/10 px-2.5 py-1 rounded-xl">
+          <div className="flex items-center gap-2 bg-white/5 border border-[#27272a] px-2.5 py-1 rounded-xl">
             <MoveHorizontal size={13} className="text-sky-400" />
             <button
               type="button"
@@ -1407,7 +1407,7 @@ export default function TerrasseVue3D({
               className={`flex items-center gap-1 px-2 py-1 rounded-lg text-3xs font-semibold border ${
                 showRailsMobile
                   ? "bg-sky-600/30 text-sky-200 border-sky-500/40"
-                  : "bg-white/5 text-gray-500 border-white/5"
+                  : "bg-white/5 text-gray-500 border-[#27272a]"
               }`}
               title="Afficher/Masquer les Rails et le Châssis mobile"
             >
@@ -1420,7 +1420,7 @@ export default function TerrasseVue3D({
               className={`flex items-center gap-1 px-2 py-1 rounded-lg text-3xs font-semibold border ${
                 showLames
                   ? "bg-amber-600/30 text-amber-200 border-amber-500/40"
-                  : "bg-white/5 text-gray-500 border-white/5"
+                  : "bg-white/5 text-gray-500 border-[#27272a]"
               }`}
             >
               {showLames ? <Eye size={11} /> : <EyeOff size={11} />}
@@ -1432,7 +1432,7 @@ export default function TerrasseVue3D({
               className={`flex items-center gap-1 px-2 py-1 rounded-lg text-3xs font-semibold border ${
                 showLambourdes
                   ? "bg-orange-600/30 text-orange-200 border-orange-500/40"
-                  : "bg-white/5 text-gray-500 border-white/5"
+                  : "bg-white/5 text-gray-500 border-[#27272a]"
               }`}
             >
               {showLambourdes ? <Eye size={11} /> : <EyeOff size={11} />}
@@ -1444,7 +1444,7 @@ export default function TerrasseVue3D({
               className={`flex items-center gap-1 px-2 py-1 rounded-lg text-3xs font-semibold border ${
                 showPlots
                   ? "bg-yellow-600/30 text-yellow-200 border-yellow-500/40"
-                  : "bg-white/5 text-gray-500 border-white/5"
+                  : "bg-white/5 text-gray-500 border-[#27272a]"
               }`}
             >
               {showPlots ? <Eye size={11} /> : <EyeOff size={11} />}
@@ -1456,14 +1456,14 @@ export default function TerrasseVue3D({
               className={`flex items-center gap-1 px-2 py-1 rounded-lg text-3xs font-semibold border ${
                 showSol
                   ? "bg-slate-600/40 text-slate-200 border-slate-500/40"
-                  : "bg-white/5 text-gray-500 border-white/5"
+                  : "bg-white/5 text-gray-500 border-[#27272a]"
               }`}
             >
               Sol
             </button>
 
             {/* Zoom et Reset */}
-            <div className="flex items-center gap-0.5 ml-1 rounded-lg bg-white/5 p-0.5 border border-white/10">
+            <div className="flex items-center gap-0.5 ml-1 rounded-lg bg-white/5 p-0.5 border border-[#27272a]">
               <button
                 type="button"
                 onClick={handleZoomIn}
@@ -1519,7 +1519,7 @@ export default function TerrasseVue3D({
           {/* FICHE D'INSPECTION DU COMPOSANT SÉLECTIONNÉ AU CLIC */}
           {selectedMeta && (
             <div className="absolute bottom-3 right-3 z-20 w-80 max-w-[92%] rounded-xl border border-amber-500/40 bg-[#0f131a]/95 p-3.5 text-xs text-white shadow-2xl backdrop-blur-md animate-in fade-in duration-150">
-              <div className="flex items-start justify-between gap-2 border-b border-white/10 pb-2">
+              <div className="flex items-start justify-between gap-2 border-b border-[#27272a] pb-2">
                 <div>
                   <span className="inline-block rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-bold uppercase text-amber-300">
                     {selectedMeta.kind}
@@ -1549,7 +1549,7 @@ export default function TerrasseVue3D({
         </div>
 
         {/* LÉGENDE & COMPTEURS GÉOMÉTRIQUES RÉELS */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-black/60 px-4 py-2.5 text-3xs text-gray-300">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#27272a] bg-black/60 px-4 py-2.5 text-3xs text-gray-300">
           <div className="flex flex-wrap items-center gap-4">
             <span className="flex items-center gap-1.5">
               <span className="h-2.5 w-2.5 rounded-xs bg-amber-600 inline-block border border-white/20" />

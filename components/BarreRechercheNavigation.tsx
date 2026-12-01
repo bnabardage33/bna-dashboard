@@ -85,7 +85,7 @@ function ListeResultats({
         <Link key={c.id} href="/bureau/clients" onClick={onFermer} className="flex items-center gap-3 px-4 py-2 hover:bg-white/5 text-sm text-gray-300 transition-colors">
           <Users size={14} className="text-blue-400" />
           <div><p className="font-medium">{c.nom}</p><p className="text-xs text-gray-500">{c.societe || c.email}</p></div>
-          <ChevronRight size={14} className="ml-auto text-[#B8A99E]" />
+          <ChevronRight size={14} className="ml-auto text-[#a1a1aa]" />
         </Link>
       ))}
       {results.chantiers.length > 0 && (
@@ -95,7 +95,7 @@ function ListeResultats({
         <Link key={c.id} href={`/terrain/chantier/${c.id}`} onClick={onFermer} className="flex items-center gap-3 px-4 py-2 hover:bg-white/5 text-sm text-gray-300 transition-colors">
           <HardHat size={14} className="text-orange-400" />
           <div><p className="font-medium">{c.nom}</p><p className="text-xs text-gray-500">{c.adresse_chantier}</p></div>
-          <ChevronRight size={14} className="ml-auto text-[#B8A99E]" />
+          <ChevronRight size={14} className="ml-auto text-[#a1a1aa]" />
         </Link>
       ))}
       {results.devis.length > 0 && (
@@ -105,7 +105,7 @@ function ListeResultats({
         <Link key={d.id} href={`/bureau/devis-factures`} onClick={onFermer} className="flex items-center gap-3 px-4 py-2 hover:bg-white/5 text-sm text-gray-300 transition-colors">
           <FileText size={14} className="text-emerald-400" />
           <div><p className="font-medium">{d.numero}</p><p className="text-xs text-gray-500">{d.statut}</p></div>
-          <ChevronRight size={14} className="ml-auto text-[#B8A99E]" />
+          <ChevronRight size={14} className="ml-auto text-[#a1a1aa]" />
         </Link>
       ))}
       {results.fournisseurs.length > 0 && (
@@ -115,7 +115,7 @@ function ListeResultats({
         <Link key={f.id} href={`/bureau/fournisseurs`} onClick={onFermer} className="flex items-center gap-3 px-4 py-2 hover:bg-white/5 text-sm text-gray-300 transition-colors">
           <Package size={14} className="text-purple-400" />
           <div><p className="font-medium">{f.nom}</p><p className="text-xs text-gray-500">{f.email}</p></div>
-          <ChevronRight size={14} className="ml-auto text-[#B8A99E]" />
+          <ChevronRight size={14} className="ml-auto text-[#a1a1aa]" />
         </Link>
       ))}
     </div>
@@ -305,7 +305,7 @@ export default function SearchNav() {
             value={query}
             onChange={(e) => { setOpen(true); chercherTexte(e.target.value); }}
             onFocus={() => { if (query.length >= 2) lancerRecherche(query); }}
-            className="bg-[#1B1511] border border-white/10 rounded-xl py-2 pl-9 pr-3 text-sm text-white placeholder-gray-500 w-60 focus:w-72 focus:outline-none focus:border-[#D96B27]/60 transition-all"
+            className="bg-[#18181b] border border-[#27272a] rounded-xl py-2 pl-9 pr-3 text-sm text-white placeholder-gray-500 w-60 focus:w-72 focus:outline-none focus:border-[#D96B27]/60 transition-all"
           />
         </div>
         {open && (query.length >= 2) && (
@@ -326,7 +326,7 @@ export default function SearchNav() {
           setRechercheMobileOuverte(suivant);
           if (suivant) requestAnimationFrame(() => champMobileRef.current?.focus());
         }}
-        className="relative min-h-11 min-w-11 w-9 h-9 flex items-center justify-center rounded-xl bg-white/[0.07] hover:bg-white/15 border border-white/10 transition-all lg:hidden"
+        className="relative min-h-11 min-w-11 w-9 h-9 flex items-center justify-center rounded-xl bg-white/[0.07] hover:bg-white/15 border border-[#27272a] transition-all lg:hidden"
         aria-label="Rechercher"
         aria-expanded={rechercheMobileOuverte}
         aria-controls="recherche-mobile"
@@ -370,11 +370,11 @@ export default function SearchNav() {
                 placeholder="Rechercher..."
                 value={query}
                 onChange={(e) => { setOpen(true); chercherTexte(e.target.value); }}
-                className="w-full rounded-lg border border-white/10 bg-[#1E1E1E] py-2 pl-9 pr-3 text-sm text-white placeholder-gray-500 outline-none focus:border-[#D96B27]/50"
+                className="w-full rounded-lg border border-[#27272a] bg-[#18181b] py-2 pl-9 pr-3 text-sm text-white placeholder-gray-500 outline-none focus:border-[#D96B27]/50"
               />
             </form>
             {query.length >= 2 && (
-              <div className="max-h-[60vh] overflow-y-auto border-t border-white/[0.06]">
+              <div className="max-h-[60vh] overflow-y-auto border-t border-[#27272a]">
                 <ListeResultats
                   etat={etat}
                   results={results}
@@ -396,7 +396,7 @@ export default function SearchNav() {
       <div ref={notifRef} className="relative flex">
         <button
           onClick={() => { setNotifOpen(!notifOpen); setOpen(false); }}
-          className="relative min-h-11 min-w-11 w-9 h-9 flex items-center justify-center rounded-xl bg-white/[0.07] hover:bg-white/15 border border-white/10 transition-all"
+          className="relative min-h-11 min-w-11 w-9 h-9 flex items-center justify-center rounded-xl bg-white/[0.07] hover:bg-white/15 border border-[#27272a] transition-all"
           aria-label="Notifications"
         >
           <Bell size={14} className="text-white/60" />
@@ -406,7 +406,7 @@ export default function SearchNav() {
         </button>
         {notifOpen && (
           <Surface className="absolute top-full right-0 mt-2 w-80 shadow-2xl overflow-hidden z-50">
-            <div className="px-4 py-3 border-b border-white/5 flex items-center justify-between">
+            <div className="px-4 py-3 border-b border-[#27272a] flex items-center justify-between">
               <h3 className="text-sm font-bold text-white">Notifications</h3>
               {unreadCount > 0 && (
                 <button onClick={() => marquerLu(notifications.filter(n => !n.lu).map(n => n.id))} className="text-2xs text-[#D96B27] hover:text-red-400 font-medium">Tout marquer lu</button>
@@ -421,11 +421,11 @@ export default function SearchNav() {
                     key={n.id}
                     href={n.lien || "/"}
                     onClick={() => { marquerLu([n.id]); setNotifOpen(false); }}
-                    className={`block px-4 py-3 border-b border-white/5 hover:bg-white/5 transition-colors ${n.lu ? "opacity-60" : ""}`}
+                    className={`block px-4 py-3 border-b border-[#27272a] hover:bg-white/5 transition-colors ${n.lu ? "opacity-60" : ""}`}
                   >
                     <p className="text-sm font-medium text-white">{n.titre}</p>
                     <p className="text-xs text-gray-500 mt-0.5">{n.message}</p>
-                    <p className="text-2xs text-[#B8A99E] mt-1">{n.created_at ? new Date(n.created_at).toLocaleDateString("fr-FR") : ""}</p>
+                    <p className="text-2xs text-[#a1a1aa] mt-1">{n.created_at ? new Date(n.created_at).toLocaleDateString("fr-FR") : ""}</p>
                   </Link>
                 ))
               )}

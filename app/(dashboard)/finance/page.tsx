@@ -64,13 +64,13 @@ export default function FinanceDashboard() {
                 type="month"
                 value={selectedMois}
                 onChange={(e) => setSelectedMois(e.target.value)}
-                className="rounded-md border border-slate-600 bg-[#1E1E1E] px-3 py-1.5 text-sm font-medium text-gray-200 outline-none focus:border-white/10"
+                className="rounded-md border border-slate-600 bg-[#18181b] px-3 py-1.5 text-sm font-medium text-gray-200 outline-none focus:border-[#27272a]"
                 aria-label="Mois"
               />
               <button
                 onClick={() => setPrintingRapport(true)}
                 disabled={printingRapport}
-                className="flex items-center gap-2 rounded border border-slate-600 px-3 py-1.5 text-xs font-semibold text-gray-300 hover:bg-[#1E1E1E] disabled:opacity-50"
+                className="flex items-center gap-2 rounded border border-slate-600 px-3 py-1.5 text-xs font-semibold text-gray-300 hover:bg-[#18181b] disabled:opacity-50"
               >
                 <FileText className="h-4 w-4" />
                 Rapport mensuel
@@ -78,7 +78,7 @@ export default function FinanceDashboard() {
               <button
                 onClick={handleExportCsv}
                 disabled={exportingCsv}
-                className="flex items-center gap-2 rounded border border-slate-600 px-3 py-1.5 text-xs font-semibold text-gray-300 hover:bg-[#1E1E1E] disabled:opacity-50"
+                className="flex items-center gap-2 rounded border border-slate-600 px-3 py-1.5 text-xs font-semibold text-gray-300 hover:bg-[#18181b] disabled:opacity-50"
                 title="Export Tableur pour le Comptable"
               >
                 <Download className="h-4 w-4" />
@@ -90,7 +90,7 @@ export default function FinanceDashboard() {
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/finance/historique"
-              className="flex items-center gap-2 rounded-lg border border-slate-600 px-4 py-2 text-sm font-medium text-gray-300 transition-colors hover:bg-[#1E1E1E]"
+              className="flex items-center gap-2 rounded-lg border border-slate-600 px-4 py-2 text-sm font-medium text-gray-300 transition-colors hover:bg-[#18181b]"
               title="Historique & Corrections"
             >
               <History className="h-4 w-4" />
@@ -98,14 +98,14 @@ export default function FinanceDashboard() {
             </Link>
             <Link
               href="/finance/saisie/frais-interim"
-              className="flex items-center gap-2 rounded-lg border border-slate-600 px-4 py-2 text-sm font-medium text-gray-300 transition-colors hover:bg-[#1E1E1E]"
+              className="flex items-center gap-2 rounded-lg border border-slate-600 px-4 py-2 text-sm font-medium text-gray-300 transition-colors hover:bg-[#18181b]"
             >
               <Clock className="h-4 w-4" />
               Frais Intérim
             </Link>
             <Link
               href="/finance/saisie/feuille-heures"
-              className="flex items-center gap-2 rounded-lg border border-slate-600 px-4 py-2 text-sm font-medium text-gray-300 transition-colors hover:bg-[#1E1E1E]"
+              className="flex items-center gap-2 rounded-lg border border-slate-600 px-4 py-2 text-sm font-medium text-gray-300 transition-colors hover:bg-[#18181b]"
             >
               <Users className="h-4 w-4" />
               Feuille d'heures
@@ -121,8 +121,8 @@ export default function FinanceDashboard() {
           </div>
         </header>
 
-        <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#1B1511] p-3">
-          <span className="text-xs font-semibold text-[#B8A99E]">
+        <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#27272a] bg-[#18181b] p-3">
+          <span className="text-xs font-semibold text-[#a1a1aa]">
             Filtrer la rentabilité par métier :
           </span>
           <div className="flex flex-wrap items-center gap-1.5">
@@ -141,7 +141,7 @@ export default function FinanceDashboard() {
                 className={`rounded-xl px-3 py-1.5 text-xs font-semibold border transition-colors cursor-pointer ${
                   metierFilter === opt.key
                     ? "border-[#D96B27] bg-[#D96B27] text-white"
-                    : "border-white/10 bg-[#120F0D] text-[#B8A99E] hover:text-white"
+                    : "border-[#3f3f46] bg-[#27272a] text-[#a1a1aa] hover:text-white"
                 }`}
               >
                 {opt.label}

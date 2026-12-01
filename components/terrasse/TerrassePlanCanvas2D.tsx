@@ -1031,11 +1031,11 @@ export default function TerrassePlanCanvas2D({
 
   return (
     <div className="space-y-4">
-      <div className="relative w-full rounded-2xl sm:rounded-3xl border border-white/10 bg-[#121214] overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
+      <div className="relative w-full rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#121214] overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
         {/* Barre d'outils supérieure */}
         <div className="absolute top-3 left-3 right-3 z-10 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
           {/* Toggles des calques */}
-          <div className="flex flex-wrap items-center gap-1.5 rounded-xl bg-black/60 backdrop-blur-md p-1 border border-white/10 pointer-events-auto shadow-md">
+          <div className="flex flex-wrap items-center gap-1.5 rounded-xl bg-black/60 backdrop-blur-md p-1 border border-[#27272a] pointer-events-auto shadow-md">
             <button
               onClick={() => setShowLames(!showLames)}
               className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-2xs font-semibold transition-colors ${
@@ -1107,7 +1107,7 @@ export default function TerrassePlanCanvas2D({
           </div>
 
           {/* Contrôles de Zoom */}
-          <div className="flex items-center gap-1 rounded-xl bg-black/60 backdrop-blur-md p-1 border border-white/10 pointer-events-auto shadow-md">
+          <div className="flex items-center gap-1 rounded-xl bg-black/60 backdrop-blur-md p-1 border border-[#27272a] pointer-events-auto shadow-md">
             <button
               onClick={() => setZoom((z) => Math.min(3, z * 1.2))}
               className="p-1.5 rounded-lg text-gray-300 hover:text-white hover:bg-white/10"
@@ -1168,7 +1168,7 @@ export default function TerrassePlanCanvas2D({
         )}
 
         {/* Légende bas de page */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/5 bg-black/40 px-4 py-2 text-3xs text-gray-400">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#27272a] bg-black/40 px-4 py-2 text-3xs text-gray-400">
           <div className="flex flex-wrap items-center gap-4">
             <span className="flex items-center gap-1.5">
               <span className="h-2 w-2 rounded-full bg-amber-500"></span> Lames (
@@ -1213,8 +1213,8 @@ export default function TerrassePlanCanvas2D({
       {rowsSummary.length > 0 && (
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           {/* Colonne 1 : Séquence de pose rangée par rangée */}
-          <div className="rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511] p-4 sm:p-5 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
-            <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
+          <div className="rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b] p-4 sm:p-5 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
+            <div className="flex items-center justify-between border-b border-[#27272a] pb-2.5">
               <div className="flex items-center gap-2">
                 <Scissors className="h-4 w-4 text-[#D96B27]" />
                 <h3 className="text-xs font-bold uppercase tracking-wider text-[#F5EFEA]">
@@ -1237,21 +1237,21 @@ export default function TerrassePlanCanvas2D({
                     className={`flex items-center justify-between rounded-xl px-2.5 py-1.5 text-xs transition cursor-pointer ${
                       isSelected
                         ? "bg-amber-500/15 border border-amber-300 text-[#F5EFEA]"
-                        : "bg-[#120F0D] hover:bg-[#221B17] text-[#F5EFEA] border border-white/10"
+                        : "bg-[#27272a] hover:bg-[#27272a] text-[#F5EFEA] border border-[#3f3f46]"
                     }`}
                   >
                     <div className="flex items-center gap-2">
                       <span className="font-bold text-[#D96B27]">
                         Rang #{r.rowIndex + 1}
                       </span>
-                      <span className="text-3xs text-[#8E7F74]">
+                      <span className="text-3xs text-[#a1a1aa]">
                         (larg. {r.widthMm} mm)
                       </span>
                     </div>
                     <div className="font-mono text-[11px] text-right text-[#F5EFEA]">
                       {r.segments.map((s, idx) => (
                         <span key={s.id}>
-                          {idx > 0 && <span className="text-[#8E7F74]"> + </span>}
+                          {idx > 0 && <span className="text-[#a1a1aa]"> + </span>}
                           <span
                             className={
                               s.isFromOffcutReuse
@@ -1272,15 +1272,15 @@ export default function TerrassePlanCanvas2D({
           </div>
 
           {/* Colonne 2 : Plan de débit 1D barre par barre (Trait de scie 3 mm & Purge 15 mm) */}
-          <div className="rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511] p-4 sm:p-5 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
-            <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
+          <div className="rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b] p-4 sm:p-5 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
+            <div className="flex items-center justify-between border-b border-[#27272a] pb-2.5">
               <div className="flex items-center gap-2">
                 <Recycle className="h-4 w-4 text-emerald-300" />
                 <h3 className="text-xs font-bold uppercase tracking-wider text-[#F5EFEA]">
                   Plan de Débit 1D dans les Barres ({bladeCuttingBars.length} lames)
                 </h3>
               </div>
-              <span className="text-3xs text-[#8E7F74]">
+              <span className="text-3xs text-[#a1a1aa]">
                 Purge : 15 mm · Trait de scie : 3 mm
               </span>
             </div>
@@ -1289,13 +1289,13 @@ export default function TerrassePlanCanvas2D({
               {bladeCuttingBars.map((bar, idx) => (
                 <div
                   key={bar.barId}
-                  className="flex items-center justify-between rounded-xl bg-[#120F0D] px-2.5 py-1.5 text-xs border border-white/10"
+                  className="flex items-center justify-between rounded-xl bg-[#27272a] px-2.5 py-1.5 text-xs border border-[#3f3f46]"
                 >
                   <div>
                     <span className="font-bold text-sky-800">
                       Barre #{idx + 1}
                     </span>{" "}
-                    <span className="text-3xs text-[#8E7F74]">
+                    <span className="text-3xs text-[#a1a1aa]">
                       ({bar.commercialLengthMm} mm)
                     </span>
                     <div className="font-mono text-[11px] text-[#F5EFEA]">
@@ -1310,7 +1310,7 @@ export default function TerrassePlanCanvas2D({
                           ? "bg-emerald-500/15 text-emerald-300 border border-emerald-300"
                           : bar.offcutStatus === "REUSABLE_STOCK"
                           ? "bg-sky-50 text-sky-800 border border-sky-300"
-                          : "bg-[#221B17] text-[#8E7F74] border border-white/10"
+                          : "bg-[#27272a] text-[#a1a1aa] border border-[#3f3f46]"
                       }`}
                     >
                       Chute : {bar.offcutLengthMm} mm (

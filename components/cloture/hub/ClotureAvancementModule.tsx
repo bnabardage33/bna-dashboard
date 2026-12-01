@@ -69,13 +69,13 @@ export default function ClotureAvancementModule({
   }
 
   return (
-    <div className="rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511] p-6 shadow-xs space-y-5">
+    <div className="rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b] p-6 shadow-xs space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h3 className="text-base font-bold text-[#F5EFEA]">
             Avancement d&apos;exécution Clôture
           </h3>
-          <p className="text-xs text-[#8E7F74]">
+          <p className="text-xs text-[#a1a1aa]">
             Cochez chaque étape validée sur le terrain {saving ? "· Enregistrement..." : ""}
           </p>
         </div>
@@ -102,17 +102,17 @@ export default function ClotureAvancementModule({
               className={`w-full text-left flex items-start gap-3 rounded-2xl border p-4 transition-all ${
                 coche
                   ? "border-emerald-200 bg-emerald-500/15/60"
-                  : "border-white/10 bg-[#120F0D] hover:border-[#D96B27]/40"
+                  : "border-[#3f3f46] bg-[#27272a] hover:border-[#D96B27]/40"
               }`}
             >
               {coche ? (
                 <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" />
               ) : (
-                <Circle className="h-5 w-5 text-[#8E7F74] shrink-0 mt-0.5" />
+                <Circle className="h-5 w-5 text-[#a1a1aa] shrink-0 mt-0.5" />
               )}
               <div>
                 <p className="text-sm font-bold text-[#F5EFEA]">{phase.titre}</p>
-                <p className="text-xs text-[#B8A99E] mt-0.5">{phase.description}</p>
+                <p className="text-xs text-[#a1a1aa] mt-0.5">{phase.description}</p>
               </div>
             </button>
           );

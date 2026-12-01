@@ -120,7 +120,7 @@ export default function FraisDeplacementTab({
               type="text"
               value={adresseDepart}
               onChange={(e) => handleChangeInput(e, setAdresseDepart, () => { departSaisi.current = true; })}
-              className="w-full bg-[#252525] border border-white/10 rounded-lg px-4 py-2 text-white placeholder-gray-500 focus:border-red-500 focus:ring-1 focus:ring-red-500 outline-none transition-all"
+              className="w-full bg-[#27272a] border border-[#3f3f46] rounded-lg px-4 py-2 text-white placeholder-gray-500 focus:border-red-500 focus:ring-1 focus:ring-red-500 outline-none transition-all"
               placeholder="Ex: 12 rue de la Paix, Paris"
             />
             {/* Indication d'ORIGINE, pas une aide à la saisie : elle ne
@@ -143,7 +143,7 @@ export default function FraisDeplacementTab({
               type="text"
               value={adresseArrivee}
               onChange={(e) => handleChangeInput(e, setAdresseArrivee)}
-              className="w-full bg-[#252525] border border-white/10 rounded-lg px-4 py-2 text-white placeholder-gray-500 focus:border-red-500 focus:ring-1 focus:ring-red-500 outline-none transition-all"
+              className="w-full bg-[#27272a] border border-[#3f3f46] rounded-lg px-4 py-2 text-white placeholder-gray-500 focus:border-red-500 focus:ring-1 focus:ring-red-500 outline-none transition-all"
               placeholder="Adresse du chantier"
             />
           </div>
@@ -231,7 +231,7 @@ export default function FraisDeplacementTab({
           ) : (
             <div className="space-y-3">
               {historique.map((dep) => (
-                <div key={dep.id} className="bg-[#252525] p-4 rounded-lg flex flex-col gap-3">
+                <div key={dep.id} className="bg-[#27272a] p-4 rounded-lg flex flex-col gap-3">
                   <div className="flex items-start justify-between">
                     <div>
                       <div className="text-white text-sm font-medium">{new Date(dep.date).toLocaleDateString("fr-FR")}</div>
@@ -256,7 +256,7 @@ export default function FraisDeplacementTab({
                   </div>
 
                   {/* Zone liaison devis */}
-                  <div className="pt-2 border-t border-white/5">
+                  <div className="pt-2 border-t border-[#27272a]">
                     {dep.devis_id ? (
                       <div className="flex items-center gap-1.5 text-xs text-green-400 font-medium">
                         <CheckCircle className="w-3.5 h-3.5" />
@@ -274,7 +274,7 @@ export default function FraisDeplacementTab({
                     ) : (
                       <div className="flex items-center gap-2">
                         <select
-                          className="text-xs bg-[#1E1E1E] text-white border border-white/10 rounded px-2 py-1 outline-none focus:border-gray-400"
+                          className="text-xs bg-[#18181b] text-white border border-[#27272a] rounded px-2 py-1 outline-none focus:border-gray-400"
                           value={selectedDevisId[dep.id] || ""}
                           onChange={(e) => setSelectedDevisId(prev => ({ ...prev, [dep.id]: e.target.value }))}
                         >

@@ -232,7 +232,7 @@ function CalepinageLayoutContent({ zoneId }: CalepinageLayoutProps) {
     <div
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
-      className="flex min-h-screen flex-col bg-[#121212] text-white"
+      className="flex min-h-screen flex-col bg-[#09090b] text-white"
     >
       {/* Toast notifications */}
       {toastMessage && (
@@ -240,8 +240,8 @@ function CalepinageLayoutContent({ zoneId }: CalepinageLayoutProps) {
           role="status"
           className={`fixed left-1/2 top-4 z-[350] max-w-[90vw] -translate-x-1/2 rounded-xl border px-4 py-3 text-sm font-bold shadow-2xl transition-all ${
             toastMessage.isError
-              ? "border-red-500/50 bg-[#1E1E1E] text-red-400"
-              : "border-emerald-500/50 bg-[#1E1E1E] text-emerald-400"
+              ? "border-red-500/50 bg-[#18181b] text-red-400"
+              : "border-emerald-500/50 bg-[#18181b] text-emerald-400"
           }`}
         >
           {toastMessage.text}
@@ -254,7 +254,7 @@ function CalepinageLayoutContent({ zoneId }: CalepinageLayoutProps) {
           <Link
             href={returnHref}
             aria-label="Retour au calepinage"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-lg text-gray-300 hover:bg-[#252525] active:bg-[#2e2e2e]"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-lg text-gray-300 hover:bg-[#27272a] active:bg-[#2e2e2e]"
           >
             ←
           </Link>
@@ -277,7 +277,7 @@ function CalepinageLayoutContent({ zoneId }: CalepinageLayoutProps) {
             aria-label="Options"
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((v) => !v)}
-            className="flex h-10 w-10 items-center justify-center rounded-lg text-xl text-gray-300 hover:bg-[#252525] active:bg-[#2e2e2e]"
+            className="flex h-10 w-10 items-center justify-center rounded-lg text-xl text-gray-300 hover:bg-[#27272a] active:bg-[#2e2e2e]"
           >
             ⋮
           </button>
@@ -335,7 +335,7 @@ function CalepinageLayoutContent({ zoneId }: CalepinageLayoutProps) {
                 className={`flex-1 min-w-[76px] h-9 rounded-lg px-2 text-xs font-bold transition-all text-center flex items-center justify-center ${
                   isActive
                     ? "bg-red-600 text-white shadow-md shadow-red-600/20"
-                    : "bg-[#252525] text-gray-400 hover:text-gray-200 active:bg-[#2e2e2e]"
+                    : "bg-[#27272a] text-gray-400 hover:text-gray-200 active:bg-[#2e2e2e]"
                 }`}
               >
                 {tab.label}
@@ -446,7 +446,7 @@ function CalepinageLayoutContent({ zoneId }: CalepinageLayoutProps) {
             type="button"
             onClick={() => setExportSheetOpen(true)}
             disabled={isExporting !== null || modules.length === 0}
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#252525] border border-[#3a3a3a] text-sm font-bold text-white shadow-md active:bg-[#2e2e2e] disabled:opacity-50"
+            className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#27272a] border border-[#3a3a3a] text-sm font-bold text-white shadow-md active:bg-[#2e2e2e] disabled:opacity-50"
           >
             {isExporting ? (
               <>
@@ -529,7 +529,7 @@ export default function CalepinageLayout(props: CalepinageLayoutProps) {
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen items-center justify-center bg-[#121212] text-gray-400 text-sm">
+        <div className="flex min-h-screen items-center justify-center bg-[#09090b] text-gray-400 text-sm">
           <span className="h-5 w-5 animate-spin rounded-full border-2 border-red-500/40 border-t-red-500 mr-3" />
           Chargement du calepinage...
         </div>

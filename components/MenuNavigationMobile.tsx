@@ -206,7 +206,7 @@ export default function Drawer() {
           à `bg-white/10` pour un remplissage plus léger. */}
       <button
         onClick={() => setOpen(true)}
-        className={`relative z-30 min-h-11 min-w-11 w-10 h-10 flex lg:hidden items-center justify-center rounded-xl bg-white/10 border border-white/10 hover:bg-white/20 transition-all ${
+        className={`relative z-30 min-h-11 min-w-11 w-10 h-10 flex lg:hidden items-center justify-center rounded-xl bg-white/10 border border-[#27272a] hover:bg-white/20 transition-all ${
           open ? "opacity-0 pointer-events-none" : "opacity-100"
         }`}
         aria-label="Ouvrir le menu"
@@ -231,7 +231,7 @@ export default function Drawer() {
         id="bna-drawer"
         role="navigation"
         aria-label="Navigation principale"
-        className={`fixed top-0 left-0 h-full min-h-0 overflow-hidden w-[76vw] max-w-[300px] border-r border-[#D96B27]/20 bg-gradient-to-b from-[#161311] via-[#1B1511] to-[#231811] flex flex-col lg:hidden shadow-2xl transition-transform duration-300 z-50 ${open ? "translate-x-0" : "-translate-x-full"}`}
+        className={`fixed top-0 left-0 h-full min-h-0 overflow-hidden w-[76vw] max-w-[300px] border-r border-[#D96B27]/20 bg-gradient-to-b from-[#09090b] via-[#18181b] to-[#18181b] flex flex-col lg:hidden shadow-2xl transition-transform duration-300 z-50 ${open ? "translate-x-0" : "-translate-x-full"}`}
       >
         {/* Texture bois bardage subtile en pied de sidebar */}
         <div
@@ -243,7 +243,7 @@ export default function Drawer() {
           }}
         />
         {/* DRAWER HEADER */}
-        <div className="relative z-10 shrink-0 flex items-center justify-between gap-2 pl-4 pr-3 pt-4 pb-4 border-b border-white/10">
+        <div className="relative z-10 shrink-0 flex items-center justify-between gap-2 pl-4 pr-3 pt-4 pb-4 border-b border-[#27272a]">
           <div className="min-w-0">
             <p className="text-white font-black text-[15px] tracking-tight truncate">
               BNA <span className="text-[#D96B27]">•</span> Bardage
@@ -389,7 +389,7 @@ export default function Drawer() {
         </nav>
 
         {/* FOOTER */}
-        <div className="relative z-10 shrink-0 mt-auto px-3 pb-6 pt-3 border-t border-white/10 space-y-1 bg-[#16120F]/95">
+        <div className="relative z-10 shrink-0 mt-auto px-3 pb-6 pt-3 border-t border-[#27272a] space-y-1 bg-[#18181b]/95">
           <Link
             href="/parametres"
             onClick={() => setOpen(false)}

@@ -97,13 +97,13 @@ export default function SignatureTactileCanvas({
         <button
           type="button"
           onClick={effacer}
-          className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-[#120F0D] px-2 py-1 text-[11px] text-gray-400 hover:border-[#D96B27]/40 hover:text-white"
+          className="inline-flex items-center gap-1 rounded-lg border border-[#3f3f46] bg-[#27272a] px-2 py-1 text-[11px] text-gray-400 hover:border-[#D96B27]/40 hover:text-white"
         >
           <Eraser className="h-3 w-3" />
           Effacer
         </button>
       </div>
-      <div className="relative overflow-hidden rounded-xl border border-dashed border-[#D96B27]/40 bg-[#120F0D]">
+      <div className="relative overflow-hidden rounded-xl border border-dashed border-[#D96B27]/40 bg-[#27272a]">
         <canvas
           ref={canvasRef}
           width={520}

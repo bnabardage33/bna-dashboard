@@ -647,14 +647,14 @@ export default function CataloguePage() {
   });
 
   return (
-    <div className="min-h-screen bg-[#120F0D] pb-24 text-[#F5EFEA]">
+    <div className="min-h-screen bg-[#09090b] pb-24 text-[#F5EFEA]">
       <div className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6">
-        <header className="rounded-2xl border border-white/10 bg-[#1B1511] p-5 sm:p-6 shadow-xs">
+        <header className="rounded-2xl border border-[#27272a] bg-[#18181b] p-5 sm:p-6 shadow-xs">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
               <Link
                 href="/bureau"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#8E7F74] hover:text-[#F5EFEA] transition-colors mb-2"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#a1a1aa] hover:text-[#F5EFEA] transition-colors mb-2"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 Retour au Bureau
@@ -663,7 +663,7 @@ export default function CataloguePage() {
                 BNA Pilotage BTP · Catalogue des Ouvrages
               </p>
               <h1 className="text-xl font-bold text-[#F5EFEA]">Catalogue des Ouvrages</h1>
-              <p className="text-xs text-[#8E7F74] mt-0.5">
+              <p className="text-xs text-[#a1a1aa] mt-0.5">
                 Référentiel commun Bardage &amp; ITE avec tarifs et coûts personnalisés pour votre entreprise.
               </p>
             </div>
@@ -678,7 +678,7 @@ export default function CataloguePage() {
               <button
                 onClick={() => fileInputRef.current?.click()}
                 disabled={isImporting}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#120F0D] px-3.5 py-2.5 text-xs font-bold text-[#F5EFEA] hover:bg-[#221B17] transition-colors disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#3f3f46] bg-[#27272a] px-3.5 py-2.5 text-xs font-bold text-[#F5EFEA] hover:bg-[#27272a] transition-colors disabled:opacity-50"
               >
                 {isImporting ? (
                   <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-[#D96B27] border-t-transparent" />
@@ -706,7 +706,7 @@ export default function CataloguePage() {
           </div>
 
           {/* Filtres */}
-          <div className="mt-5 space-y-3 pt-4 border-t border-white/10">
+          <div className="mt-5 space-y-3 pt-4 border-t border-[#27272a]">
             {/* Catégorie */}
             <div className="flex flex-wrap gap-1.5">
               {displayCategories.map((cat) => (
@@ -719,7 +719,7 @@ export default function CataloguePage() {
                   className={`rounded-lg px-3 py-1.5 text-xs font-semibold capitalize transition-all ${
                     activeCategory === cat
                       ? "bg-[#D96B27] text-white"
-                      : "bg-[#120F0D] text-[#B8A99E] hover:text-[#F5EFEA]"
+                      : "bg-[#27272a] text-[#a1a1aa] hover:text-[#F5EFEA]"
                   }`}
                 >
                   {cat}
@@ -728,7 +728,7 @@ export default function CataloguePage() {
             </div>
 
             {activeCategory === "Parements & Bardages" && (
-              <div className="flex flex-wrap gap-1.5 pt-2 border-t border-white/10">
+              <div className="flex flex-wrap gap-1.5 pt-2 border-t border-[#27272a]">
                 {["Tous", "Bois Massif", "Lame Composite", "HPL (Trespa/Polyrey)", "Fibrociment"].map(
                   (sub) => (
                     <button
@@ -737,7 +737,7 @@ export default function CataloguePage() {
                       className={`rounded-full px-3 py-1 text-[11px] font-semibold transition-colors border ${
                         activeSubCategory === sub
                           ? "border-[#D96B27] bg-[#D96B27]/10 text-[#D96B27]"
-                          : "border-white/10 bg-[#120F0D] text-[#B8A99E] hover:text-[#F5EFEA]"
+                          : "border-[#3f3f46] bg-[#27272a] text-[#a1a1aa] hover:text-[#F5EFEA]"
                       }`}
                     >
                       {sub}
@@ -750,7 +750,7 @@ export default function CataloguePage() {
             <div className="flex flex-wrap items-center justify-between gap-3">
               {/* Type de prestation */}
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-[11px] text-[#8E7F74] font-bold uppercase tracking-wider mr-1">
+                <span className="text-[11px] text-[#a1a1aa] font-bold uppercase tracking-wider mr-1">
                   Type :
                 </span>
                 {(["tous", "matiere", "main_oeuvre"] as const).map((t) => (
@@ -760,7 +760,7 @@ export default function CataloguePage() {
                     className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors border ${
                       typeFiltre === t
                         ? "border-[#23272B] bg-[#23272B] text-white"
-                        : "border-white/10 bg-[#120F0D] text-[#B8A99E] hover:text-[#F5EFEA]"
+                        : "border-[#3f3f46] bg-[#27272a] text-[#a1a1aa] hover:text-[#F5EFEA]"
                     }`}
                   >
                     {t === "tous" ? "Tous" : t === "matiere" ? "Matériaux" : "Main-d'œuvre"}
@@ -775,7 +775,7 @@ export default function CataloguePage() {
                   aria-label="Fabricant"
                   value={activeFabricant}
                   onChange={(e) => setActiveFabricant(e.target.value)}
-                  className="rounded-xl border border-white/10 bg-[#120F0D] px-3 py-2 text-xs text-[#F5EFEA] focus:border-[#D96B27] focus:bg-[#1E1916] focus:outline-none"
+                  className="rounded-xl border border-[#3f3f46] bg-[#27272a] px-3 py-2 text-xs text-[#F5EFEA] focus:border-[#D96B27] focus:bg-[#18181b] focus:outline-none"
                 >
                   <option value="All">Tous fabricants</option>
                   {Array.from(new Set(ouvrages.map((o) => o.fabricant).filter(Boolean)))
@@ -798,7 +798,7 @@ export default function CataloguePage() {
                         : normaliserGammeMateriau(e.target.value)
                     )
                   }
-                  className="rounded-xl border border-white/10 bg-[#120F0D] px-3 py-2 text-xs text-[#F5EFEA] outline-none focus:border-[#D96B27] focus:bg-[#1E1916]"
+                  className="rounded-xl border border-[#3f3f46] bg-[#27272a] px-3 py-2 text-xs text-[#F5EFEA] outline-none focus:border-[#D96B27] focus:bg-[#18181b]"
                 >
                   <option value="toutes">Toutes gammes</option>
                   {GAMMES_MATERIAU_ORDRE.map((g) => (
@@ -810,13 +810,13 @@ export default function CataloguePage() {
 
                 {/* Recherche texte */}
                 <div className="relative w-full sm:w-64">
-                  <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#8E7F74]" />
+                  <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#a1a1aa]" />
                   <input
                     type="text"
                     placeholder="Rechercher (couleur / code décor)..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full rounded-xl border border-white/10 bg-[#120F0D] py-2 pl-9 pr-4 text-xs text-[#F5EFEA] outline-none focus:border-[#D96B27] focus:bg-[#1E1916]"
+                    className="w-full rounded-xl border border-[#3f3f46] bg-[#27272a] py-2 pl-9 pr-4 text-xs text-[#F5EFEA] outline-none focus:border-[#D96B27] focus:bg-[#18181b]"
                   />
                 </div>
 
@@ -831,7 +831,7 @@ export default function CataloguePage() {
                     setTypeFiltre("tous");
                     setGammeFiltre("toutes");
                   }}
-                  className="rounded-xl border border-white/10 bg-[#120F0D] px-3 py-2 text-xs font-semibold text-[#B8A99E] hover:bg-[#221B17] hover:text-[#F5EFEA]"
+                  className="rounded-xl border border-[#3f3f46] bg-[#27272a] px-3 py-2 text-xs font-semibold text-[#a1a1aa] hover:bg-[#27272a] hover:text-[#F5EFEA]"
                 >
                   Réinitialiser
                 </button>
@@ -855,8 +855,8 @@ export default function CataloguePage() {
 
         {/* Liste */}
         {isLoading ? (
-          <div className="flex h-32 items-center justify-center rounded-2xl border border-white/10 bg-[#1B1511]">
-            <div className="h-8 w-8 animate-spin rounded-full border-4 border-white/10 border-t-[#B85B2B]"></div>
+          <div className="flex h-32 items-center justify-center rounded-2xl border border-[#27272a] bg-[#18181b]">
+            <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#27272a] border-t-[#B85B2B]"></div>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -875,8 +875,8 @@ export default function CataloguePage() {
                   key={o.id}
                   className={`flex flex-col rounded-2xl border p-5 shadow-xs transition-colors ${
                     o.type_cout === "main_oeuvre"
-                      ? "border-[#D96B27]/30 bg-[#1B1511] hover:border-[#D96B27]/60"
-                      : "border-white/10 bg-[#1B1511] hover:border-[#D96B27]/40"
+                      ? "border-[#D96B27]/30 bg-[#18181b] hover:border-[#D96B27]/60"
+                      : "border-[#27272a] bg-[#18181b] hover:border-[#D96B27]/40"
                   }`}
                 >
                   <div className="flex justify-between items-start mb-2 gap-2">
@@ -890,7 +890,7 @@ export default function CataloguePage() {
                       >
                         {o.type_cout === "main_oeuvre" ? "Main-d'œuvre" : "Matériau"}
                       </span>
-                      <span className="inline-block px-2 py-0.5 border border-white/10 bg-[#120F0D] text-[#B8A99E] text-[10px] font-bold uppercase tracking-wider rounded-full">
+                      <span className="inline-block px-2 py-0.5 border border-[#3f3f46] bg-[#27272a] text-[#a1a1aa] text-[10px] font-bold uppercase tracking-wider rounded-full">
                         {mapToMainFamily(o.famille_label || o.categorie, o.type_cout)}
                       </span>
 
@@ -909,7 +909,7 @@ export default function CataloguePage() {
                           Tarif indicatif
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-[#120F0D] px-2 py-0.5 text-[10px] font-semibold text-[#B8A99E] border border-white/10">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#27272a] px-2 py-0.5 text-[10px] font-semibold text-[#a1a1aa] border border-[#3f3f46]">
                           À chiffrer
                         </span>
                       )}
@@ -948,7 +948,7 @@ export default function CataloguePage() {
                           Coût perso
                         </span>
                       ) : (
-                        <span className="inline-block px-2 py-0.5 rounded-full text-[10px] font-medium text-[#8E7F74] bg-[#120F0D] border border-white/10">
+                        <span className="inline-block px-2 py-0.5 rounded-full text-[10px] font-medium text-[#a1a1aa] bg-[#27272a] border border-[#3f3f46]">
                           Coût indicatif
                         </span>
                       )}
@@ -961,7 +961,7 @@ export default function CataloguePage() {
                           e.stopPropagation();
                           handleOpenModal(o);
                         }}
-                        className="text-[#8E7F74] hover:text-[#F5EFEA] p-1 rounded-lg hover:bg-[#120F0D] transition-colors"
+                        className="text-[#a1a1aa] hover:text-[#F5EFEA] p-1 rounded-lg hover:bg-[#27272a] transition-colors"
                         title="Modifier la fiche produit complète"
                         aria-label={`Modifier la fiche de ${o.designation}`}
                       >
@@ -973,7 +973,7 @@ export default function CataloguePage() {
                           e.stopPropagation();
                           ouvrirModalPrix(o);
                         }}
-                        className="text-[#8E7F74] hover:text-[#D96B27] p-1 rounded-lg hover:bg-[#D96B27]/10 transition-colors"
+                        className="text-[#a1a1aa] hover:text-[#D96B27] p-1 rounded-lg hover:bg-[#D96B27]/10 transition-colors"
                         title="Tarif entreprise (surcharge rapide)"
                         aria-label={`Personnaliser les tarifs de ${o.designation}`}
                       >
@@ -985,7 +985,7 @@ export default function CataloguePage() {
                           e.stopPropagation();
                           handleDeleteOuvrage(o);
                         }}
-                        className="text-[#8E7F74] hover:text-red-600 hover:bg-red-500/15 p-1.5 rounded-lg transition-colors"
+                        className="text-[#a1a1aa] hover:text-red-600 hover:bg-red-500/15 p-1.5 rounded-lg transition-colors"
                         title="Supprimer cet article"
                         aria-label="Supprimer"
                       >
@@ -1049,7 +1049,7 @@ export default function CataloguePage() {
                     }
 
                     return text ? (
-                      <p className="text-[11px] text-[#B8A99E] font-mono mb-2">{text}</p>
+                      <p className="text-[11px] text-[#a1a1aa] font-mono mb-2">{text}</p>
                     ) : (
                       <div className="mb-2"></div>
                     );
@@ -1074,7 +1074,7 @@ export default function CataloguePage() {
                     }
                     return (
                       <div className="mb-2 flex flex-wrap items-center gap-1.5 text-[11px] font-medium text-[#444444]">
-                        <span className="inline-flex flex-wrap items-center gap-1.5 rounded-md border border-white/10 bg-[#120F0D] px-2 py-0.5">
+                        <span className="inline-flex flex-wrap items-center gap-1.5 rounded-md border border-[#3f3f46] bg-[#27272a] px-2 py-0.5">
                           {ralHex && (
                             <span
                               className="inline-block h-2.5 w-2.5 rounded-full border border-black/25 shrink-0"
@@ -1093,27 +1093,27 @@ export default function CataloguePage() {
                     );
                   })()}
 
-                  <p className="text-xs text-[#B8A99E] line-clamp-3 mb-4 flex-grow">
+                  <p className="text-xs text-[#a1a1aa] line-clamp-3 mb-4 flex-grow">
                     {o.description}
                   </p>
 
-                  <div className="mt-auto flex items-end justify-between border-t border-white/10 pt-3">
-                    <span className="text-xs font-medium text-[#8E7F74]">Unité : {o.unite}</span>
+                  <div className="mt-auto flex items-end justify-between border-t border-[#27272a] pt-3">
+                    <span className="text-xs font-medium text-[#a1a1aa]">Unité : {o.unite}</span>
                     <div className="flex flex-col items-end gap-0.5">
                       <div className="flex items-center gap-1.5">
-                        <span className="text-[10px] uppercase tracking-wider text-[#8E7F74]">Revient :</span>
+                        <span className="text-[10px] uppercase tracking-wider text-[#a1a1aa]">Revient :</span>
                         <span
                           className={`text-xs font-medium ${
                             resolu.statut_cout === "a_completer"
                               ? "text-red-600 italic"
-                              : "text-[#B8A99E]"
+                              : "text-[#a1a1aa]"
                           }`}
                         >
                           {hasPuRevient ? `${fmtEuro(resolu.pu_revient!)} HT` : "Non renseigné"}
                         </span>
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <span className="text-[10px] uppercase tracking-wider text-[#8E7F74]">Vente :</span>
+                        <span className="text-[10px] uppercase tracking-wider text-[#a1a1aa]">Vente :</span>
                         <span className="text-lg font-black text-[#F5EFEA]">
                           {hasPuHt ? `${fmtEuro(resolu.pu_ht!)} HT` : "— HT"}
                         </span>
@@ -1137,7 +1137,7 @@ export default function CataloguePage() {
               );
             })}
             {filteredOuvrages.length === 0 && (
-              <div className="col-span-full rounded-2xl border border-dashed border-white/10 bg-[#1B1511] py-12 text-center text-xs text-[#8E7F74]">
+              <div className="col-span-full rounded-2xl border border-dashed border-[#27272a] bg-[#18181b] py-12 text-center text-xs text-[#a1a1aa]">
                 Aucun ouvrage trouvé pour cette recherche.
               </div>
             )}
@@ -1147,14 +1147,14 @@ export default function CataloguePage() {
         {/* Modal Personnalisation Tarif Ouvrage pour le Tenant */}
         {modalPrixOuvrage && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
-            <div className="w-full max-w-lg rounded-2xl border border-white/10 bg-[#1B1511] p-6 shadow-xl space-y-5 text-[#F5EFEA]">
+            <div className="w-full max-w-lg rounded-2xl border border-[#27272a] bg-[#18181b] p-6 shadow-xl space-y-5 text-[#F5EFEA]">
               <div className="flex items-start justify-between">
                 <div>
                   <div className="flex items-center gap-2 mb-1">
                     <span className="rounded-full bg-[#D96B27]/10 px-2.5 py-0.5 text-[11px] font-bold text-[#D96B27] border border-[#D96B27]/25">
                       Tarif Entreprise
                     </span>
-                    <span className="text-xs text-[#8E7F74] font-mono">
+                    <span className="text-xs text-[#a1a1aa] font-mono">
                       Unité : {modalPrixOuvrage.unite}
                     </span>
                   </div>
@@ -1164,16 +1164,16 @@ export default function CataloguePage() {
                 </div>
                 <button
                   onClick={fermerModalPrix}
-                  className="rounded-lg p-1 text-[#8E7F74] hover:bg-[#120F0D] hover:text-[#F5EFEA] transition-colors"
+                  className="rounded-lg p-1 text-[#a1a1aa] hover:bg-[#27272a] hover:text-[#F5EFEA] transition-colors"
                 >
                   <X className="h-5 w-5" />
                 </button>
               </div>
 
               {/* Fiche technique commune (Lecture seule) */}
-              <div className="rounded-xl border border-white/10 bg-[#120F0D] p-3 text-xs space-y-1.5 text-[#B8A99E]">
+              <div className="rounded-xl border border-[#3f3f46] bg-[#27272a] p-3 text-xs space-y-1.5 text-[#a1a1aa]">
                 <div className="flex justify-between">
-                  <span className="text-[#8E7F74]">Catégorie :</span>
+                  <span className="text-[#a1a1aa]">Catégorie :</span>
                   <span className="font-semibold text-[#F5EFEA]">
                     {mapToMainFamily(
                       modalPrixOuvrage.famille_label || modalPrixOuvrage.categorie,
@@ -1183,17 +1183,17 @@ export default function CataloguePage() {
                 </div>
                 {modalPrixOuvrage.fabricant && (
                   <div className="flex justify-between">
-                    <span className="text-[#8E7F74]">Fabricant :</span>
+                    <span className="text-[#a1a1aa]">Fabricant :</span>
                     <span className="font-semibold text-[#F5EFEA]">{modalPrixOuvrage.fabricant}</span>
                   </div>
                 )}
                 {modalPrixOuvrage.gamme && (
                   <div className="flex justify-between">
-                    <span className="text-[#8E7F74]">Gamme :</span>
+                    <span className="text-[#a1a1aa]">Gamme :</span>
                     <span className="font-semibold text-[#F5EFEA]">{modalPrixOuvrage.gamme}</span>
                   </div>
                 )}
-                <div className="border-t border-white/10 pt-2 flex justify-between text-[11px] text-[#B8A99E]">
+                <div className="border-t border-[#27272a] pt-2 flex justify-between text-[11px] text-[#a1a1aa]">
                   <span>Tarif indicatif commun : {fmtEuro(modalPrixOuvrage.pu_ht)} HT</span>
                   <span>
                     Coût commun :{" "}
@@ -1221,9 +1221,9 @@ export default function CataloguePage() {
                     placeholder={String(modalPrixOuvrage.pu_ht ?? 0)}
                     value={prixSaisieHt}
                     onChange={(e) => setPrixSaisieHt(e.target.value)}
-                    className="w-full rounded-xl border border-white/10 bg-[#120F0D] px-3 py-2 text-sm text-[#F5EFEA] outline-none focus:border-[#D96B27] focus:bg-[#1E1916]"
+                    className="w-full rounded-xl border border-[#3f3f46] bg-[#27272a] px-3 py-2 text-sm text-[#F5EFEA] outline-none focus:border-[#D96B27] focus:bg-[#18181b]"
                   />
-                  <p className="mt-1 text-[11px] text-[#8E7F74]">
+                  <p className="mt-1 text-[11px] text-[#a1a1aa]">
                     Ce tarif remplacera le prix indicatif commun par défaut dans vos nouveaux devis.
                   </p>
                 </div>
@@ -1247,9 +1247,9 @@ export default function CataloguePage() {
                     }
                     value={prixSaisieRevient}
                     onChange={(e) => setPrixSaisieRevient(e.target.value)}
-                    className="w-full rounded-xl border border-white/10 bg-[#120F0D] px-3 py-2 text-sm text-[#F5EFEA] outline-none focus:border-[#D96B27] focus:bg-[#1E1916]"
+                    className="w-full rounded-xl border border-[#3f3f46] bg-[#27272a] px-3 py-2 text-sm text-[#F5EFEA] outline-none focus:border-[#D96B27] focus:bg-[#18181b]"
                   />
-                  <p className="mt-1 text-[11px] text-[#8E7F74]">
+                  <p className="mt-1 text-[11px] text-[#a1a1aa]">
                     Coût d&apos;achat matière ou taux horaire pour calculer précisément vos marges.
                   </p>
                 </div>
@@ -1283,7 +1283,7 @@ export default function CataloguePage() {
                   return null;
                 })()}
 
-                <div className="flex items-center justify-between pt-3 border-t border-white/10">
+                <div className="flex items-center justify-between pt-3 border-t border-[#27272a]">
                   <div>
                     {modalPrixOuvrage.aUneSurcharge && (
                       <button
@@ -1301,7 +1301,7 @@ export default function CataloguePage() {
                     <button
                       type="button"
                       onClick={fermerModalPrix}
-                      className="rounded-xl border border-white/10 bg-[#1B1511] px-4 py-2 text-xs font-semibold text-[#B8A99E] hover:bg-[#120F0D] transition-colors"
+                      className="rounded-xl border border-[#3f3f46] bg-[#18181b] px-4 py-2 text-xs font-semibold text-[#a1a1aa] hover:bg-[#27272a] transition-colors"
                     >
                       Annuler
                     </button>

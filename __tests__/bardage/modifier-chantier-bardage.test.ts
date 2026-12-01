@@ -24,7 +24,7 @@ describe("Action Modifier — Cartes Chantiers Bardage & Modale d'Édition", () 
     it("utilise le style discret harmonisé BNA avec accent cuivre #D96B27 au survol", () => {
       expect(pageContent).toContain("hover:border-[#D96B27]/40");
       expect(pageContent).toContain("hover:text-[#D96B27]");
-      expect(pageContent).toContain("border-white/10");
+      expect(pageContent).toContain("border-[#27272a]");
     });
 
     it("respecte la disposition responsive fluide en grille équilibrée 2 colonnes sans chevauchement", () => {

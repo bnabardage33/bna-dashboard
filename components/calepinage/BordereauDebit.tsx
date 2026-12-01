@@ -51,7 +51,7 @@ const CarteGroupe = memo(function CarteGroupe({
 }) {
   return (
     <li
-      className="space-y-1.5 rounded-xl border border-[#333] bg-[#1E1E1E] p-3 pl-4"
+      className="space-y-1.5 rounded-xl border border-[#333] bg-[#18181b] p-3 pl-4"
       style={{ borderLeft: `6px solid ${couleur}` }}
     >
       <div className="flex items-center justify-between gap-2">
@@ -103,7 +103,7 @@ function Chip({
       className={`h-10 shrink-0 rounded-full border px-4 text-sm font-bold ${
         actif
           ? "border-red-500 bg-red-600/20 text-white"
-          : "border-[#333] bg-[#1E1E1E] text-gray-400"
+          : "border-[#333] bg-[#18181b] text-gray-400"
       }`}
     >
       {children}
@@ -227,7 +227,7 @@ export default function BordereauDebit({
       onClick={() => void exporter(format)}
       disabled={exportEnCours !== null || lignes.length === 0}
       aria-busy={exportEnCours === format}
-      className="flex h-10 items-center gap-2 rounded-full border border-[#333] bg-[#1E1E1E] px-4 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-50"
+      className="flex h-10 items-center gap-2 rounded-full border border-[#333] bg-[#18181b] px-4 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-50"
     >
       {exportEnCours === format && (
         <span
@@ -268,7 +268,7 @@ export default function BordereauDebit({
           onChange={(e) => setRecherche(e.target.value)}
           placeholder="N° de groupe ou dimensions (ex. 1000 × 600)"
           aria-label="Rechercher un groupe"
-          className="h-12 w-full rounded-xl border border-[#333] bg-[#1E1E1E] px-4 text-base text-white outline-none placeholder:text-gray-500 focus:border-red-500"
+          className="h-12 w-full rounded-xl border border-[#333] bg-[#18181b] px-4 text-base text-white outline-none placeholder:text-gray-500 focus:border-red-500"
         />
         <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
           <Chip actif={filtre.type === "tous"} onClick={() => setFiltre({ type: "tous" })}>

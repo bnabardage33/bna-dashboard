@@ -137,7 +137,7 @@ export default function BnaCopilotMiniPanel({
       className={`flex flex-col rounded-2xl border border-[#D96B27]/25 bg-gradient-to-b from-[#1B1511] to-[#14110F] text-white shadow-2xl overflow-hidden ${className}`}
     >
       {/* En-tête */}
-      <div className="shrink-0 flex items-center justify-between gap-2 border-b border-white/10 px-4 py-3.5 bg-white/[0.03]">
+      <div className="shrink-0 flex items-center justify-between gap-2 border-b border-[#27272a] px-4 py-3.5 bg-white/[0.03]">
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#D96B27]/20 border border-[#D96B27]/40 text-[#F59E0B]">
             <Sparkles className="h-4 w-4" />
@@ -154,7 +154,7 @@ export default function BnaCopilotMiniPanel({
         <div className="flex items-center gap-1 shrink-0">
           <Link
             href="/terrain/bna-ia"
-            className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/[0.05] px-2 py-1 text-[10px] font-semibold text-amber-200 hover:bg-white/10"
+            className="inline-flex items-center gap-1 rounded-lg border border-[#27272a] bg-white/[0.05] px-2 py-1 text-[10px] font-semibold text-amber-200 hover:bg-white/10"
             title="Ouvrir le Centre de Contrôle BNA-IA"
           >
             Plein écran
@@ -174,14 +174,14 @@ export default function BnaCopilotMiniPanel({
       </div>
 
       {/* Prompts rapides */}
-      <div className="shrink-0 grid grid-cols-2 gap-1.5 p-3 border-b border-white/10 bg-black/20">
+      <div className="shrink-0 grid grid-cols-2 gap-1.5 p-3 border-b border-[#27272a] bg-black/20">
         {PROMPTS_RAPIDES.map((p) => (
           <button
             key={p.label}
             type="button"
             disabled={sending}
             onClick={() => envoyer(p.prompt)}
-            className="rounded-xl border border-white/10 bg-white/[0.04] px-2.5 py-2 text-left text-[11px] font-semibold text-amber-100/90 hover:border-[#D96B27]/50 hover:bg-[#D96B27]/15 transition-colors disabled:opacity-50"
+            className="rounded-xl border border-[#27272a] bg-white/[0.04] px-2.5 py-2 text-left text-[11px] font-semibold text-amber-100/90 hover:border-[#D96B27]/50 hover:bg-[#D96B27]/15 transition-colors disabled:opacity-50"
           >
             {p.label}
           </button>
@@ -204,7 +204,7 @@ export default function BnaCopilotMiniPanel({
               className={`max-w-[85%] rounded-xl px-3 py-2 text-xs leading-relaxed whitespace-pre-wrap ${
                 m.role === "user"
                   ? "bg-[#D96B27] text-white font-medium"
-                  : "border border-white/10 bg-white/[0.05] text-gray-200"
+                  : "border border-[#27272a] bg-white/[0.05] text-gray-200"
               }`}
             >
               {m.content}
@@ -225,14 +225,14 @@ export default function BnaCopilotMiniPanel({
           e.preventDefault();
           envoyer();
         }}
-        className="shrink-0 flex items-center gap-2 border-t border-white/10 p-3 bg-black/25"
+        className="shrink-0 flex items-center gap-2 border-t border-[#27272a] p-3 bg-black/25"
       >
         <input
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="Poser une question BTP..."
-          className="flex-1 rounded-xl border border-white/10 bg-white/[0.06] px-3 py-2 text-xs text-white placeholder-gray-400 focus:border-[#D96B27] focus:outline-none"
+          className="flex-1 rounded-xl border border-[#27272a] bg-white/[0.06] px-3 py-2 text-xs text-white placeholder-gray-400 focus:border-[#D96B27] focus:outline-none"
         />
         <button
           type="submit"

@@ -8,14 +8,14 @@ export default function UrssafWidget({ mois }: { mois?: string }) {
   const { masseSalariale, isLoading } = useUrssaf();
 
   if (isLoading) {
-    return <div className="animate-pulse h-64 rounded-xl border border-white/10 bg-[#1E1E1E]/50"></div>;
+    return <div className="animate-pulse h-64 rounded-xl border border-[#27272a] bg-[#18181b]/50"></div>;
   }
 
   const { charges_patronales, cibtp, total_charges, taux_global_pct } = estimerChargesSociales(masseSalariale);
 
   return (
-    <div className="rounded-xl border border-white/10 bg-[#1E1E1E]/50 flex flex-col h-full">
-      <div className="flex items-center gap-3 border-b border-white/10 p-4">
+    <div className="rounded-xl border border-[#27272a] bg-[#18181b]/50 flex flex-col h-full">
+      <div className="flex items-center gap-3 border-b border-[#27272a] p-4">
         <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/5 text-gray-400">
           <Users className="h-5 w-5" />
         </div>
@@ -24,7 +24,7 @@ export default function UrssafWidget({ mois }: { mois?: string }) {
             Charges sociales estimées
           </h2>
         </div>
-        <div className="text-2xl font-black text-[#B8A99E]">
+        <div className="text-2xl font-black text-[#a1a1aa]">
           {fmtPct(taux_global_pct)}
         </div>
       </div>
@@ -36,7 +36,7 @@ export default function UrssafWidget({ mois }: { mois?: string }) {
             <span>{fmtEuro(masseSalariale)}</span>
           </div>
           
-          <div className="my-2 border-t border-white/10"></div>
+          <div className="my-2 border-t border-[#27272a]"></div>
           
           <div className="flex items-center justify-between text-gray-300">
             <span>Charges patronales (45%)</span>
@@ -50,7 +50,7 @@ export default function UrssafWidget({ mois }: { mois?: string }) {
         </div>
 
         <div>
-          <div className="mb-3 border-t border-white/10"></div>
+          <div className="mb-3 border-t border-[#27272a]"></div>
           
           <div className="flex items-end justify-between">
             <span className="text-sm font-semibold uppercase text-gray-400">

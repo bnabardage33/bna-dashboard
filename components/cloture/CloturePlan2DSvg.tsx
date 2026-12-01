@@ -230,17 +230,17 @@ export const PlanCalepinage4Cotes2DSvg: React.FC<{
   };
 
   return (
-    <div className="rounded-2xl border border-white/10 bg-[#1B1511] p-4 shadow-xs">
+    <div className="rounded-2xl border border-[#27272a] bg-[#18181b] p-4 shadow-xs">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div>
           <h4 className="text-sm font-bold text-[#F5EFEA]">
             Plan de calepinage 2D coté ({config.forme.replace("_", " ")})
           </h4>
-          <p className="text-xs text-[#8E7F74]">
+          <p className="text-xs text-[#a1a1aa]">
             Cliquez sur un côté (A, B, C, D) pour inspecter son élévation détaillée
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-3 text-[11px] text-[#B8A99E]">
+        <div className="flex flex-wrap items-center gap-3 text-[11px] text-[#a1a1aa]">
           <span className="inline-flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-xs bg-[#D96B27]" /> Poteau d&apos;angle
           </span>
@@ -258,7 +258,7 @@ export const PlanCalepinage4Cotes2DSvg: React.FC<{
         </div>
       </div>
 
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-xl bg-[#120F0D] border border-[#EFEFEF]">
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-xl bg-[#27272a] border border-[#EFEFEF]">
         {/* Grille architecturale légère */}
         <defs>
           <pattern id="grid-cloture-2d" width="30" height="30" patternUnits="userSpaceOnUse">
@@ -365,13 +365,13 @@ export const ElevationPlan2DSvg: React.FC<{
   const sign = segment.deniveleM < 0 ? -1 : 1;
 
   return (
-    <div className="rounded-2xl border border-white/10 bg-[#1B1511] p-4 shadow-xs">
+    <div className="rounded-2xl border border-[#27272a] bg-[#18181b] p-4 shadow-xs">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div>
           <h4 className="text-sm font-bold text-[#F5EFEA]">
             Élévation 2D — {segment.fullLabel}
           </h4>
-          <p className="text-xs text-[#8E7F74]">
+          <p className="text-xs text-[#a1a1aa]">
             Hauteur utile {formatM(config.hauteurUtile)} ·{" "}
             {config.typePoseSol === "DIRECT_SOL" ? "Scellement béton" : "Platines sur muret"}
             {result.hauteurSoubassementRetenueM > 0
@@ -387,7 +387,7 @@ export const ElevationPlan2DSvg: React.FC<{
         </span>
       </div>
 
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-xl bg-[#120F0D] border border-[#EFEFEF]">
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-xl bg-[#27272a] border border-[#EFEFEF]">
         {/* Sol ou Muret */}
         <rect
           x={0}

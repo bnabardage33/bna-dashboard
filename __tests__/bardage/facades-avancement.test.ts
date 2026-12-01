@@ -269,7 +269,7 @@ describe("BNA-DASHBOARD — Évolution Dynamique du Module Avancement & Façades
 
       expect(content).not.toContain("bg-[#121212]");
       expect(content).not.toContain("bg-[#1E1E1E]");
-      expect(content).toContain("border-white/10");
+      expect(content).toContain("border-[#27272a]");
       expect(content).toContain("#D96B27"); // Cuivre BNA
     });
 

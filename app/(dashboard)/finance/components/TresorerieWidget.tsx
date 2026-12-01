@@ -20,7 +20,7 @@ export default function TresorerieWidget() {
   const isLoading = tresoLoading || paramLoading;
 
   if (isLoading) {
-    return <div className="animate-pulse h-64 rounded-xl border border-white/10 bg-[#1E1E1E]/50"></div>;
+    return <div className="animate-pulse h-64 rounded-xl border border-[#27272a] bg-[#18181b]/50"></div>;
   }
 
   const handleSave = async () => {
@@ -52,8 +52,8 @@ export default function TresorerieWidget() {
   const enDecouvert = soldePrevisionnel < 0;
 
   return (
-    <div className="rounded-xl border border-white/10 bg-[#1E1E1E]/50 flex flex-col h-full">
-      <div className="flex items-center gap-3 border-b border-white/10 p-4">
+    <div className="rounded-xl border border-[#27272a] bg-[#18181b]/50 flex flex-col h-full">
+      <div className="flex items-center gap-3 border-b border-[#27272a] p-4">
         <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/5 text-gray-400">
           <Landmark className="h-5 w-5" />
         </div>
@@ -71,7 +71,7 @@ export default function TresorerieWidget() {
               <div className="flex items-center gap-2">
                 <input
                   type="number"
-                  className="w-24 rounded-md border border-slate-600 bg-transparent px-2 py-1 text-sm text-white outline-none focus:border-white/10"
+                  className="w-24 rounded-md border border-slate-600 bg-transparent px-2 py-1 text-sm text-white outline-none focus:border-[#27272a]"
                   aria-label="Solde actuel"
                   value={inputValue}
                   onChange={(e) => setInputValue(e.target.value)}
@@ -100,7 +100,7 @@ export default function TresorerieWidget() {
                   title="Saisir le solde"
                 >
                   {soldeBancaire === null ? (
-                    <span className="text-xs rounded-md bg-[#1E1E1E] px-2 py-1 text-gray-300 hover:bg-[#1E1E1E]">Saisir</span>
+                    <span className="text-xs rounded-md bg-[#18181b] px-2 py-1 text-gray-300 hover:bg-[#18181b]">Saisir</span>
                   ) : (
                     <PenLine className="h-4 w-4" />
                   )}
@@ -146,11 +146,11 @@ export default function TresorerieWidget() {
               </div>
             ))}
             {factures.length > 3 && (
-              <div className="text-xs text-[#B8A99E] pl-2">...et {factures.length - 3} autre(s)</div>
+              <div className="text-xs text-[#a1a1aa] pl-2">...et {factures.length - 3} autre(s)</div>
             )}
           </div>
 
-          <div className="space-y-1 pt-2 border-t border-white/10">
+          <div className="space-y-1 pt-2 border-t border-[#27272a]">
             <div className="flex justify-between text-sm">
               <span className="text-gray-300">Sorties (Achats + URSSAF)</span>
               <span className="text-rose-400 font-medium">-{fmtEuro(totalSorties)}</span>
@@ -158,7 +158,7 @@ export default function TresorerieWidget() {
           </div>
         </div>
 
-        <div className="my-1 border-t border-white/10"></div>
+        <div className="my-1 border-t border-[#27272a]"></div>
 
         {/* Solde prévisionnel */}
         <div className="flex items-end justify-between">

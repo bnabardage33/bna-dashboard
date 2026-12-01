@@ -176,8 +176,8 @@ export default function TerrasseGeneralDeplacementsModule({
   return (
     <div className="space-y-6 animate-in fade-in duration-200">
       {/* 1. Informations Générales & Organisationnelles */}
-      <section className="rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511] p-5 sm:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+      <section className="rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b] p-5 sm:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-[#27272a] pb-4">
           <div className="flex items-center gap-3">
             <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#D96B27]/20 bg-[#D96B27]/10 text-[#D96B27]">
               <Building2 className="h-5 w-5" />
@@ -186,7 +186,7 @@ export default function TerrasseGeneralDeplacementsModule({
               <h3 className="text-lg font-bold text-[#F5EFEA]">
                 Informations Générales du Chantier
               </h3>
-              <p className="text-xs text-[#8E7F74]">
+              <p className="text-xs text-[#a1a1aa]">
                 Identification, calendrier prévisionnel et accès chantier
               </p>
             </div>
@@ -197,7 +197,7 @@ export default function TerrasseGeneralDeplacementsModule({
               <button
                 type="button"
                 onClick={handleCopierCode}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#F7F7F6] px-3 py-1.5 text-xs font-semibold text-[#F5EFEA] transition-colors hover:border-[#D96B27]"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#27272a] bg-[#F7F7F6] px-3 py-1.5 text-xs font-semibold text-[#F5EFEA] transition-colors hover:border-[#D96B27]"
                 title="Copier le code portail client"
               >
                 <KeyRound className="h-3.5 w-3.5 text-[#D96B27]" />
@@ -215,13 +215,13 @@ export default function TerrasseGeneralDeplacementsModule({
         <form onSubmit={handleSauvegarderGeneral} className="space-y-4">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div>
-              <label className="mb-1 block text-xs font-bold uppercase tracking-wider text-[#8E7F74]">
+              <label className="mb-1 block text-xs font-bold uppercase tracking-wider text-[#a1a1aa]">
                 Statut du chantier
               </label>
               <select
                 value={statut}
                 onChange={(e) => setStatut(e.target.value)}
-                className="w-full rounded-xl border border-white/10 bg-[#1B1511] px-3 py-2 text-sm font-semibold text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none"
+                className="w-full rounded-xl border border-[#27272a] bg-[#18181b] px-3 py-2 text-sm font-semibold text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none"
               >
                 <option value="prevu">Prévu (En attente)</option>
                 <option value="en_cours">En cours de pose</option>
@@ -231,33 +231,33 @@ export default function TerrasseGeneralDeplacementsModule({
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-bold uppercase tracking-wider text-[#8E7F74]">
+              <label className="mb-1 block text-xs font-bold uppercase tracking-wider text-[#a1a1aa]">
                 Date début prévisionnelle
               </label>
               <input
                 type="date"
                 value={dateDebut}
                 onChange={(e) => setDateDebut(e.target.value)}
-                className="w-full rounded-xl border border-white/10 bg-[#1B1511] px-3 py-2 text-sm text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none"
+                className="w-full rounded-xl border border-[#27272a] bg-[#18181b] px-3 py-2 text-sm text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-bold uppercase tracking-wider text-[#8E7F74]">
+              <label className="mb-1 block text-xs font-bold uppercase tracking-wider text-[#a1a1aa]">
                 Date fin estimée
               </label>
               <input
                 type="date"
                 value={dateFin}
                 onChange={(e) => setDateFin(e.target.value)}
-                className="w-full rounded-xl border border-white/10 bg-[#1B1511] px-3 py-2 text-sm text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none"
+                className="w-full rounded-xl border border-[#27272a] bg-[#18181b] px-3 py-2 text-sm text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block text-xs font-bold uppercase tracking-wider text-[#8E7F74]">
+              <label className="mb-1 block text-xs font-bold uppercase tracking-wider text-[#a1a1aa]">
                 Contact sur place / Téléphone
               </label>
               <input
@@ -265,12 +265,12 @@ export default function TerrasseGeneralDeplacementsModule({
                 value={contact}
                 onChange={(e) => setContact(e.target.value)}
                 placeholder="Ex : M. Dupont - 06 12 34 56 78"
-                className="w-full rounded-xl border border-white/10 bg-[#1B1511] px-3 py-2 text-sm text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none"
+                className="w-full rounded-xl border border-[#27272a] bg-[#18181b] px-3 py-2 text-sm text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-bold uppercase tracking-wider text-[#8E7F74]">
+              <label className="mb-1 block text-xs font-bold uppercase tracking-wider text-[#a1a1aa]">
                 Consignes d&apos;accès & Terrain
               </label>
               <input
@@ -278,7 +278,7 @@ export default function TerrasseGeneralDeplacementsModule({
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Ex : Portail côté jardin, point d'eau disponible"
-                className="w-full rounded-xl border border-white/10 bg-[#1B1511] px-3 py-2 text-sm text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none"
+                className="w-full rounded-xl border border-[#27272a] bg-[#18181b] px-3 py-2 text-sm text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none"
               />
             </div>
           </div>
@@ -302,8 +302,8 @@ export default function TerrasseGeneralDeplacementsModule({
       </section>
 
       {/* 2. Frais de Déplacement Intégrés (FUSION OBLIGATOIRE) */}
-      <section className="rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511] p-5 sm:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+      <section className="rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b] p-5 sm:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-[#27272a] pb-4">
           <div className="flex items-center gap-3">
             <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#D96B27]/20 bg-[#D96B27]/10 text-[#D96B27]">
               <Car className="h-5 w-5" />
@@ -312,21 +312,21 @@ export default function TerrasseGeneralDeplacementsModule({
               <h3 className="text-lg font-bold text-[#F5EFEA]">
                 Frais de Déplacement & Trajets Associés
               </h3>
-              <p className="text-xs text-[#8E7F74]">
+              <p className="text-xs text-[#a1a1aa]">
                 Calcul kilométrique, barème d&apos;indemnités et liaison directe avec les devis terrasse
               </p>
             </div>
           </div>
 
           {historique.length > 0 && (
-            <div className="flex items-center gap-3 rounded-xl bg-[#120F0D] px-3.5 py-1.5 border border-white/10">
+            <div className="flex items-center gap-3 rounded-xl bg-[#27272a] px-3.5 py-1.5 border border-[#3f3f46]">
               <div className="text-right">
-                <p className="text-[10px] font-bold uppercase tracking-wider text-[#8E7F74]">Total trajets</p>
+                <p className="text-[10px] font-bold uppercase tracking-wider text-[#a1a1aa]">Total trajets</p>
                 <p className="text-sm font-bold text-[#D96B27]">{fmtEuro(totalHT)}</p>
               </div>
               <div className="h-6 w-px bg-white/10" />
               <div className="text-right">
-                <p className="text-[10px] font-bold uppercase tracking-wider text-[#8E7F74]">Cumul distance</p>
+                <p className="text-[10px] font-bold uppercase tracking-wider text-[#a1a1aa]">Cumul distance</p>
                 <p className="text-sm font-bold text-[#F5EFEA]">{totalKmAR.toFixed(1)} km</p>
               </div>
             </div>
@@ -334,13 +334,13 @@ export default function TerrasseGeneralDeplacementsModule({
         </div>
 
         {/* Formulaire d'évaluation */}
-        <div className="mb-6 rounded-2xl border border-white/10 bg-[#120F0D] p-4 sm:p-5">
+        <div className="mb-6 rounded-2xl border border-[#3f3f46] bg-[#27272a] p-4 sm:p-5">
           <p className="mb-3 text-xs font-bold uppercase tracking-wider text-[#D96B27]">
             Évaluer un trajet pour ce chantier
           </p>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block text-xs font-semibold text-[#8E7F74]">
+              <label className="mb-1 block text-xs font-semibold text-[#a1a1aa]">
                 Départ (Dépôt / Entreprise)
               </label>
               <div className="relative">
@@ -349,14 +349,14 @@ export default function TerrasseGeneralDeplacementsModule({
                   value={adresseDepart}
                   onChange={(e) => setAdresseDepart(e.target.value)}
                   placeholder="Adresse de départ..."
-                  className="w-full rounded-xl border border-white/10 bg-[#1B1511] px-3 py-2 text-sm text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none"
+                  className="w-full rounded-xl border border-[#27272a] bg-[#18181b] px-3 py-2 text-sm text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none"
                 />
                 <MapPin className="pointer-events-none absolute right-3 top-2.5 h-4 w-4 text-gray-400" />
               </div>
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-semibold text-[#8E7F74]">
+              <label className="mb-1 block text-xs font-semibold text-[#a1a1aa]">
                 Arrivée (Adresse Terrasse)
               </label>
               <div className="relative">
@@ -365,7 +365,7 @@ export default function TerrasseGeneralDeplacementsModule({
                   value={adresseArrivee}
                   onChange={(e) => setAdresseArrivee(e.target.value)}
                   placeholder="Adresse du chantier terrasse..."
-                  className="w-full rounded-xl border border-white/10 bg-[#1B1511] px-3 py-2 text-sm text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none"
+                  className="w-full rounded-xl border border-[#27272a] bg-[#18181b] px-3 py-2 text-sm text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none"
                 />
                 <MapPin className="pointer-events-none absolute right-3 top-2.5 h-4 w-4 text-gray-400" />
               </div>
@@ -410,7 +410,7 @@ export default function TerrasseGeneralDeplacementsModule({
                   <button
                     type="button"
                     onClick={resetEvaluation}
-                    className="rounded-lg border border-white/15 bg-[#1B1511] px-3 py-1.5 text-xs font-semibold text-[#B8A99E] hover:bg-[#120F0D]"
+                    className="rounded-lg border border-[#3f3f46] bg-[#18181b] px-3 py-1.5 text-xs font-semibold text-[#a1a1aa] hover:bg-[#27272a]"
                   >
                     Effacer
                   </button>
@@ -431,20 +431,20 @@ export default function TerrasseGeneralDeplacementsModule({
 
         {/* Historique des trajets enregistrés pour ce chantier */}
         <div>
-          <h4 className="mb-3 text-xs font-bold uppercase tracking-wider text-[#8E7F74]">
+          <h4 className="mb-3 text-xs font-bold uppercase tracking-wider text-[#a1a1aa]">
             Trajets & Déplacements Enregistrés ({historique.length})
           </h4>
 
           {isLoadingHistorique ? (
             <p className="py-4 text-center text-xs text-gray-400">Chargement des trajets...</p>
           ) : historique.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-white/10 p-6 text-center text-xs text-gray-500">
+            <div className="rounded-2xl border border-dashed border-[#27272a] p-6 text-center text-xs text-gray-500">
               Aucun déplacement n&apos;est encore associé à ce chantier terrasse. Utilisez le formulaire ci-dessus pour évaluer et enregistrer un premier trajet.
             </div>
           ) : (
-            <div className="overflow-hidden rounded-xl border border-white/10">
+            <div className="overflow-hidden rounded-xl border border-[#27272a]">
               <table className="w-full text-left text-xs">
-                <thead className="bg-[#F7F7F6] text-[#8E7F74]">
+                <thead className="bg-[#F7F7F6] text-[#a1a1aa]">
                   <tr>
                     <th className="px-4 py-2.5 font-bold">Date</th>
                     <th className="px-4 py-2.5 font-bold">Trajet Aller / Retour</th>
@@ -454,9 +454,9 @@ export default function TerrasseGeneralDeplacementsModule({
                     <th className="px-4 py-2.5 text-right font-bold">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/10 text-[#F5EFEA]">
+                <tbody className="divide-y divide-[#27272a] text-[#F5EFEA]">
                   {historique.map((dep) => (
-                    <tr key={dep.id} className="hover:bg-[#120F0D]">
+                    <tr key={dep.id} className="hover:bg-[#27272a]">
                       <td className="px-4 py-3 font-medium">
                         {new Date(dep.date).toLocaleDateString("fr-FR")}
                       </td>
@@ -489,7 +489,7 @@ export default function TerrasseGeneralDeplacementsModule({
                                   [dep.id]: e.target.value,
                                 }))
                               }
-                              className="rounded-lg border border-white/10 bg-[#1B1511] px-2 py-1 text-[11px] text-[#F5EFEA] focus:outline-none"
+                              className="rounded-lg border border-[#27272a] bg-[#18181b] px-2 py-1 text-[11px] text-[#F5EFEA] focus:outline-none"
                             >
                               <option value="">Sélectionner devis...</option>
                               {devisLikables.map((d) => (

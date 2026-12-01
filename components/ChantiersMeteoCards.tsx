@@ -95,15 +95,15 @@ type ChantierMeteo = {
 };
 
 const COULEURS: Record<Niveau, string> = {
-  vert: "border-emerald-200 bg-[#1B1511]",
-  jaune: "border-amber-200 bg-[#1B1511]",
-  orange: "border-orange-200 bg-[#1B1511]",
-  rouge: "border-red-200 bg-[#1B1511]",
+  vert: "border-emerald-200 bg-[#18181b]",
+  jaune: "border-amber-200 bg-[#18181b]",
+  orange: "border-orange-200 bg-[#18181b]",
+  rouge: "border-red-200 bg-[#18181b]",
   // « Non déterminé » n'est PAS une couleur de risque : c'est un état de
   // connaissance. Il est volontairement neutre, pour ne pas se lire comme un
   // vert (« tout va bien ») ni comme un rouge (« pose interdite »).
-  indeterminate: "border-white/10 bg-[#1B1511]",
-  inconnu: "border-white/10 bg-[#1B1511]",
+  indeterminate: "border-[#27272a] bg-[#18181b]",
+  inconnu: "border-[#27272a] bg-[#18181b]",
 };
 
 const EMOJIS: Record<Niveau, string> = {
@@ -134,8 +134,8 @@ const PASTILLES_NIVEAU: Record<Niveau, string> = {
   jaune: "border-amber-200 bg-amber-500/15 text-amber-300",
   orange: "border-orange-200 bg-[#D96B27]/15 text-[#F3A261]",
   rouge: "border-red-200 bg-red-500/15 text-red-300",
-  indeterminate: "border-white/10 bg-[#120F0D] text-zinc-600",
-  inconnu: "border-white/10 bg-[#120F0D] text-zinc-600",
+  indeterminate: "border-[#3f3f46] bg-[#27272a] text-zinc-600",
+  inconnu: "border-[#3f3f46] bg-[#27272a] text-zinc-600",
 };
 
 /**
@@ -198,8 +198,8 @@ function Mesure({
   titre?: string;
 }) {
   return (
-    <div className="rounded-lg border border-white/10 bg-[#120F0D] px-2.5 py-1.5" title={titre}>
-      <p className="flex items-center gap-1 text-4xs font-bold uppercase tracking-wider text-zinc-500">
+    <div className="rounded-lg border border-[#3f3f46] bg-[#27272a] px-2.5 py-1.5" title={titre}>
+      <p className="flex items-center gap-1 text-4xs font-bold uppercase tracking-wider text-[#a1a1aa]">
         <span aria-hidden className="shrink-0 text-[#D96B27]">{icone}</span>
         <span className="truncate">{label}</span>
       </p>
@@ -413,7 +413,7 @@ export default function ChantiersMeteoCards() {
               <span className={`rounded-full border px-2 py-0.5 text-2xs font-bold ${PASTILLES_NIVEAU[ch.niveau]}`}>
                 {EMOJIS[ch.niveau]} {LIBELLES_NIVEAU[ch.niveau]}
               </span>
-              <span className="rounded border border-white/10 bg-[#120F0D] px-1.5 py-0.5 text-4xs font-semibold text-zinc-600">
+              <span className="rounded border border-[#3f3f46] bg-[#27272a] px-1.5 py-0.5 text-4xs font-semibold text-zinc-600">
                 Zone {ch.zoneVent}
               </span>
             </div>
@@ -434,7 +434,7 @@ export default function ChantiersMeteoCards() {
 
             {/* ── La météo, quand elle existe ──────────────────────────── */}
             {m ? (
-              <div className="mt-2.5 border-t border-white/10 pt-2.5">
+              <div className="mt-2.5 border-t border-[#27272a] pt-2.5">
                 <div className="flex items-center gap-2">
                   <span className="text-xl" aria-hidden>
                     {pictogramme(m)}
@@ -488,7 +488,7 @@ export default function ChantiersMeteoCards() {
                 </div>
               </div>
             ) : (
-              <p className="mt-2.5 rounded-lg border border-dashed border-white/10 bg-[#120F0D] px-2 py-1.5 text-2xs text-zinc-600">
+              <p className="mt-2.5 rounded-lg border border-dashed border-[#3f3f46] bg-[#27272a] px-2 py-1.5 text-2xs text-zinc-600">
                 Aucune donnée météo disponible — conditions et impact non déterminés.
               </p>
             )}
@@ -502,7 +502,7 @@ export default function ChantiersMeteoCards() {
 /** Conteneur d'un état transitoire ou vide — pas une carte de chantier. */
 function SurfaceVide({ children }: { children: React.ReactNode }) {
   return (
-    <div className="rounded-xl border border-dashed border-white/10 bg-[#120F0D] p-6 text-center">
+    <div className="rounded-xl border border-dashed border-[#3f3f46] bg-[#27272a] p-6 text-center">
       {children}
     </div>
   );

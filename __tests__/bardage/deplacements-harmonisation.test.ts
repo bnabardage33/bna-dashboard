@@ -38,9 +38,9 @@ describe("BNA-DASHBOARD — Harmonisation Visuelle Déplacements Bardage sur Ter
   });
 
   describe("2. Formulaire de calcul d'un trajet", () => {
-    it("utilise un conteneur structuré bg-[#120F0D]", () => {
+    it("utilise un conteneur structuré bg-[#27272a]", () => {
       expect(bardageContent).toContain("Évaluer un trajet pour ce chantier");
-      expect(bardageContent).toContain("bg-[#120F0D]");
+      expect(bardageContent).toContain("bg-[#27272a]");
     });
 
     it("comporte les champs Départ et Arrivée avec icône MapPin", () => {
@@ -78,7 +78,7 @@ describe("BNA-DASHBOARD — Harmonisation Visuelle Déplacements Bardage sur Ter
     });
 
     it("fournit un conteneur responsive avec overflow-x-auto et min-w-[600px] pour mobile", () => {
-      expect(bardageContent).toContain("overflow-x-auto rounded-xl border border-white/10");
+      expect(bardageContent).toContain("overflow-x-auto rounded-xl border border-[#27272a]");
       expect(bardageContent).toContain("min-w-[600px]");
       expect(bardageContent).toContain("whitespace-nowrap");
     });
@@ -101,9 +101,9 @@ describe("BNA-DASHBOARD — Harmonisation Visuelle Déplacements Bardage sur Ter
 
     it("utilise les couleurs et styles de la charte BNA sombre cuivrée", () => {
       expect(bardageContent).toContain("#D96B27"); // cuivre BNA
-      expect(bardageContent).toContain("#1B1511"); // surface BNA
-      expect(bardageContent).toContain("border-white/10"); // bordure BNA
-      expect(bardageContent).toContain("#120F0D"); // fond sombre BNA
+      expect(bardageContent).toContain("#18181b"); // surface BNA
+      expect(bardageContent).toContain("border-[#27272a]"); // bordure BNA
+      expect(bardageContent).toContain("#27272a"); // sous-bloc BNA
     });
   });
 

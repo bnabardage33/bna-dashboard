@@ -86,8 +86,8 @@ interface ProprietesSurface extends ComponentPropsWithoutRef<'div'> {
   radius?: RayonSurface
 }
 
-/** Habillage d'une carte : bordure translucide + fond. */
-const HABILLAGE = 'border border-white/10 bg-surface'
+/** Habillage d'une carte : bordure zinc-800 + fond zinc-900. */
+const HABILLAGE = 'border border-[#27272a] bg-surface'
 
 export function Surface({ as, radius = 'xl', className, ...props }: ProprietesSurface) {
   const Balise = (as ?? 'div') as ElementType

@@ -225,12 +225,12 @@ export function BnaPlanningView({
   return (
     <div className={`space-y-3 ${className}`}>
       {/* Barre de navigation temporelle */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-white/10 bg-[#1B1511] p-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#27272a] bg-[#18181b] p-3">
         <div className="flex items-center gap-1.5">
           <button
             type="button"
             onClick={handlePrevious}
-            className="h-9 w-9 flex items-center justify-center rounded-xl border border-white/10 bg-[#120F0D] text-white/75 hover:border-[#D96B27]/50 hover:text-white transition-colors cursor-pointer"
+            className="h-9 w-9 flex items-center justify-center rounded-xl border border-[#3f3f46] bg-[#27272a] text-white/75 hover:border-[#D96B27]/50 hover:text-white transition-colors cursor-pointer"
             aria-label="Période précédente"
           >
             <ChevronLeft className="h-4 w-4" />
@@ -247,7 +247,7 @@ export function BnaPlanningView({
           <button
             type="button"
             onClick={handleNext}
-            className="h-9 w-9 flex items-center justify-center rounded-xl border border-white/10 bg-[#120F0D] text-white/75 hover:border-[#D96B27]/50 hover:text-white transition-colors cursor-pointer"
+            className="h-9 w-9 flex items-center justify-center rounded-xl border border-[#3f3f46] bg-[#27272a] text-white/75 hover:border-[#D96B27]/50 hover:text-white transition-colors cursor-pointer"
             aria-label="Période suivante"
           >
             <ChevronRight className="h-4 w-4" />
@@ -267,7 +267,7 @@ export function BnaPlanningView({
             <span>{counts.livraisons} livr.</span>
           </div>
 
-          <div className="inline-flex rounded-xl border border-white/10 bg-[#120F0D] p-1">
+          <div className="inline-flex rounded-xl border border-[#3f3f46] bg-[#27272a] p-1">
             <button
               type="button"
               onClick={() => setViewMode("semaine")}
@@ -299,12 +299,12 @@ export function BnaPlanningView({
       {/* Grille Gantt / Timeline à défilement horizontal */}
       <div
         ref={containerRef}
-        className="overflow-x-auto rounded-2xl border border-white/10 bg-[#1B1511]"
+        className="overflow-x-auto rounded-2xl border border-[#27272a] bg-[#18181b]"
       >
         <div className="min-w-max">
           {/* En-tête des jours */}
-          <div className="grid border-b border-white/10" style={gridStyle}>
-            <div className="sticky left-0 z-20 bg-[#1B1511] border-r border-white/10 px-3 py-2.5 flex items-center">
+          <div className="grid border-b border-[#27272a]" style={gridStyle}>
+            <div className="sticky left-0 z-20 bg-[#18181b] border-r border-[#27272a] px-3 py-2.5 flex items-center">
               <span className="text-[11px] font-bold uppercase tracking-wider text-white/50">
                 Couloirs
               </span>
@@ -318,7 +318,7 @@ export function BnaPlanningView({
                 <div
                   key={idx}
                   data-today={isToday ? "true" : undefined}
-                  className={`border-r border-white/5 px-1.5 py-2 text-center ${
+                  className={`border-r border-[#27272a] px-1.5 py-2 text-center ${
                     isToday
                       ? "bg-[#D96B27]/20 border-b-2 border-b-[#D96B27]"
                       : isWeekend
@@ -346,9 +346,9 @@ export function BnaPlanningView({
           </div>
 
           {/* Couloir 1 : Chantiers (Barres Gantt multi-jours) */}
-          <div className="border-b border-white/10">
+          <div className="border-b border-[#27272a]">
             <div className="grid" style={gridStyle}>
-              <div className="sticky left-0 z-20 bg-[#1B1511] border-r border-white/10 px-3 py-3 flex items-start gap-2">
+              <div className="sticky left-0 z-20 bg-[#18181b] border-r border-[#27272a] px-3 py-3 flex items-start gap-2">
                 <HardHat className="h-4 w-4 text-[#D96B27] shrink-0 mt-0.5" />
                 <div>
                   <p className="text-xs font-bold text-white">Chantiers</p>
@@ -414,8 +414,8 @@ export function BnaPlanningView({
           </div>
 
           {/* Couloir 2 : Rendez-vous */}
-          <div className="grid border-b border-white/10" style={gridStyle}>
-            <div className="sticky left-0 z-20 bg-[#1B1511] border-r border-white/10 px-3 py-3 flex items-start gap-2">
+          <div className="grid border-b border-[#27272a]" style={gridStyle}>
+            <div className="sticky left-0 z-20 bg-[#18181b] border-r border-[#27272a] px-3 py-3 flex items-start gap-2">
               <CalendarCheck2 className="h-4 w-4 text-sky-400 shrink-0 mt-0.5" />
               <div>
                 <p className="text-xs font-bold text-white">Rendez-vous</p>
@@ -429,7 +429,7 @@ export function BnaPlanningView({
               return (
                 <div
                   key={colIdx}
-                  className={`border-r border-white/5 p-1.5 flex flex-col gap-1.5 min-h-[64px] ${
+                  className={`border-r border-[#27272a] p-1.5 flex flex-col gap-1.5 min-h-[64px] ${
                     isToday ? "bg-[#D96B27]/10" : ""
                   }`}
                 >
@@ -480,7 +480,7 @@ export function BnaPlanningView({
 
           {/* Couloir 3 : Commandes & Livraisons */}
           <div className="grid" style={gridStyle}>
-            <div className="sticky left-0 z-20 bg-[#1B1511] border-r border-white/10 px-3 py-3 flex items-start gap-2">
+            <div className="sticky left-0 z-20 bg-[#18181b] border-r border-[#27272a] px-3 py-3 flex items-start gap-2">
               <Package className="h-4 w-4 text-purple-400 shrink-0 mt-0.5" />
               <div>
                 <p className="text-xs font-bold text-white">Livraisons</p>
@@ -494,7 +494,7 @@ export function BnaPlanningView({
               return (
                 <div
                   key={colIdx}
-                  className={`border-r border-white/5 p-1.5 flex flex-col gap-1.5 min-h-[60px] ${
+                  className={`border-r border-[#27272a] p-1.5 flex flex-col gap-1.5 min-h-[60px] ${
                     isToday ? "bg-[#D96B27]/10" : ""
                   }`}
                 >

@@ -134,7 +134,7 @@ export default function SaisieDepense() {
   };
 
   return (
-    <div className="max-w-xl mx-auto p-6 bg-[#1E1E1E]/50 rounded-xl border border-white/10 mt-8 text-white">
+    <div className="max-w-xl mx-auto p-6 bg-[#18181b]/50 rounded-xl border border-[#27272a] mt-8 text-white">
       <h1 className="text-2xl font-bold mb-6">Saisie Dépense</h1>
       
       {error && <div className="mb-4 p-3 bg-rose-500/10 border border-rose-500/30 text-rose-400 rounded-md text-sm">{error}</div>}
@@ -144,11 +144,11 @@ export default function SaisieDepense() {
         <div className="grid grid-cols-2 gap-4">
           <div>
             <label htmlFor="chp-date" className="block text-sm text-gray-400 mb-1">Date</label>
-            <input id="chp-date" type="date" required className="w-full bg-surface-raised border border-white/10 rounded-md p-2 focus:border-white/10 outline-none" value={formData.date} onChange={e => setFormData({...formData, date: e.target.value})} />
+            <input id="chp-date" type="date" required className="w-full bg-surface-raised border border-[#27272a] rounded-md p-2 focus:border-[#27272a] outline-none" value={formData.date} onChange={e => setFormData({...formData, date: e.target.value})} />
           </div>
           <div>
             <label htmlFor="chp-chantier-optionnel" className="block text-sm text-gray-400 mb-1">Chantier <span className="text-xs text-gray-500">(Optionnel)</span></label>
-            <select id="chp-chantier-optionnel" className="w-full bg-surface-raised border border-white/10 rounded-md p-2 focus:border-white/10 outline-none" value={formData.chantier_id} onChange={e => setFormData({...formData, chantier_id: e.target.value})}>
+            <select id="chp-chantier-optionnel" className="w-full bg-surface-raised border border-[#27272a] rounded-md p-2 focus:border-[#27272a] outline-none" value={formData.chantier_id} onChange={e => setFormData({...formData, chantier_id: e.target.value})}>
               <option value="">-- Sans affectation --</option>
               {chantiers.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -162,7 +162,7 @@ export default function SaisieDepense() {
         <div className="grid grid-cols-2 gap-4">
           <div>
             <label htmlFor="chp-nature" className="block text-sm text-gray-400 mb-1">Nature</label>
-            <select id="chp-nature" required className="w-full bg-surface-raised border border-white/10 rounded-md p-2 focus:border-white/10 outline-none" value={formData.nature} onChange={e => setFormData({...formData, nature: e.target.value})}>
+            <select id="chp-nature" required className="w-full bg-surface-raised border border-[#27272a] rounded-md p-2 focus:border-[#27272a] outline-none" value={formData.nature} onChange={e => setFormData({...formData, nature: e.target.value})}>
               <option value="materiaux">Matériaux</option>
               <option value="quincaillerie">Quincaillerie</option>
               <option value="sous_traitance">Sous-traitance</option>
@@ -172,7 +172,7 @@ export default function SaisieDepense() {
           </div>
           <div>
             <label htmlFor="chp-fournisseur-optionnel" className="block text-sm text-gray-400 mb-1">Fournisseur <span className="text-xs text-gray-500">(Optionnel)</span></label>
-            <select id="chp-fournisseur-optionnel" className="w-full bg-surface-raised border border-white/10 rounded-md p-2 focus:border-white/10 outline-none" value={formData.fournisseur_id} onChange={e => setFormData({...formData, fournisseur_id: e.target.value})}>
+            <select id="chp-fournisseur-optionnel" className="w-full bg-surface-raised border border-[#27272a] rounded-md p-2 focus:border-[#27272a] outline-none" value={formData.fournisseur_id} onChange={e => setFormData({...formData, fournisseur_id: e.target.value})}>
               <option value="">Sélectionner</option>
               {fournisseurs.map(f => <option key={f.id} value={f.id}>{f.nom}</option>)}
             </select>
@@ -182,12 +182,12 @@ export default function SaisieDepense() {
         <div className="grid grid-cols-2 gap-4">
           <div>
             <label htmlFor="chp-montant-ht" className="block text-sm text-gray-400 mb-1">Montant HT (€)</label>
-            <input id="chp-montant-ht" type="number" step="0.01" min="0" required className="w-full bg-surface-raised border border-white/10 rounded-md p-2 focus:border-white/10 outline-none" value={formData.montant_ht} onChange={handleMontantChange} />
+            <input id="chp-montant-ht" type="number" step="0.01" min="0" required className="w-full bg-surface-raised border border-[#27272a] rounded-md p-2 focus:border-[#27272a] outline-none" value={formData.montant_ht} onChange={handleMontantChange} />
           </div>
           <div className="flex gap-2">
             <div className="flex-1">
               <label htmlFor="chp-tva" className="block text-sm text-gray-400 mb-1">TVA (%)</label>
-              <select id="chp-tva" className="w-full bg-surface-raised border border-white/10 rounded-md p-2 focus:border-white/10 outline-none" value={formData.taux_tva} onChange={e => handleTvaChange(e.target.value)}>
+              <select id="chp-tva" className="w-full bg-surface-raised border border-[#27272a] rounded-md p-2 focus:border-[#27272a] outline-none" value={formData.taux_tva} onChange={e => handleTvaChange(e.target.value)}>
                 <option value="20">20%</option>
                 <option value="10">10%</option>
                 <option value="5.5">5.5%</option>
@@ -196,7 +196,7 @@ export default function SaisieDepense() {
             </div>
             <div className="flex-1">
               <label htmlFor="chp-montant-tva" className="block text-sm text-gray-400 mb-1">Montant TVA</label>
-              <input id="chp-montant-tva" type="number" step="0.01" className="w-full bg-surface-raised border border-white/10 rounded-md p-2 focus:border-white/10 outline-none" value={formData.montant_tva} onChange={e => setFormData({...formData, montant_tva: e.target.value})} />
+              <input id="chp-montant-tva" type="number" step="0.01" className="w-full bg-surface-raised border border-[#27272a] rounded-md p-2 focus:border-[#27272a] outline-none" value={formData.montant_tva} onChange={e => setFormData({...formData, montant_tva: e.target.value})} />
             </div>
           </div>
         </div>
@@ -209,7 +209,7 @@ export default function SaisieDepense() {
                 key={statut}
                 type="button"
                 onClick={() => setFormData({...formData, statut})}
-                className={`flex-1 py-2 text-sm rounded-md border transition-colors ${formData.statut === statut ? 'bg-red-600/20 border-white/10 text-gray-400' : 'border-white/10 bg-transparent text-gray-400 hover:bg-[#1E1E1E]'}`}
+                className={`flex-1 py-2 text-sm rounded-md border transition-colors ${formData.statut === statut ? 'bg-red-600/20 border-[#27272a] text-gray-400' : 'border-[#27272a] bg-transparent text-gray-400 hover:bg-[#18181b]'}`}
               >
                 {statut}
               </button>

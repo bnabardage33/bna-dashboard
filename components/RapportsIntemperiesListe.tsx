@@ -90,18 +90,18 @@ const VIGILANCE_CARTE_STYLE: Record<
   },
   indisponible: {
     borderLeft: "border-l-slate-300",
-    badgeBg: "bg-[#120F0D]",
-    badgeText: "text-[#B8A99E]",
-    badgeBorder: "border-white/10",
+    badgeBg: "bg-[#27272a]",
+    badgeText: "text-[#a1a1aa]",
+    badgeBorder: "border-[#27272a]",
   },
 };
 
 const COULEUR_BORDURE_CLAIR: Record<string, string> = {
-  vert: "border-emerald-300/80 hover:border-emerald-500 bg-[#1B1511] shadow-2xs hover:shadow-xs",
-  jaune: "border-amber-300/80 hover:border-amber-500 bg-[#1B1511] shadow-2xs hover:shadow-xs",
-  orange: "border-orange-300/80 hover:border-orange-500 bg-[#1B1511] shadow-2xs hover:shadow-xs",
-  rouge: "border-red-300/80 hover:border-red-500 bg-[#1B1511] shadow-2xs hover:shadow-xs",
-  indisponible: "border-white/10 hover:border-[#CCCCCC] bg-[#1B1511] shadow-2xs hover:shadow-xs",
+  vert: "border-emerald-300/80 hover:border-emerald-500 bg-[#18181b] shadow-2xs hover:shadow-xs",
+  jaune: "border-amber-300/80 hover:border-amber-500 bg-[#18181b] shadow-2xs hover:shadow-xs",
+  orange: "border-orange-300/80 hover:border-orange-500 bg-[#18181b] shadow-2xs hover:shadow-xs",
+  rouge: "border-red-300/80 hover:border-red-500 bg-[#18181b] shadow-2xs hover:shadow-xs",
+  indisponible: "border-[#27272a] hover:border-[#CCCCCC] bg-[#18181b] shadow-2xs hover:shadow-xs",
 };
 
 const LABEL_VIGILANCE: Record<string, string> = {
@@ -253,13 +253,13 @@ export default function RapportsIntemperiesListe({
   return (
     <div className="space-y-3">
       {/* En-tête */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#27272a] pb-3">
         <div className="flex items-center gap-2.5">
           <p
             className={
               estClair
                 ? "text-xs font-bold uppercase tracking-wider text-[#F5EFEA]"
-                : "text-xs font-semibold uppercase tracking-wide text-[#8E7F74]"
+                : "text-xs font-semibold uppercase tracking-wide text-[#a1a1aa]"
             }
           >
             Rapports intempéries ({rapports.length})
@@ -330,11 +330,11 @@ export default function RapportsIntemperiesListe({
         <div
           className={
             estClair
-              ? "rounded-2xl border border-white/10 bg-[#120F0D] p-6 text-center"
-              : "rounded-lg border border-white/15 bg-slate-900/50 p-4"
+              ? "rounded-2xl border border-[#3f3f46] bg-[#27272a] p-6 text-center"
+              : "rounded-lg border border-[#3f3f46] bg-slate-900/50 p-4"
           }
         >
-          <p className={estClair ? "text-xs font-medium text-[#8E7F74]" : "text-sm text-[#8E7F74]"}>
+          <p className={estClair ? "text-xs font-medium text-[#a1a1aa]" : "text-sm text-[#a1a1aa]"}>
             Chargement des rapports d&apos;intempéries…
           </p>
         </div>
@@ -343,8 +343,8 @@ export default function RapportsIntemperiesListe({
         <div
           className={
             estClair
-              ? "rounded-2xl border border-white/10 bg-[#120F0D] p-6 text-xs text-[#8E7F74] leading-relaxed text-center sm:text-left"
-              : "rounded-lg border border-white/15 bg-slate-900/50 p-4 text-sm text-[#8E7F74]"
+              ? "rounded-2xl border border-[#3f3f46] bg-[#27272a] p-6 text-xs text-[#a1a1aa] leading-relaxed text-center sm:text-left"
+              : "rounded-lg border border-[#3f3f46] bg-slate-900/50 p-4 text-sm text-[#a1a1aa]"
           }
         >
           Aucun rapport pour ce chantier. Cliquez sur{" "}
@@ -367,7 +367,7 @@ export default function RapportsIntemperiesListe({
                   key={r.id}
                   href={`/rapports-intemperies/${r.id}`}
                   className={`block rounded-lg border bg-slate-900/50 p-3 transition-colors hover:bg-slate-800 ${
-                    COULEUR_BORDURE[r.vigilance_officielle] ?? "border-white/15"
+                    COULEUR_BORDURE[r.vigilance_officielle] ?? "border-[#3f3f46]"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -385,24 +385,24 @@ export default function RapportsIntemperiesListe({
                           À valider
                         </span>
                       )}
-                      <span className="text-xs text-[#8E7F74]">
+                      <span className="text-xs text-[#a1a1aa]">
                         {new Date(r.cree_le).toLocaleDateString("fr-FR")}
                       </span>
                     </div>
                   </div>
                   <div className="mt-1.5 flex flex-wrap items-center gap-2">
                     <p className="text-xs font-medium text-slate-300">{labelStatut(r)}</p>
-                    <span className="text-[#B8A99E]">·</span>
-                    <p className="text-xs text-[#8E7F74]">{labelVigilance(r.vigilance_officielle)}</p>
+                    <span className="text-[#a1a1aa]">·</span>
+                    <p className="text-xs text-[#a1a1aa]">{labelVigilance(r.vigilance_officielle)}</p>
                     {labelRisqueTechnique(r.risque_technique_niveau) && (
                       <>
-                        <span className="text-[#B8A99E]">·</span>
-                        <p className="text-xs text-[#8E7F74]">{labelRisqueTechnique(r.risque_technique_niveau)}</p>
+                        <span className="text-[#a1a1aa]">·</span>
+                        <p className="text-xs text-[#a1a1aa]">{labelRisqueTechnique(r.risque_technique_niveau)}</p>
                       </>
                     )}
                   </div>
-                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#8E7F74]">{r.motif}</p>
-                  <div className="mt-2 flex items-center justify-between border-t border-slate-800 pt-2 text-2xs text-[#B8A99E]">
+                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#a1a1aa]">{r.motif}</p>
+                  <div className="mt-2 flex items-center justify-between border-t border-slate-800 pt-2 text-2xs text-[#a1a1aa]">
                     <span>{r.cree_par === "auto" ? "⚡ Généré automatiquement" : "✎ Manuel"}</span>
                     <button
                       type="button"
@@ -426,7 +426,7 @@ export default function RapportsIntemperiesListe({
               <Link
                 key={r.id}
                 href={`/rapports-intemperies/${r.id}`}
-                className={`group relative block rounded-2xl border border-white/10 border-l-4 ${vigilanceInfo.borderLeft} bg-[#1B1511] p-4 sm:p-5 shadow-[0_2px_8px_rgba(0,0,0,0.03)] hover:shadow-md hover:border-r-[#B85B2B]/30 hover:border-t-[#B85B2B]/30 hover:border-b-[#B85B2B]/30 transition-all duration-150`}
+                className={`group relative block rounded-2xl border border-[#27272a] border-l-4 ${vigilanceInfo.borderLeft} bg-[#18181b] p-4 sm:p-5 shadow-[0_2px_8px_rgba(0,0,0,0.03)] hover:shadow-md hover:border-r-[#B85B2B]/30 hover:border-t-[#B85B2B]/30 hover:border-b-[#B85B2B]/30 transition-all duration-150`}
               >
                 {/* Ligne principale : Numéro, Badge Vigilance, Badge Statut & Date */}
                 <div className="flex flex-wrap items-center justify-between gap-2.5">
@@ -457,7 +457,7 @@ export default function RapportsIntemperiesListe({
                       </span>
                     )}
 
-                    <span className="text-xs font-semibold text-[#8E7F74] font-mono">
+                    <span className="text-xs font-semibold text-[#a1a1aa] font-mono">
                       {new Date(r.cree_le).toLocaleDateString("fr-FR")}
                     </span>
                   </div>
@@ -478,7 +478,7 @@ export default function RapportsIntemperiesListe({
                   {labelRisqueTechnique(r.risque_technique_niveau) && (
                     <>
                       <span className="text-[#CCCCCC]">·</span>
-                      <span className="text-xs font-semibold text-[#8E7F74]">
+                      <span className="text-xs font-semibold text-[#a1a1aa]">
                         {labelRisqueTechnique(r.risque_technique_niveau)}
                       </span>
                     </>
@@ -487,13 +487,13 @@ export default function RapportsIntemperiesListe({
 
                 {/* Motif */}
                 {r.motif && (
-                  <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#B8A99E]">
+                  <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#a1a1aa]">
                     {r.motif}
                   </p>
                 )}
 
                 {/* Pied de carte : Origine & Action */}
-                <div className="mt-3 flex items-center justify-between border-t border-white/10 pt-2.5 text-[11px] text-[#8E7F74]">
+                <div className="mt-3 flex items-center justify-between border-t border-[#27272a] pt-2.5 text-[11px] text-[#a1a1aa]">
                   <span>
                     {r.cree_par === "auto" ? "⚡ Relevé automatique" : "✎ Saisie manuelle"}
                   </span>
@@ -531,7 +531,7 @@ export default function RapportsIntemperiesListe({
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs animate-in fade-in duration-150"
         >
           <div
-            className="w-full max-w-md rounded-2xl bg-[#1B1511] p-5 sm:p-6 shadow-2xl border border-white/10 space-y-4"
+            className="w-full max-w-md rounded-2xl bg-[#18181b] p-5 sm:p-6 shadow-2xl border border-[#27272a] space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
             {/* En-tête modale */}
@@ -547,7 +547,7 @@ export default function RapportsIntemperiesListe({
                   >
                     Supprimer ce rapport d'intempéries ?
                   </h3>
-                  <p className="text-xs text-[#8E7F74]">
+                  <p className="text-xs text-[#a1a1aa]">
                     Cette action est irréversible.
                   </p>
                 </div>
@@ -556,7 +556,7 @@ export default function RapportsIntemperiesListe({
                 type="button"
                 onClick={() => !suppressionEnCours && setRapportASupprimer(null)}
                 disabled={suppressionEnCours}
-                className="rounded-lg p-1.5 text-[#8E7F74] hover:bg-[#221B17] hover:text-[#B8A99E] transition-colors disabled:opacity-50"
+                className="rounded-lg p-1.5 text-[#a1a1aa] hover:bg-[#27272a] hover:text-[#a1a1aa] transition-colors disabled:opacity-50"
                 aria-label="Fermer"
               >
                 <X className="h-5 w-5" />
@@ -566,13 +566,13 @@ export default function RapportsIntemperiesListe({
             {/* Détails du rapport ciblé */}
             <div className="rounded-xl border border-slate-100 bg-[#F9F9F8] p-3.5 text-xs space-y-2">
               <div className="flex items-center justify-between">
-                <span className="font-semibold text-[#8E7F74]">Rapport :</span>
+                <span className="font-semibold text-[#a1a1aa]">Rapport :</span>
                 <span className="font-mono font-bold text-[#F5EFEA]">
                   {rapportASupprimer.numero}
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="font-semibold text-[#8E7F74]">Date :</span>
+                <span className="font-semibold text-[#a1a1aa]">Date :</span>
                 <span className="font-medium text-[#F5EFEA]">
                   {new Date(rapportASupprimer.cree_le).toLocaleDateString("fr-FR", {
                     weekday: "long",
@@ -583,14 +583,14 @@ export default function RapportsIntemperiesListe({
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="font-semibold text-[#8E7F74]">Vigilance :</span>
+                <span className="font-semibold text-[#a1a1aa]">Vigilance :</span>
                 <span className="inline-flex items-center gap-1.5 font-semibold text-[#F5EFEA]">
                   {EMOJI_VIGILANCE[rapportASupprimer.vigilance_officielle] ?? "⚪"}
                   {labelVigilance(rapportASupprimer.vigilance_officielle)}
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="font-semibold text-[#8E7F74]">Statut :</span>
+                <span className="font-semibold text-[#a1a1aa]">Statut :</span>
                 <span
                   className={`rounded-md px-2 py-0.5 text-2xs font-bold ${
                     rapportASupprimer.jour_arrete
@@ -602,9 +602,9 @@ export default function RapportsIntemperiesListe({
                 </span>
               </div>
               {rapportASupprimer.motif && (
-                <div className="pt-1 border-t border-white/10/60">
-                  <span className="font-semibold text-[#8E7F74] block mb-0.5">Motif :</span>
-                  <p className="text-[#B8A99E] italic line-clamp-2">
+                <div className="pt-1 border-t border-[#27272a]/60">
+                  <span className="font-semibold text-[#a1a1aa] block mb-0.5">Motif :</span>
+                  <p className="text-[#a1a1aa] italic line-clamp-2">
                     {rapportASupprimer.motif}
                   </p>
                 </div>
@@ -622,7 +622,7 @@ export default function RapportsIntemperiesListe({
                 type="button"
                 onClick={() => setRapportASupprimer(null)}
                 disabled={suppressionEnCours}
-                className="h-10 px-4 rounded-xl border border-white/10 bg-[#1B1511] text-xs font-semibold text-[#B8A99E] hover:bg-[#120F0D] transition-colors disabled:opacity-50"
+                className="h-10 px-4 rounded-xl border border-[#3f3f46] bg-[#18181b] text-xs font-semibold text-[#a1a1aa] hover:bg-[#27272a] transition-colors disabled:opacity-50"
               >
                 Annuler
               </button>

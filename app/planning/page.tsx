@@ -199,7 +199,7 @@ export default function PlanningPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <div className="inline-flex rounded-xl border border-white/10 bg-[#1B1511] p-1">
+          <div className="inline-flex rounded-xl border border-[#27272a] bg-[#18181b] p-1">
             <button
               type="button"
               onClick={() => setDisplayMode("gantt")}
@@ -258,7 +258,7 @@ export default function PlanningPage() {
       )}
 
       {/* Filtres combinés : Type + Métier */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#1B1511] p-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#27272a] bg-[#18181b] p-3">
         <div className="flex flex-wrap items-center gap-1.5">
           {(
             [
@@ -275,7 +275,7 @@ export default function PlanningPage() {
               className={`rounded-xl px-3 py-1.5 text-xs font-semibold border transition-colors cursor-pointer ${
                 typeFilter === f.key
                   ? "border-[#D96B27] bg-[#D96B27]/20 text-white"
-                  : "border-white/10 bg-[#120F0D] text-white/60 hover:text-white"
+                  : "border-[#3f3f46] bg-[#27272a] text-white/60 hover:text-white"
               }`}
             >
               {f.label}
@@ -293,7 +293,7 @@ export default function PlanningPage() {
               className={`rounded-xl px-2.5 py-1 text-[11px] font-semibold border transition-colors cursor-pointer ${
                 metierFilter === m
                   ? "border-[#D96B27]/70 bg-[#D96B27]/15 text-[#F59E0B]"
-                  : "border-white/10 bg-[#120F0D] text-white/55 hover:text-white"
+                  : "border-[#3f3f46] bg-[#27272a] text-white/55 hover:text-white"
               }`}
             >
               {m === "tous" ? "Tous" : m}
@@ -304,7 +304,7 @@ export default function PlanningPage() {
 
       {/* Corps principal */}
       {loading ? (
-        <div className="flex items-center justify-center gap-2 rounded-2xl border border-white/10 bg-[#1B1511] p-16 text-xs text-white/60">
+        <div className="flex items-center justify-center gap-2 rounded-2xl border border-[#27272a] bg-[#18181b] p-16 text-xs text-white/60">
           <Loader2 className="h-4 w-4 animate-spin text-[#D96B27]" />
           <span>Chargement du planning BNA...</span>
         </div>

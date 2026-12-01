@@ -19,7 +19,7 @@ export default function TerrasseConformiteDTU({ conformite }: TerrasseConformite
   const [ouvert, setOuvert] = useState(false);
 
   return (
-    <div className="rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511] p-4 sm:p-5 shadow-[0_10px_30px_rgba(0,0,0,0.03)] transition-all">
+    <div className="rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b] p-4 sm:p-5 shadow-[0_10px_30px_rgba(0,0,0,0.03)] transition-all">
       {/* 1. Synthèse globale & En-tête cliquable (Volet déroulant / Accordéon) */}
       <button
         type="button"
@@ -63,7 +63,7 @@ export default function TerrasseConformiteDTU({ conformite }: TerrasseConformite
         </div>
 
         {/* Compteurs & Déclencheur du volet */}
-        <div className="flex items-center justify-between sm:justify-end gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-white/10">
+        <div className="flex items-center justify-between sm:justify-end gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-[#27272a]">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="flex items-center gap-1 rounded-lg bg-emerald-500/15 px-2 py-0.5 text-2xs font-bold text-emerald-300 border border-emerald-200">
               <CheckCircle2 size={11} />
@@ -83,7 +83,7 @@ export default function TerrasseConformiteDTU({ conformite }: TerrasseConformite
             )}
           </div>
 
-          <div className="flex items-center gap-1 text-xs font-bold text-[#8E7F74] group-hover:text-[#D96B27] transition pl-2">
+          <div className="flex items-center gap-1 text-xs font-bold text-[#a1a1aa] group-hover:text-[#D96B27] transition pl-2">
             <span className="hidden md:inline text-3xs uppercase tracking-wider">
               {ouvert ? "Masquer" : "Détails"}
             </span>
@@ -99,17 +99,17 @@ export default function TerrasseConformiteDTU({ conformite }: TerrasseConformite
 
       {/* 2. Volet déroulant : Les 7 règles DTU présentées en lignes compactes sans sous-cartes */}
       {ouvert && (
-        <div className="mt-4 pt-3 border-t border-white/10 space-y-2 animate-in fade-in duration-150">
-          <div className="flex items-center justify-between text-3xs font-semibold uppercase text-[#8E7F74] px-2">
+        <div className="mt-4 pt-3 border-t border-[#27272a] space-y-2 animate-in fade-in duration-150">
+          <div className="flex items-center justify-between text-3xs font-semibold uppercase text-[#a1a1aa] px-2">
             <span>Points de contrôle ({controles.length})</span>
             <span>Valeur constatée / Exigence DTU</span>
           </div>
 
-          <div className="divide-y divide-white/10 rounded-xl border border-white/10 bg-[#FBFBFA] overflow-hidden">
+          <div className="divide-y divide-[#27272a] rounded-xl border border-[#27272a] bg-[#FBFBFA] overflow-hidden">
             {controles.map((c) => (
               <div
                 key={c.id}
-                className="p-3 sm:px-4 sm:py-3 transition-colors hover:bg-[#221B17]"
+                className="p-3 sm:px-4 sm:py-3 transition-colors hover:bg-[#27272a]"
               >
                 {/* Ligne principale : Statut + Titre + Valeur mesurée */}
                 <div className="flex items-start justify-between gap-3">
@@ -129,12 +129,12 @@ export default function TerrasseConformiteDTU({ conformite }: TerrasseConformite
                       <div className="flex flex-wrap items-center gap-2">
                         <h4 className="text-xs font-bold text-[#F5EFEA]">{c.titre}</h4>
                         {c.sourceNormative && (
-                          <span className="rounded bg-[#1B1511] px-1.5 py-0.5 text-3xs font-mono text-[#8E7F74] border border-white/10">
+                          <span className="rounded bg-[#18181b] px-1.5 py-0.5 text-3xs font-mono text-[#a1a1aa] border border-[#27272a]">
                             {c.sourceNormative}
                           </span>
                         )}
                       </div>
-                      <p className="text-3xs text-[#8E7F74] mt-0.5 leading-relaxed">
+                      <p className="text-3xs text-[#a1a1aa] mt-0.5 leading-relaxed">
                         {c.regleDtu}
                       </p>
                     </div>
@@ -155,7 +155,7 @@ export default function TerrasseConformiteDTU({ conformite }: TerrasseConformite
                 </div>
 
                 {/* Ligne d'action recommandée (compacte) */}
-                <div className="mt-2 pl-6.5 text-3xs text-[#B8A99E]">
+                <div className="mt-2 pl-6.5 text-3xs text-[#a1a1aa]">
                   <span className="font-bold text-[#F5EFEA]">Action recommandée : </span>
                   <span>{c.recommandation}</span>
                 </div>

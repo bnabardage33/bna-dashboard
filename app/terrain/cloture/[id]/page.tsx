@@ -123,7 +123,7 @@ function HubClotureContenu() {
 
   if (loading || !chantier) {
     return (
-      <div className="min-h-screen bg-[#120F0D] flex items-center justify-center p-6">
+      <div className="min-h-screen bg-[#09090b] flex items-center justify-center p-6">
         <div className="h-10 w-10 animate-spin rounded-full border-3 border-[#D96B27] border-t-transparent" />
       </div>
     );
@@ -132,12 +132,12 @@ function HubClotureContenu() {
   const nomClient = chantier.clients?.societe || chantier.clients?.nom || "Client";
 
   return (
-    <div className="min-h-screen bg-[#120F0D] text-[#F5EFEA] p-4 sm:p-6">
+    <div className="min-h-screen bg-[#09090b] text-[#F5EFEA] p-4 sm:p-6">
       <div className="mx-auto max-w-7xl space-y-6">
         {/* Fil d'Ariane + En-tête blanc */}
-        <section className="rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511] p-5 sm:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.04)]">
+        <section className="rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b] p-5 sm:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.04)]">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-            <div className="flex items-center gap-2 text-xs text-[#8E7F74]">
+            <div className="flex items-center gap-2 text-xs text-[#a1a1aa]">
               <Link
                 href="/terrain/cloture"
                 className="inline-flex items-center gap-1 font-bold text-[#D96B27] hover:underline"
@@ -162,7 +162,7 @@ function HubClotureContenu() {
               <button
                 type="button"
                 onClick={() => selectionnerModule(null)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#120F0D] hover:bg-[#221B17] px-3 py-1.5 text-xs font-bold text-[#F5EFEA]"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#3f3f46] bg-[#27272a] hover:bg-[#27272a] px-3 py-1.5 text-xs font-bold text-[#F5EFEA]"
               >
                 <ArrowLeft className="h-3.5 w-3.5 text-[#D96B27]" /> Retour aux 8 modules
               </button>
@@ -178,18 +178,18 @@ function HubClotureContenu() {
                 <h1 className="text-xl sm:text-2xl font-extrabold text-[#F5EFEA]">
                   {chantier.nom || "Chantier Clôture"}
                 </h1>
-                <div className="mt-1 flex flex-wrap items-center gap-3 text-xs text-[#B8A99E]">
+                <div className="mt-1 flex flex-wrap items-center gap-3 text-xs text-[#a1a1aa]">
                   <span className="inline-flex items-center gap-1 font-semibold text-[#F5EFEA]">
                     <User className="h-3.5 w-3.5 text-[#D96B27]" /> {nomClient}
                   </span>
                   {chantier.adresse_chantier && (
                     <span className="inline-flex items-center gap-1">
-                      <MapPin className="h-3.5 w-3.5 text-[#8E7F74]" /> {chantier.adresse_chantier}
+                      <MapPin className="h-3.5 w-3.5 text-[#a1a1aa]" /> {chantier.adresse_chantier}
                     </span>
                   )}
                   {chantier.date_debut && (
                     <span className="inline-flex items-center gap-1">
-                      <Calendar className="h-3.5 w-3.5 text-[#8E7F74]" />
+                      <Calendar className="h-3.5 w-3.5 text-[#a1a1aa]" />
                       {new Date(chantier.date_debut).toLocaleDateString("fr-FR")}
                     </span>
                   )}
@@ -207,14 +207,14 @@ function HubClotureContenu() {
                   setCopiedCode(true);
                   setTimeout(() => setCopiedCode(false), 2500);
                 }}
-                className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-[#120F0D] px-3.5 py-2 text-xs font-bold text-[#F5EFEA]"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#3f3f46] bg-[#27272a] px-3.5 py-2 text-xs font-bold text-[#F5EFEA]"
               >
                 <KeyRound className="h-3.5 w-3.5 text-[#D96B27]" />
                 <span className="font-mono">{chantier.code_acces}</span>
                 {copiedCode ? (
                   <Check className="h-3.5 w-3.5 text-emerald-600" />
                 ) : (
-                  <Copy className="h-3.5 w-3.5 text-[#8E7F74]" />
+                  <Copy className="h-3.5 w-3.5 text-[#a1a1aa]" />
                 )}
               </button>
             )}
@@ -292,7 +292,7 @@ export default function HubChantierCloturePage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#120F0D] flex items-center justify-center p-6">
+        <div className="min-h-screen bg-[#09090b] flex items-center justify-center p-6">
           <div className="h-10 w-10 animate-spin rounded-full border-3 border-[#D96B27] border-t-transparent" />
         </div>
       }

@@ -239,7 +239,7 @@ export default function RetenueGarantieChantier({
 
   if (loading) {
     return (
-      <div className={`rounded-2xl border border-white/10 bg-[#120F0D] p-8 text-center text-xs text-[#8E7F74] ${className}`}>
+      <div className={`rounded-2xl border border-[#3f3f46] bg-[#27272a] p-8 text-center text-xs text-[#a1a1aa] ${className}`}>
         <Loader2 className="mx-auto h-5 w-5 animate-spin text-[#D96B27] mb-2" />
         Chargement du compte de retenue de garantie…
       </div>
@@ -255,7 +255,7 @@ export default function RetenueGarantieChantier({
         <p className="text-rose-700">{error}</p>
         <button
           onClick={chargerCompte}
-          className="mt-3 rounded-xl border border-rose-300 bg-[#1B1511] px-3 py-1 text-2xs font-semibold text-rose-800 hover:bg-rose-100 transition"
+          className="mt-3 rounded-xl border border-rose-300 bg-[#18181b] px-3 py-1 text-2xs font-semibold text-rose-800 hover:bg-rose-100 transition"
         >
           Réessayer
         </button>
@@ -277,7 +277,7 @@ export default function RetenueGarantieChantier({
   return (
     <div className={`space-y-5 ${className}`}>
       {/* En-tête & Statut */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#27272a] pb-4">
         <div className="flex items-center gap-3">
           <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#D96B27]/20 bg-[#D96B27]/10 text-[#D96B27]">
             <ShieldCheck className="h-5 w-5" />
@@ -289,7 +289,7 @@ export default function RetenueGarantieChantier({
                 {statutInfo.label}
               </span>
             </h2>
-            <p className="text-xs text-[#8E7F74] mt-0.5 font-normal">
+            <p className="text-xs text-[#a1a1aa] mt-0.5 font-normal">
               Garantie légale Loi n° 71-584 du 16 juillet 1971 {chantierNom ? `— ${chantierNom}` : ""}
             </p>
           </div>
@@ -308,18 +308,18 @@ export default function RetenueGarantieChantier({
 
       {/* Cartes financières de synthèse */}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <div className="rounded-2xl border border-white/10 bg-[#120F0D] p-4 shadow-sm">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-[#8E7F74]">Cumul Retenu (TTC)</p>
+        <div className="rounded-2xl border border-[#3f3f46] bg-[#27272a] p-4 shadow-sm">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-[#a1a1aa]">Cumul Retenu (TTC)</p>
           <p className="text-xl sm:text-2xl font-black text-[#F5EFEA] font-mono mt-1">{fmtEuro(montantRetenu)}</p>
-          <p className="text-xs text-[#8E7F74] mt-1">
+          <p className="text-xs text-[#a1a1aa] mt-1">
             Assiette HT : {fmtEuro(compte?.montant_retenu_cumule_ht ?? 0)}
           </p>
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-[#120F0D] p-4 shadow-sm">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-[#8E7F74]">Cumul Restitué (TTC)</p>
+        <div className="rounded-2xl border border-[#3f3f46] bg-[#27272a] p-4 shadow-sm">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-[#a1a1aa]">Cumul Restitué (TTC)</p>
           <p className="text-xl sm:text-2xl font-black text-emerald-600 font-mono mt-1">{fmtEuro(montantLibere)}</p>
-          <p className="text-xs text-[#8E7F74] mt-1">
+          <p className="text-xs text-[#a1a1aa] mt-1">
             {liberations.length} versement(s) libéré(s)
           </p>
         </div>
@@ -332,7 +332,7 @@ export default function RetenueGarantieChantier({
           }`}
         >
           <div className="flex items-center justify-between">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[#8E7F74]">Solde Restant à Libérer</p>
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[#a1a1aa]">Solde Restant à Libérer</p>
             {montantRestant > 0 ? (
               <Lock className="h-4 w-4 text-[#D96B27]" />
             ) : (
@@ -346,7 +346,7 @@ export default function RetenueGarantieChantier({
           >
             {fmtEuro(montantRestant)}
           </p>
-          <p className={`text-xs mt-1 ${montantRestant === 0 ? "text-emerald-300 font-medium" : "text-[#8E7F74]"}`}>
+          <p className={`text-xs mt-1 ${montantRestant === 0 ? "text-emerald-300 font-medium" : "text-[#a1a1aa]"}`}>
             {montantRestant === 0 ? "Totalement restitué au titulaire" : "Détenu sous séquestre"}
           </p>
         </div>
@@ -360,7 +360,7 @@ export default function RetenueGarantieChantier({
               ? "border-emerald-200 bg-emerald-500/15 text-emerald-900"
               : pvEnReserves.length > 0
               ? "border-amber-200 bg-amber-500/15 text-amber-900"
-              : "border-white/10 bg-[#120F0D] text-[#F5EFEA]"
+              : "border-[#3f3f46] bg-[#27272a] text-[#F5EFEA]"
           }`}
         >
           <div className="flex items-start gap-2.5">
@@ -369,7 +369,7 @@ export default function RetenueGarantieChantier({
             ) : pvEnReserves.length > 0 ? (
               <AlertTriangle className="h-4 w-4 shrink-0 text-amber-600 mt-0.5" />
             ) : (
-              <Info className="h-4 w-4 shrink-0 text-[#8E7F74] mt-0.5" />
+              <Info className="h-4 w-4 shrink-0 text-[#a1a1aa] mt-0.5" />
             )}
             <div>
               <p className="font-bold">
@@ -385,7 +385,7 @@ export default function RetenueGarantieChantier({
                     ? "text-emerald-300"
                     : pvEnReserves.length > 0
                     ? "text-amber-300"
-                    : "text-[#8E7F74]"
+                    : "text-[#a1a1aa]"
                 }`}
               >
                 {peutLiberer
@@ -401,20 +401,20 @@ export default function RetenueGarantieChantier({
 
       {/* Factures ayant constitué la retenue */}
       {factures.length > 0 && (
-        <div className="rounded-2xl border border-white/10 bg-[#120F0D] p-4 space-y-3">
+        <div className="rounded-2xl border border-[#3f3f46] bg-[#27272a] p-4 space-y-3">
           <div className="flex items-center gap-2 text-xs font-bold text-[#F5EFEA]">
             <FileText className="h-3.5 w-3.5 text-[#D96B27]" />
             Factures actives avec retenue de garantie
           </div>
-          <div className="divide-y divide-white/10 text-xs">
+          <div className="divide-y divide-[#27272a] text-xs">
             {factures.map((fac) => (
               <div key={fac.id} className="py-2.5 flex items-center justify-between gap-3">
                 <div>
                   <span className="font-mono font-bold text-[#F5EFEA]">{fac.numero}</span>
-                  <span className="text-2xs text-[#8E7F74] ml-2">
+                  <span className="text-2xs text-[#a1a1aa] ml-2">
                     {fac.date_emission ? new Date(fac.date_emission).toLocaleDateString("fr-FR") : "—"}
                   </span>
-                  <span className="ml-2 rounded bg-[#1B1511] px-1.5 py-0.5 text-3xs font-semibold text-[#8E7F74] border border-white/10">
+                  <span className="ml-2 rounded bg-[#18181b] px-1.5 py-0.5 text-3xs font-semibold text-[#a1a1aa] border border-[#27272a]">
                     TVA {fac.tva_pct} %
                   </span>
                 </div>
@@ -422,7 +422,7 @@ export default function RetenueGarantieChantier({
                   <div className="text-2xs text-[#D96B27] font-mono font-semibold">
                     Retenue {fac.retenue_garantie_pct} % : -{fmtEuro(fac.montant_retenue_ttc)}
                   </div>
-                  <div className="text-3xs text-[#8E7F74]">
+                  <div className="text-3xs text-[#a1a1aa]">
                     Net payé : <span className="text-[#F5EFEA] font-semibold">{fmtEuro(fac.net_a_payer_ttc)}</span>
                   </div>
                 </div>
@@ -434,12 +434,12 @@ export default function RetenueGarantieChantier({
 
       {/* Historique des libérations */}
       {liberations.length > 0 && (
-        <div className="rounded-2xl border border-white/10 bg-[#120F0D] p-4 space-y-3">
+        <div className="rounded-2xl border border-[#3f3f46] bg-[#27272a] p-4 space-y-3">
           <div className="flex items-center gap-2 text-xs font-bold text-[#F5EFEA]">
             <History className="h-3.5 w-3.5 text-emerald-600" />
             Historique des libérations de retenue
           </div>
-          <div className="divide-y divide-white/10 text-xs">
+          <div className="divide-y divide-[#27272a] text-xs">
             {liberations.map((lib) => {
               const motifObj = MOTIFS_LIBERATION.find((m) => m.id === lib.motif);
               return (
@@ -448,12 +448,12 @@ export default function RetenueGarantieChantier({
                     <p className="font-semibold text-[#F5EFEA]">
                       {motifObj?.label || lib.motif}
                     </p>
-                    <p className="text-3xs text-[#8E7F74] mt-0.5">
+                    <p className="text-3xs text-[#a1a1aa] mt-0.5">
                       Libéré le {new Date(lib.date_liberation).toLocaleDateString("fr-FR")}
                       {lib.document_ref && ` · Réf: ${lib.document_ref}`}
                     </p>
                     {lib.observations && (
-                      <p className="text-3xs text-[#8E7F74] italic mt-0.5">
+                      <p className="text-3xs text-[#a1a1aa] italic mt-0.5">
                         « {lib.observations} »
                       </p>
                     )}
@@ -477,9 +477,9 @@ export default function RetenueGarantieChantier({
           <form
             onSubmit={executerLiberation}
             onClick={(e) => e.stopPropagation()}
-            className="bg-[#1B1511] w-full max-w-lg rounded-2xl border border-white/10 shadow-2xl p-5 sm:p-6 space-y-4 animate-in fade-in"
+            className="bg-[#18181b] w-full max-w-lg rounded-2xl border border-[#27272a] shadow-2xl p-5 sm:p-6 space-y-4 animate-in fade-in"
           >
-            <div className="flex items-center justify-between border-b border-white/10 pb-3">
+            <div className="flex items-center justify-between border-b border-[#27272a] pb-3">
               <h3 className="text-sm font-bold text-[#F5EFEA] flex items-center gap-2">
                 <Unlock className="h-4 w-4 text-[#D96B27]" />
                 Libérer la Retenue de Garantie
@@ -487,7 +487,7 @@ export default function RetenueGarantieChantier({
               <button
                 type="button"
                 onClick={() => setModalLiberation(false)}
-                className="text-[#8E7F74] hover:text-[#F5EFEA] text-base leading-none p-1"
+                className="text-[#a1a1aa] hover:text-[#F5EFEA] text-base leading-none p-1"
               >
                 ✕
               </button>
@@ -525,10 +525,10 @@ export default function RetenueGarantieChantier({
                 value={montantALiberer}
                 onChange={(e) => setMontantALiberer(e.target.value)}
                 placeholder="Ex: 600.00"
-                className="w-full rounded-xl border border-white/10 bg-[#120F0D] px-3 py-2 text-xs text-[#F5EFEA] focus:border-[#D96B27] focus:bg-[#1E1916] focus:outline-none font-mono"
+                className="w-full rounded-xl border border-[#3f3f46] bg-[#27272a] px-3 py-2 text-xs text-[#F5EFEA] focus:border-[#D96B27] focus:bg-[#18181b] focus:outline-none font-mono"
                 required
               />
-              <p className="text-3xs text-[#8E7F74]">
+              <p className="text-3xs text-[#a1a1aa]">
                 Solde maximum disponible : {fmtEuro(montantRestant)}
               </p>
             </div>
@@ -539,7 +539,7 @@ export default function RetenueGarantieChantier({
               <select
                 value={motifSelectionne}
                 onChange={(e) => setMotifSelectionne(e.target.value as MotifLiberationRetenue)}
-                className="w-full rounded-xl border border-white/10 bg-[#120F0D] px-3 py-2 text-xs text-[#F5EFEA] focus:border-[#D96B27] focus:bg-[#1E1916] focus:outline-none"
+                className="w-full rounded-xl border border-[#3f3f46] bg-[#27272a] px-3 py-2 text-xs text-[#F5EFEA] focus:border-[#D96B27] focus:bg-[#18181b] focus:outline-none"
               >
                 {MOTIFS_LIBERATION.map((m) => (
                   <option key={m.id} value={m.id}>
@@ -557,7 +557,7 @@ export default function RetenueGarantieChantier({
                   <select
                     value={pvChoisiId}
                     onChange={(e) => setPvChoisiId(e.target.value)}
-                    className="w-full rounded-xl border border-white/10 bg-[#120F0D] px-3 py-2 text-xs text-[#F5EFEA] focus:border-[#D96B27] focus:bg-[#1E1916] focus:outline-none"
+                    className="w-full rounded-xl border border-[#3f3f46] bg-[#27272a] px-3 py-2 text-xs text-[#F5EFEA] focus:border-[#D96B27] focus:bg-[#18181b] focus:outline-none"
                     required
                   >
                     <option value="">-- Sélectionner un PV purgé --</option>
@@ -584,7 +584,7 @@ export default function RetenueGarantieChantier({
                   value={documentRef}
                   onChange={(e) => setDocumentRef(e.target.value)}
                   placeholder="Ex: VIR-2026-442"
-                  className="w-full rounded-xl border border-white/10 bg-[#120F0D] px-3 py-1.5 text-xs text-[#F5EFEA] focus:border-[#D96B27] focus:bg-[#1E1916] focus:outline-none"
+                  className="w-full rounded-xl border border-[#3f3f46] bg-[#27272a] px-3 py-1.5 text-xs text-[#F5EFEA] focus:border-[#D96B27] focus:bg-[#18181b] focus:outline-none"
                 />
               </div>
               <div className="space-y-1">
@@ -594,17 +594,17 @@ export default function RetenueGarantieChantier({
                   value={observations}
                   onChange={(e) => setObservations(e.target.value)}
                   placeholder="Note interne..."
-                  className="w-full rounded-xl border border-white/10 bg-[#120F0D] px-3 py-1.5 text-xs text-[#F5EFEA] focus:border-[#D96B27] focus:bg-[#1E1916] focus:outline-none"
+                  className="w-full rounded-xl border border-[#3f3f46] bg-[#27272a] px-3 py-1.5 text-xs text-[#F5EFEA] focus:border-[#D96B27] focus:bg-[#18181b] focus:outline-none"
                 />
               </div>
             </div>
 
             {/* Actions */}
-            <div className="flex justify-end gap-2.5 pt-3 border-t border-white/10">
+            <div className="flex justify-end gap-2.5 pt-3 border-t border-[#27272a]">
               <button
                 type="button"
                 onClick={() => setModalLiberation(false)}
-                className="rounded-xl border border-white/10 bg-[#1B1511] px-3.5 py-1.5 text-xs font-semibold text-[#F5EFEA] hover:bg-[#120F0D] transition"
+                className="rounded-xl border border-[#3f3f46] bg-[#18181b] px-3.5 py-1.5 text-xs font-semibold text-[#F5EFEA] hover:bg-[#27272a] transition"
               >
                 Annuler
               </button>

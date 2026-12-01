@@ -90,7 +90,7 @@ export default function SidebarDesktop() {
       id="bna-desktop-sidebar"
       role="navigation"
       aria-label="Navigation principale ordinateur"
-      className={`hidden lg:flex flex-col shrink-0 border-r border-[#D96B27]/20 bg-gradient-to-b from-[#161311] via-[#1B1511] to-[#231811] text-gray-300 select-none print:hidden transition-[width] duration-300 ease-in-out sticky top-0 z-30 h-screen min-h-0 ${
+      className={`hidden lg:flex flex-col shrink-0 border-r border-[#D96B27]/20 bg-gradient-to-b from-[#09090b] via-[#18181b] to-[#18181b] text-gray-300 select-none print:hidden transition-[width] duration-300 ease-in-out sticky top-0 z-30 h-screen min-h-0 ${
         isCollapsed ? "w-[72px]" : "w-[260px]"
       } ${isCollapsed ? "" : "overflow-hidden"}`}
     >
@@ -108,10 +108,10 @@ export default function SidebarDesktop() {
       </Suspense>
       {/* ── EN-TÊTE SIDEBAR : LOGO & BOUTON RÉDUCTION ───────────────────── */}
       {collapsedEffectif ? (
-        <div className="shrink-0 py-2.5 px-2 flex flex-col items-center gap-2 border-b border-white/[0.06]">
+        <div className="shrink-0 py-2.5 px-2 flex flex-col items-center gap-2 border-b border-[#27272a]">
           <Link
             href="/"
-            className="w-10 h-10 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center shrink-0 overflow-hidden group hover:border-[#D96B27]/50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B85B2B]"
+            className="w-10 h-10 rounded-xl bg-white/[0.05] border border-[#27272a] flex items-center justify-center shrink-0 overflow-hidden group hover:border-[#D96B27]/50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B85B2B]"
             title="BNA Bardage — Accueil"
           >
             <Image
@@ -134,7 +134,7 @@ export default function SidebarDesktop() {
           </button>
         </div>
       ) : (
-        <div className="shrink-0 h-16 flex items-center justify-between gap-2 pl-4 pr-3 border-b border-white/[0.06]">
+        <div className="shrink-0 h-16 flex items-center justify-between gap-2 pl-4 pr-3 border-b border-[#27272a]">
           <Link
             href="/"
             className="flex items-center min-w-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B85B2B] rounded-xl p-1"
@@ -202,7 +202,7 @@ export default function SidebarDesktop() {
                 {collapsedEffectif && (
                   <div
                     role="tooltip"
-                    className="absolute left-full top-1/2 -translate-y-1/2 ml-2 px-2.5 py-1 bg-[#222222] border border-white/10 text-white text-xs rounded-lg shadow-xl pointer-events-none opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity z-50 whitespace-nowrap"
+                    className="absolute left-full top-1/2 -translate-y-1/2 ml-2 px-2.5 py-1 bg-[#222222] border border-[#27272a] text-white text-xs rounded-lg shadow-xl pointer-events-none opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity z-50 whitespace-nowrap"
                   >
                     {item.label}
                   </div>
@@ -296,7 +296,7 @@ export default function SidebarDesktop() {
                 <div
                   role="menu"
                   aria-label={item.label}
-                  className="absolute left-full top-0 ml-2 w-52 bg-[#1E1E1E] border border-white/10 rounded-xl p-2 shadow-2xl pointer-events-none group-hover:pointer-events-auto group-focus-within:pointer-events-auto opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity z-50"
+                  className="absolute left-full top-0 ml-2 w-52 bg-[#18181b] border border-[#27272a] rounded-xl p-2 shadow-2xl pointer-events-none group-hover:pointer-events-auto group-focus-within:pointer-events-auto opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity z-50"
                 >
                   <div className="px-2.5 py-1.5 text-2xs font-bold text-[#D96B27] uppercase tracking-wider border-b border-white/[0.08] mb-1">
                     {item.label}
@@ -330,7 +330,7 @@ export default function SidebarDesktop() {
       </nav>
 
       {/* ── PIED DE NAVIGATION : PARAMÈTRES & DÉCONNEXION ───────────────── */}
-      <div className="relative z-10 shrink-0 mt-auto p-2 border-t border-white/10 space-y-1 bg-[#16120F]/95">
+      <div className="relative z-10 shrink-0 mt-auto p-2 border-t border-[#27272a] space-y-1 bg-[#18181b]/95">
         {/* Paramètres */}
         <div className="relative group">
           <Link
@@ -350,7 +350,7 @@ export default function SidebarDesktop() {
           {collapsedEffectif && (
             <div
               role="tooltip"
-              className="absolute left-full top-1/2 -translate-y-1/2 ml-2 px-2.5 py-1 bg-[#222222] border border-white/10 text-white text-xs rounded-lg shadow-xl pointer-events-none opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity z-50 whitespace-nowrap"
+              className="absolute left-full top-1/2 -translate-y-1/2 ml-2 px-2.5 py-1 bg-[#222222] border border-[#27272a] text-white text-xs rounded-lg shadow-xl pointer-events-none opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity z-50 whitespace-nowrap"
             >
               Paramètres
             </div>
@@ -373,7 +373,7 @@ export default function SidebarDesktop() {
           {collapsedEffectif && (
             <div
               role="tooltip"
-              className="absolute left-full top-1/2 -translate-y-1/2 ml-2 px-2.5 py-1 bg-[#222222] border border-white/10 text-red-400 text-xs rounded-lg shadow-xl pointer-events-none opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity z-50 whitespace-nowrap"
+              className="absolute left-full top-1/2 -translate-y-1/2 ml-2 px-2.5 py-1 bg-[#222222] border border-[#27272a] text-red-400 text-xs rounded-lg shadow-xl pointer-events-none opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity z-50 whitespace-nowrap"
             >
               Déconnexion
             </div>

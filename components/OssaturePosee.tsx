@@ -302,14 +302,14 @@ export default function OssaturePosee({
 
   if (chargement) {
     return (
-      <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
+      <div className="rounded-xl border border-[#27272a] bg-white/[0.03] p-4">
         <p className="text-xs text-gray-400">Chargement de l&apos;avancement…</p>
       </div>
     );
   }
 
   return (
-    <div className="space-y-3 rounded-xl border border-white/10 bg-white/[0.03] p-3 sm:p-4">
+    <div className="space-y-3 rounded-xl border border-[#27272a] bg-white/[0.03] p-3 sm:p-4">
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <h4 className="text-sm font-bold text-white">🧱 Ossature posée ?</h4>
@@ -321,7 +321,7 @@ export default function OssaturePosee({
         <span
           className={`shrink-0 rounded-full border px-2 py-0.5 text-2xs font-semibold ${
             etat.statut === "attente"
-              ? "border-white/15 text-gray-400"
+              ? "border-[#3f3f46] text-gray-400"
               : etat.statut === "reprise"
               ? "border-sky-500/40 text-sky-300"
               : "border-emerald-500/40 text-emerald-300"
@@ -337,7 +337,7 @@ export default function OssaturePosee({
 
       {/* ── État du jour ───────────────────────────────────────────────── */}
       {evenements.length > 0 && (
-        <div className="rounded-lg border border-white/10 bg-transparent p-3">
+        <div className="rounded-lg border border-[#27272a] bg-transparent p-3">
           <p className="text-2xs uppercase tracking-wide text-gray-500">
             Journée du {jour}
           </p>
@@ -359,7 +359,7 @@ export default function OssaturePosee({
             className={`min-h-11 rounded-lg border p-3 text-left transition-colors ${
               choix === c.id
                 ? "border-white/40 bg-white/[0.06]"
-                : "border-white/10 bg-transparent hover:border-white/25"
+                : "border-[#27272a] bg-transparent hover:border-white/25"
             }`}
           >
             <p className="text-xs font-semibold text-white">{c.titre}</p>
@@ -389,7 +389,7 @@ export default function OssaturePosee({
                   className={`min-h-11 rounded-lg border px-2 text-2xs font-medium transition-colors ${
                     facade === f.id
                       ? "border-white/40 bg-white/[0.06] text-white"
-                      : "border-white/10 bg-transparent text-gray-400 hover:border-white/25"
+                      : "border-[#27272a] bg-transparent text-gray-400 hover:border-white/25"
                   }`}
                 >
                   {f.label}
@@ -420,7 +420,7 @@ export default function OssaturePosee({
                     className={`min-h-11 rounded-lg border px-2 text-2xs font-medium transition-colors ${
                       facadeInitiale === f.id
                         ? "border-white/40 bg-white/[0.06] text-white"
-                        : "border-white/10 bg-transparent text-gray-400 hover:border-white/25"
+                        : "border-[#27272a] bg-transparent text-gray-400 hover:border-white/25"
                     }`}
                   >
                     {f.label}
@@ -452,7 +452,7 @@ export default function OssaturePosee({
                   ? "Ex. : rafales dans l'après-midi, accès échafaudage mouillé…"
                   : "Ex. : façade très exposée à la pluie, prévision défavorable…"
               }
-              className="mt-1.5 w-full rounded-lg border border-white/10 bg-transparent p-2 text-xs text-white placeholder:text-[#B8A99E] focus:border-white/30 focus:outline-none"
+              className="mt-1.5 w-full rounded-lg border border-[#27272a] bg-transparent p-2 text-xs text-white placeholder:text-[#a1a1aa] focus:border-white/30 focus:outline-none"
             />
           </div>
 
@@ -484,7 +484,7 @@ export default function OssaturePosee({
                 onChange={(e) => setRepriseNote(e.target.value)}
                 rows={2}
                 placeholder="Décrivez la reprise (ce qui a été fait, quand)…"
-                className="w-full rounded-lg border border-white/10 bg-transparent p-2 text-xs text-white placeholder:text-[#B8A99E] focus:border-white/30 focus:outline-none"
+                className="w-full rounded-lg border border-[#27272a] bg-transparent p-2 text-xs text-white placeholder:text-[#a1a1aa] focus:border-white/30 focus:outline-none"
               />
               <div className="flex gap-2">
                 <button
@@ -501,7 +501,7 @@ export default function OssaturePosee({
                     setRepriseOuverte(false);
                     setRepriseNote("");
                   }}
-                  className="min-h-11 rounded-lg border border-white/10 px-3 text-xs text-gray-400"
+                  className="min-h-11 rounded-lg border border-[#27272a] px-3 text-xs text-gray-400"
                 >
                   Annuler
                 </button>
@@ -511,7 +511,7 @@ export default function OssaturePosee({
             <button
               type="button"
               onClick={() => setRepriseOuverte(true)}
-              className="mt-2 min-h-11 rounded-lg border border-white/15 px-3 text-xs font-medium text-gray-300 hover:border-white/30"
+              className="mt-2 min-h-11 rounded-lg border border-[#3f3f46] px-3 text-xs font-medium text-gray-300 hover:border-white/30"
             >
               + Documenter la reprise
             </button>

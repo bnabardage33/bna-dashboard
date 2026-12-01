@@ -433,14 +433,14 @@ export default function ClientPortalPrototype({ params }: { params: Promise<{ co
               ? 'bg-emerald-500/10 border-emerald-500/30'
               : catChecked > 0
                 ? 'bg-[#D96B27]/10 border-[#D96B27]/30'
-                : 'bg-[#120F0D] border-white/10'
+                : 'bg-[#27272a] border-[#3f3f46]'
           }`}
         >
           <Icon className={colorClass} size={20} />
           <span className="text-[11px] font-bold text-[#F5EFEA] leading-tight">
             {cat.label}
             <br />
-            <span className="text-[10px] font-medium text-[#B8A99E]">{status}</span>
+            <span className="text-[10px] font-medium text-[#a1a1aa]">{status}</span>
           </span>
         </div>
       );
@@ -449,18 +449,18 @@ export default function ClientPortalPrototype({ params }: { params: Promise<{ co
 
   if (isPageLoading) {
     return (
-      <div className="min-h-screen bg-[#120F0D] flex items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-white/15 border-t-[#D96B27]" />
+      <div className="min-h-screen bg-[#09090b] flex items-center justify-center">
+        <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#3f3f46] border-t-[#D96B27]" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#120F0D] text-[#F5EFEA] pb-[120px] lg:pb-12 font-sans relative">
+    <div className="min-h-screen bg-[#09090b] text-[#F5EFEA] pb-[120px] lg:pb-12 font-sans relative">
       <main className="px-4 sm:px-6 lg:px-8 pt-3 lg:pt-6 max-w-6xl mx-auto space-y-5 lg:space-y-6 relative z-10">
 
         {/* CARTE TITRE */}
-        <section className="relative overflow-hidden bg-[#1B1511] border border-white/10 rounded-2xl p-5 sm:p-6 shadow-xs">
+        <section className="relative overflow-hidden bg-[#18181b] border border-[#27272a] rounded-2xl p-5 sm:p-6 shadow-xs">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#D96B27] to-transparent"
@@ -473,7 +473,7 @@ export default function ClientPortalPrototype({ params }: { params: Promise<{ co
               <h1 className="font-bold text-xl sm:text-2xl lg:text-3xl text-[#F5EFEA] mb-1 leading-tight">
                 {chantierData?.nom || "Suivi de votre chantier"}
               </h1>
-              <p className="text-xs sm:text-sm text-[#B8A99E] font-medium">
+              <p className="text-xs sm:text-sm text-[#a1a1aa] font-medium">
                 {chantierData?.adresse_chantier || "Adresse du chantier"}
                 {chantierData?.id ? ` • Dossier #${chantierData.id.substring(0, 6).toUpperCase()}` : ""}
               </p>
@@ -494,7 +494,7 @@ export default function ClientPortalPrototype({ params }: { params: Promise<{ co
                   if (isChatOpen) closeChat();
                   else { setIsChatOpen(true); nouvelleSession(); }
                 }}
-                className="bg-[#120F0D] hover:bg-[#221B17] border border-white/15 hover:border-[#D96B27]/50 text-[#F5EFEA] rounded-xl px-5 py-3 font-bold text-sm flex items-center gap-2 transition cursor-pointer"
+                className="bg-[#27272a] hover:bg-[#27272a] border border-[#3f3f46] hover:border-[#D96B27]/50 text-[#F5EFEA] rounded-xl px-5 py-3 font-bold text-sm flex items-center gap-2 transition cursor-pointer"
               >
                 <span className="text-[#D96B27]">✦</span> Assistant IA
               </button>
@@ -506,7 +506,7 @@ export default function ClientPortalPrototype({ params }: { params: Promise<{ co
           <div className="lg:col-span-7 space-y-5 lg:space-y-6">
 
         {/* CARTE PROGRESSION */}
-        <section className="bg-[#1B1511] border border-white/10 rounded-2xl p-5 shadow-xs">
+        <section className="bg-[#18181b] border border-[#27272a] rounded-2xl p-5 shadow-xs">
           <div className="flex justify-between items-center mb-4">
             <h2 className="font-bold text-[#F5EFEA]">Progression du chantier</h2>
             <span className="bg-[#D96B27] text-white text-xs sm:text-sm font-bold px-3 py-1 rounded-full shadow-xs">
@@ -514,14 +514,14 @@ export default function ClientPortalPrototype({ params }: { params: Promise<{ co
             </span>
           </div>
 
-          <div className="w-full bg-[#120F0D] border border-white/10 h-3 rounded-full mb-2 overflow-hidden">
+          <div className="w-full bg-[#27272a] border border-[#3f3f46] h-3 rounded-full mb-2 overflow-hidden">
             <div
               className="bg-gradient-to-r from-[#D96B27] to-[#E07A38] h-full rounded-full transition-all duration-1000"
               style={{ width: `${avancementDynamique}%` }}
             />
           </div>
 
-          <p className="text-xs text-[#B8A99E] mb-5">
+          <p className="text-xs text-[#a1a1aa] mb-5">
             {avancementDynamique}% terminé • Estimation fin : {calculateEstimatedEndDate()}
           </p>
 
@@ -531,13 +531,13 @@ export default function ClientPortalPrototype({ params }: { params: Promise<{ co
         </section>
 
         {/* DOCUMENTS CARD (Détails du chantier) */}
-        <section className="bg-[#1B1511] border border-white/10 rounded-2xl p-5 shadow-xs">
+        <section className="bg-[#18181b] border border-[#27272a] rounded-2xl p-5 shadow-xs">
           <h3 className="font-bold mb-4 text-[#F5EFEA] flex items-center gap-2">
             <FileText size={16} className="text-[#D96B27]" /> Documents &amp; Devis
           </h3>
           <div className="space-y-3">
             {devisData.length === 0 && facturesData.length === 0 ? (
-              <p className="text-sm text-[#8E7F74] italic text-center py-4">Aucun document à signer pour l&apos;instant.</p>
+              <p className="text-sm text-[#a1a1aa] italic text-center py-4">Aucun document à signer pour l&apos;instant.</p>
             ) : (
               <>
                 {devisData.map((devis) => {
@@ -548,7 +548,7 @@ export default function ClientPortalPrototype({ params }: { params: Promise<{ co
                     <div key={`devis-wrapper-${devis.id}`} className="flex flex-col gap-2">
                     <div
                       onClick={() => { setActiveDoc({ ...devis, kind: 'devis' }); setIsDevisOpen(true); }}
-                      className="p-4 flex items-center justify-between gap-3 group cursor-pointer border border-white/10 hover:border-[#D96B27]/40 rounded-xl bg-[#120F0D] transition-colors"
+                      className="p-4 flex items-center justify-between gap-3 group cursor-pointer border border-[#3f3f46] hover:border-[#D96B27]/40 rounded-xl bg-[#27272a] transition-colors"
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <div className={`p-2 rounded-lg border shrink-0 ${estSigne ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-300' : 'bg-[#D96B27]/15 border-[#D96B27]/30 text-[#D96B27]'}`}>
@@ -561,11 +561,11 @@ export default function ClientPortalPrototype({ params }: { params: Promise<{ co
                           ) : (
                             <p className="text-xs font-semibold text-[#D96B27]">Action requise : En attente de signature</p>
                           )}
-                          <p className="text-xs text-[#8E7F74] mt-0.5">Total TTC : {totalTTC.toFixed(2)} €</p>
+                          <p className="text-xs text-[#a1a1aa] mt-0.5">Total TTC : {totalTTC.toFixed(2)} €</p>
                         </div>
                       </div>
                       {estSigne ? (
-                        <button className="text-[#B8A99E] group-hover:text-[#F5EFEA] text-xs font-bold px-3 py-1.5 transition shrink-0">Consulter</button>
+                        <button className="text-[#a1a1aa] group-hover:text-[#F5EFEA] text-xs font-bold px-3 py-1.5 transition shrink-0">Consulter</button>
                       ) : (
                         <button
                           type="button"
@@ -586,7 +586,7 @@ export default function ClientPortalPrototype({ params }: { params: Promise<{ co
                           <span className="text-cyan-300 font-bold text-sm">💡 Simulation de vos aides d&apos;État (MaPrimeRénov&apos; + CEE)</span>
                         </div>
                         <div className="space-y-1.5 text-sm">
-                          <div className="flex justify-between text-[#B8A99E]">
+                          <div className="flex justify-between text-[#a1a1aa]">
                             <span>Montant global des travaux (TTC)</span>
                             <span className="font-mono">{totalTTC.toFixed(2)} €</span>
                           </div>
@@ -608,7 +608,7 @@ export default function ClientPortalPrototype({ params }: { params: Promise<{ co
                             <span className="font-mono text-cyan-200">{devis.simulation_aides.resteACharge.toFixed(2)} €</span>
                           </div>
                         </div>
-                        <p className="text-[10px] text-[#8E7F74] mt-3 italic leading-tight">
+                        <p className="text-[10px] text-[#a1a1aa] mt-3 italic leading-tight">
                           Ce reste à charge peut être financé par un Éco-Prêt à Taux Zéro (Éco-PTZ). Rapprochez-vous de votre conseiller BNA.
                         </p>
                       </div>
@@ -625,7 +625,7 @@ export default function ClientPortalPrototype({ params }: { params: Promise<{ co
                     <div
                       key={`facture-${facture.id}`}
                       onClick={() => { setActiveDoc({ ...facture, kind: 'facture' }); setIsDevisOpen(true); }}
-                      className="p-4 flex items-center justify-between gap-3 group cursor-pointer border border-white/10 hover:border-[#D96B27]/40 rounded-xl bg-[#120F0D] transition-colors"
+                      className="p-4 flex items-center justify-between gap-3 group cursor-pointer border border-[#3f3f46] hover:border-[#D96B27]/40 rounded-xl bg-[#27272a] transition-colors"
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <div className={`p-2 rounded-lg border shrink-0 ${estPayee ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-300' : 'bg-[#D96B27]/15 border-[#D96B27]/30 text-[#D96B27]'}`}>
@@ -638,11 +638,11 @@ export default function ClientPortalPrototype({ params }: { params: Promise<{ co
                           ) : (
                             <p className="text-xs font-semibold text-[#D96B27]">Action requise : À régler</p>
                           )}
-                          <p className="text-xs text-[#8E7F74] mt-0.5">Total TTC : {totalTTC.toFixed(2)} €</p>
+                          <p className="text-xs text-[#a1a1aa] mt-0.5">Total TTC : {totalTTC.toFixed(2)} €</p>
                         </div>
                       </div>
                       {estPayee ? (
-                        <button className="text-[#B8A99E] group-hover:text-[#F5EFEA] text-xs font-bold px-3 py-1.5 transition shrink-0">Consulter</button>
+                        <button className="text-[#a1a1aa] group-hover:text-[#F5EFEA] text-xs font-bold px-3 py-1.5 transition shrink-0">Consulter</button>
                       ) : (
                         <button className="bg-[#D96B27] hover:bg-[#E07A38] text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow-xs transition shrink-0">Consulter</button>
                       )}
@@ -656,7 +656,7 @@ export default function ClientPortalPrototype({ params }: { params: Promise<{ co
 
         {/* RAPPORTS HEBDOMADAIRES */}
         {rapportsClient.length > 0 && (
-          <section className="bg-[#1B1511] border border-white/10 rounded-2xl p-5 shadow-xs">
+          <section className="bg-[#18181b] border border-[#27272a] rounded-2xl p-5 shadow-xs">
             <h3 className="font-bold mb-4 text-[#F5EFEA] flex items-center gap-2">
               <Clipboard size={16} className="text-[#D96B27]" /> Rapports hebdomadaires
             </h3>
@@ -674,11 +674,11 @@ export default function ClientPortalPrototype({ params }: { params: Promise<{ co
                         setApercuRapport({ titre: rapport.semaine_label, snapshot });
                       }
                     }}
-                    className="w-full p-4 flex items-center justify-between gap-3 group cursor-pointer border border-white/10 hover:border-[#D96B27]/40 rounded-xl bg-[#120F0D] text-left transition-colors"
+                    className="w-full p-4 flex items-center justify-between gap-3 group cursor-pointer border border-[#3f3f46] hover:border-[#D96B27]/40 rounded-xl bg-[#27272a] text-left transition-colors"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       {photo ? (
-                        <div className="w-14 h-14 rounded-lg overflow-hidden border border-white/10 shrink-0 bg-[#1B1511]">
+                        <div className="w-14 h-14 rounded-lg overflow-hidden border border-[#27272a] shrink-0 bg-[#18181b]">
                           <Image
                             src={photo.url}
                             alt={photo.legende || "Photo de chantier"}
@@ -688,7 +688,7 @@ export default function ClientPortalPrototype({ params }: { params: Promise<{ co
                           />
                         </div>
                       ) : (
-                        <div className="w-14 h-14 rounded-lg border border-white/10 bg-[#1B1511] flex items-center justify-center shrink-0">
+                        <div className="w-14 h-14 rounded-lg border border-[#27272a] bg-[#18181b] flex items-center justify-center shrink-0">
                           <FileText size={20} className="text-[#D96B27]" />
                         </div>
                       )}
@@ -699,7 +699,7 @@ export default function ClientPortalPrototype({ params }: { params: Promise<{ co
                         </p>
                       </div>
                     </div>
-                    <span className="text-[#B8A99E] group-hover:text-[#F5EFEA] text-xs font-bold px-3 py-1.5 shrink-0 transition-colors">Consulter</span>
+                    <span className="text-[#a1a1aa] group-hover:text-[#F5EFEA] text-xs font-bold px-3 py-1.5 shrink-0 transition-colors">Consulter</span>
                   </button>
                 );
               })}
@@ -713,12 +713,12 @@ export default function ClientPortalPrototype({ params }: { params: Promise<{ co
 
         {/* PHOTOS RÉCENTES */}
         {photos.length > 0 && (
-          <section className="bg-[#1B1511] border border-white/10 rounded-2xl p-5 shadow-xs">
+          <section className="bg-[#18181b] border border-[#27272a] rounded-2xl p-5 shadow-xs">
             <div className="flex items-center justify-between mb-3">
               <h3 className="font-bold text-[#F5EFEA] flex items-center gap-2">
                 <Camera size={16} className="text-[#D96B27]" /> Photos récentes
               </h3>
-              <span className="text-xs text-[#8E7F74] font-medium">
+              <span className="text-xs text-[#a1a1aa] font-medium">
                 {photos.length} photo{photos.length > 1 ? 's' : ''}
               </span>
             </div>
@@ -729,10 +729,10 @@ export default function ClientPortalPrototype({ params }: { params: Promise<{ co
                   className="shrink-0 w-[140px] sm:w-full cursor-pointer group"
                   onClick={() => setLightboxPhoto(photo)}
                 >
-                  <div className="w-[140px] h-[140px] sm:w-full sm:h-36 rounded-xl overflow-hidden border border-white/10 group-hover:border-[#D96B27]/50 transition-colors shadow-xs">
+                  <div className="w-[140px] h-[140px] sm:w-full sm:h-36 rounded-xl overflow-hidden border border-[#27272a] group-hover:border-[#D96B27]/50 transition-colors shadow-xs">
                     <Image src={photo.url_image} alt={photo.titre} className="w-full h-full object-cover" width={240} height={180} />
                   </div>
-                  <p className="text-[11px] font-semibold text-[#B8A99E] group-hover:text-[#F5EFEA] mt-1.5 truncate text-center transition-colors">
+                  <p className="text-[11px] font-semibold text-[#a1a1aa] group-hover:text-[#F5EFEA] mt-1.5 truncate text-center transition-colors">
                     {photo.titre}
                   </p>
                 </div>
@@ -742,14 +742,14 @@ export default function ClientPortalPrototype({ params }: { params: Promise<{ co
         )}
 
         {/* INTEMPÉRIES (justificatifs auto) */}
-        <section className="bg-[#1B1511] border border-white/10 rounded-2xl p-5 shadow-xs">
+        <section className="bg-[#18181b] border border-[#27272a] rounded-2xl p-5 shadow-xs">
           <h3 className="font-bold mb-1 text-[#F5EFEA] flex items-center gap-2">
             <CloudRain size={16} className="text-[#D96B27]" /> Intempéries &amp; justificatifs
           </h3>
-          <p className="text-xs text-[#8E7F74] mb-4">Arrêts de chantier dus à la météo, relevés automatiquement — envoyables à votre assurance en cas de besoin.</p>
+          <p className="text-xs text-[#a1a1aa] mb-4">Arrêts de chantier dus à la météo, relevés automatiquement — envoyables à votre assurance en cas de besoin.</p>
           {intemperies.filter((intemp) => intemp.jour_arrete === true).length === 0 ? (
-            <div className="p-3.5 rounded-xl border border-white/10 bg-[#120F0D]">
-              <p className="text-sm font-semibold text-[#B8A99E]">Aucun arrêt météo signalé à ce jour.</p>
+            <div className="p-3.5 rounded-xl border border-[#3f3f46] bg-[#27272a]">
+              <p className="text-sm font-semibold text-[#a1a1aa]">Aucun arrêt météo signalé à ce jour.</p>
             </div>
           ) : (
             <div className="space-y-3">
@@ -769,7 +769,7 @@ export default function ClientPortalPrototype({ params }: { params: Promise<{ co
                       <p className="text-sm font-bold text-[#F5EFEA]">
                         Chantier à l&apos;arrêt le {dateLabel}
                       </p>
-                      <p className="text-xs text-[#B8A99E] mt-0.5">{intemp.motif}</p>
+                      <p className="text-xs text-[#a1a1aa] mt-0.5">{intemp.motif}</p>
                       <p className="text-[11px] font-semibold text-[#D96B27] mt-1">
                         {intemp.numero ? `Justificatif ${intemp.numero} — ` : ""}Reprise prévue dès la fin des intempéries.
                       </p>
@@ -782,22 +782,22 @@ export default function ClientPortalPrototype({ params }: { params: Promise<{ co
         </section>
 
         {/* PROCHAINES ETAPES */}
-        <section className="bg-[#1B1511] border border-white/10 rounded-2xl p-5 shadow-xs">
+        <section className="bg-[#18181b] border border-[#27272a] rounded-2xl p-5 shadow-xs">
           <h3 className="font-bold mb-4 text-[#F5EFEA] flex items-center gap-2">
             <Clock size={16} className="text-[#D96B27]" /> Prochaines étapes
           </h3>
           <div className="space-y-2.5">
-            <div className="flex items-center gap-3 p-3 bg-[#120F0D] rounded-xl border border-white/10">
+            <div className="flex items-center gap-3 p-3 bg-[#27272a] rounded-xl border border-[#3f3f46]">
               <div className="w-7 h-7 rounded-full bg-[#D96B27]/15 flex items-center justify-center font-bold text-[#D96B27] text-xs border border-[#D96B27]/30">1</div>
               <p className="text-sm font-semibold text-[#F5EFEA]">Approvisionnement et préparation du chantier</p>
             </div>
-            <div className="flex items-center gap-3 p-3 bg-[#120F0D] rounded-xl border border-white/10">
+            <div className="flex items-center gap-3 p-3 bg-[#27272a] rounded-xl border border-[#3f3f46]">
               <div className="w-7 h-7 rounded-full bg-[#D96B27]/15 flex items-center justify-center font-bold text-[#D96B27] text-xs border border-[#D96B27]/30">2</div>
               <p className="text-sm font-semibold text-[#F5EFEA]">Réalisation et contrôle qualité des ouvrages</p>
             </div>
-            <div className="flex items-center gap-3 p-3 bg-[#120F0D]/60 rounded-xl border border-dashed border-white/10 opacity-70">
-              <div className="w-7 h-7 rounded-full bg-white/5 flex items-center justify-center font-bold text-[#8E7F74] text-xs border border-white/10">3</div>
-              <p className="text-sm font-semibold text-[#8E7F74]">Nettoyage du chantier et réception</p>
+            <div className="flex items-center gap-3 p-3 bg-[#27272a]/60 rounded-xl border border-dashed border-[#3f3f46] opacity-70">
+              <div className="w-7 h-7 rounded-full bg-white/5 flex items-center justify-center font-bold text-[#a1a1aa] text-xs border border-[#27272a]">3</div>
+              <p className="text-sm font-semibold text-[#a1a1aa]">Nettoyage du chantier et réception</p>
             </div>
           </div>
         </section>
@@ -841,28 +841,28 @@ export default function ClientPortalPrototype({ params }: { params: Promise<{ co
       />
 
       {/* Drawer */}
-      <div className={`fixed bottom-0 left-0 right-0 sm:left-auto sm:right-6 sm:bottom-6 sm:w-[420px] h-[85vh] sm:h-[620px] max-h-[800px] bg-[#1B1511] border-t sm:border border-white/15 rounded-t-[28px] sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden transition-all duration-300 z-[9999] ${isChatOpen ? 'translate-y-0 opacity-100' : 'translate-y-full sm:translate-y-6 sm:opacity-0 sm:pointer-events-none'}`}>
-        <div className="bg-[#120F0D] border-b border-white/10 text-[#F5EFEA] p-5 flex justify-between items-center rounded-t-[28px] sm:rounded-t-2xl">
+      <div className={`fixed bottom-0 left-0 right-0 sm:left-auto sm:right-6 sm:bottom-6 sm:w-[420px] h-[85vh] sm:h-[620px] max-h-[800px] bg-[#18181b] border-t sm:border border-[#3f3f46] rounded-t-[28px] sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden transition-all duration-300 z-[9999] ${isChatOpen ? 'translate-y-0 opacity-100' : 'translate-y-full sm:translate-y-6 sm:opacity-0 sm:pointer-events-none'}`}>
+        <div className="bg-[#27272a] border-b border-[#3f3f46] text-[#F5EFEA] p-5 flex justify-between items-center rounded-t-[28px] sm:rounded-t-2xl">
           <div className="flex items-center gap-2.5">
             <span className="text-[#D96B27] text-xl">✦</span>
             <span className="font-bold text-lg">Assistant IA BNA</span>
           </div>
-          <button onClick={closeChat} className="text-[#B8A99E] hover:text-white transition cursor-pointer w-8 h-8 flex items-center justify-center bg-white/10 rounded-full">
+          <button onClick={closeChat} className="text-[#a1a1aa] hover:text-white transition cursor-pointer w-8 h-8 flex items-center justify-center bg-white/10 rounded-full">
             <X size={20} />
           </button>
         </div>
         
-        <div className="flex-1 p-5 overflow-y-auto bg-[#120F0D] flex flex-col gap-4 custom-scrollbar" style={{ scrollbarWidth: 'thin', scrollbarColor: '#3a302a #120F0D' }}>
+        <div className="flex-1 p-5 overflow-y-auto bg-[#27272a] flex flex-col gap-4 custom-scrollbar" style={{ scrollbarWidth: 'thin', scrollbarColor: '#3a302a #120F0D' }}>
           {chatMessages.map((msg, idx) => (
             <div key={idx} className={`flex flex-col ${msg.role === 'user' ? 'items-end' : 'items-start'}`}>
-              <div className={`px-4 py-3 rounded-2xl max-w-[85%] text-[15px] ${msg.role === 'user' ? 'bg-[#D96B27] text-white rounded-br-sm' : 'bg-[#1B1511] border border-white/10 text-[#F5EFEA] rounded-bl-sm shadow-xs'}`}>
+              <div className={`px-4 py-3 rounded-2xl max-w-[85%] text-[15px] ${msg.role === 'user' ? 'bg-[#D96B27] text-white rounded-br-sm' : 'bg-[#18181b] border border-[#27272a] text-[#F5EFEA] rounded-bl-sm shadow-xs'}`}>
                 {msg.content}
               </div>
             </div>
           ))}
           {isLoading && (
             <div className="flex flex-col items-start">
-              <div className="px-4 py-3 rounded-2xl bg-[#1B1511] border border-white/10 text-[#B8A99E] rounded-bl-sm flex gap-1.5 shadow-xs">
+              <div className="px-4 py-3 rounded-2xl bg-[#18181b] border border-[#27272a] text-[#a1a1aa] rounded-bl-sm flex gap-1.5 shadow-xs">
                 <div className="w-2 h-2 bg-[#D96B27] rounded-full animate-bounce"></div>
                 <div className="w-2 h-2 bg-[#D96B27] rounded-full animate-bounce" style={{ animationDelay: '0.15s' }}></div>
                 <div className="w-2 h-2 bg-[#D96B27] rounded-full animate-bounce" style={{ animationDelay: '0.3s' }}></div>
@@ -872,11 +872,11 @@ export default function ClientPortalPrototype({ params }: { params: Promise<{ co
           <div ref={messagesEndRef} />
         </div>
 
-        <form onSubmit={handleSendMessage} className="p-4 pb-6 bg-[#1B1511] border-t border-white/10 flex gap-3">
+        <form onSubmit={handleSendMessage} className="p-4 pb-6 bg-[#18181b] border-t border-[#27272a] flex gap-3">
           <input 
             type="text" 
             placeholder="Posez votre question..." 
-            className="flex-1 bg-[#120F0D] border border-white/15 focus:border-[#D96B27] focus:ring-1 focus:ring-[#D96B27] text-[#F5EFEA] placeholder:text-[#8E7F74] rounded-full px-5 py-3 text-[15px] outline-none transition"
+            className="flex-1 bg-[#27272a] border border-[#3f3f46] focus:border-[#D96B27] focus:ring-1 focus:ring-[#D96B27] text-[#F5EFEA] placeholder:text-[#a1a1aa] rounded-full px-5 py-3 text-[15px] outline-none transition"
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
           />
@@ -891,7 +891,7 @@ export default function ClientPortalPrototype({ params }: { params: Promise<{ co
       </div>
 
       {/* Footer fixe mobile uniquement (sur ordi, boutons intégrés dans l'en-tête) */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-[#120F0D]/95 backdrop-blur-md border-t border-white/10 h-[96px] px-4 flex items-center gap-3 z-50">
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-[#09090b]/95 backdrop-blur-md border-t border-[#27272a] h-[96px] px-4 flex items-center gap-3 z-50">
         <button 
           onClick={() => window.open(`https://wa.me/33600000000?text=${encodeURIComponent('Bonjour BNA Chantier ' + (chantierData?.id?.substring(0,6).toUpperCase() || ''))}`, '_blank')}
           className="flex-1 bg-gradient-to-r from-[#D96B27] to-[#B85316] hover:from-[#E57732] hover:to-[#C95D1B] text-white rounded-full h-[54px] font-bold text-[15px] flex items-center justify-center gap-2 shadow-lg shadow-[#D96B27]/20 transition"
@@ -903,7 +903,7 @@ export default function ClientPortalPrototype({ params }: { params: Promise<{ co
             if (isChatOpen) closeChat();
             else { setIsChatOpen(true); nouvelleSession(); }
           }}
-          className="flex-1 bg-[#1B1511] hover:bg-[#221B17] border border-white/15 hover:border-[#D96B27]/50 text-[#F5EFEA] rounded-full h-[54px] font-bold text-[15px] flex items-center justify-center gap-2 shadow-lg transition"
+          className="flex-1 bg-[#18181b] hover:bg-[#27272a] border border-[#3f3f46] hover:border-[#D96B27]/50 text-[#F5EFEA] rounded-full h-[54px] font-bold text-[15px] flex items-center justify-center gap-2 shadow-lg transition"
         >
           <span className="text-[#D96B27]">✦</span> Assistant IA
         </button>
@@ -912,18 +912,18 @@ export default function ClientPortalPrototype({ params }: { params: Promise<{ co
       {/* Signature / Document Modal */}
       {isDevisOpen && (
         <div className="fixed inset-0 z-[9999] bg-black/80 flex flex-col items-center justify-center p-4 backdrop-blur-sm">
-          <div className="w-full max-w-4xl bg-[#1B1511] border border-white/10 rounded-3xl overflow-y-auto shadow-2xl flex flex-col max-h-[90vh]">
+          <div className="w-full max-w-4xl bg-[#18181b] border border-[#27272a] rounded-3xl overflow-y-auto shadow-2xl flex flex-col max-h-[90vh]">
 
             {/* En-tête */}
-            <div className="p-4 bg-[#120F0D] border-b border-white/10 text-[#F5EFEA] flex justify-between items-center rounded-t-3xl">
+            <div className="p-4 bg-[#27272a] border-b border-[#3f3f46] text-[#F5EFEA] flex justify-between items-center rounded-t-3xl">
               <h2 className="font-bold">{docEstSigne ? "Document Signé" : "Signature du document"}</h2>
-              <button onClick={() => setIsDevisOpen(false)} className="text-[#B8A99E] hover:text-white transition">
+              <button onClick={() => setIsDevisOpen(false)} className="text-[#a1a1aa] hover:text-white transition">
                 <X size={24} />
               </button>
             </div>
 
             {/* Récapitulatif devis — toujours visible */}
-            <div className="p-5 sm:p-6 bg-[#120F0D] border-b border-white/10 overflow-y-auto space-y-4">
+            <div className="p-5 sm:p-6 bg-[#27272a] border-b border-[#3f3f46] overflow-y-auto space-y-4">
               {entreprise && activeDoc && (
                 <div className="bg-white rounded-xl overflow-hidden shadow-sm">
                   <DocumentPDF 
@@ -941,7 +941,7 @@ export default function ClientPortalPrototype({ params }: { params: Promise<{ co
                     <p className="text-sm font-medium">Ce document a été validé. L&apos;équipe BNA s&apos;occupe de la suite !</p>
                   </div>
                   {preuveRecue && (
-                    <dl className="rounded-xl border border-emerald-500/30 bg-[#1B1511] p-3 text-[11px] text-[#B8A99E]">
+                    <dl className="rounded-xl border border-emerald-500/30 bg-[#18181b] p-3 text-[11px] text-[#a1a1aa]">
                       {preuveRecue.signedAt && (
                         <div className="flex justify-between gap-2 py-0.5">
                           <dt>Signé le</dt>
@@ -953,10 +953,10 @@ export default function ClientPortalPrototype({ params }: { params: Promise<{ co
                       {preuveRecue.signatureId && (
                         <div className="py-0.5">
                           <dt className="mb-0.5">Référence de la signature</dt>
-                          <dd className="break-all font-mono text-[10px] text-[#8E7F74]">
+                          <dd className="break-all font-mono text-[10px] text-[#a1a1aa]">
                             {preuveRecue.signatureId}
                           </dd>
-                          <dd className="mt-0.5 text-[10px] text-[#8E7F74]">
+                          <dd className="mt-0.5 text-[10px] text-[#a1a1aa]">
                             Identifiant de la preuve dans le registre BNA, à
                             conserver : il désigne cette signature précise en cas de
                             litige.
@@ -966,7 +966,7 @@ export default function ClientPortalPrototype({ params }: { params: Promise<{ co
                       {preuveRecue.devisEmpreinteSha256 && (
                         <div className="py-0.5">
                           <dt className="mb-0.5">Empreinte du document</dt>
-                          <dd className="break-all font-mono text-[10px] text-[#8E7F74]">
+                          <dd className="break-all font-mono text-[10px] text-[#a1a1aa]">
                             {preuveRecue.devisEmpreinteSha256}
                           </dd>
                         </div>
@@ -981,7 +981,7 @@ export default function ClientPortalPrototype({ params }: { params: Promise<{ co
               )}
 
               {!docEstSigne && (
-                <p className="text-xs text-[#B8A99E] italic">
+                <p className="text-xs text-[#a1a1aa] italic">
                   {activeDoc?.kind === 'devis'
                     ? `Je soussigné(e) ${displayName}, donne mon bon pour accord.`
                     : "Cette facture est à régler : son statut « réglée » sera confirmé par votre artisan ou le service de paiement."}
@@ -990,17 +990,17 @@ export default function ClientPortalPrototype({ params }: { params: Promise<{ co
             </div>
 
             {!docEstSigne && activeDoc?.kind === 'devis' && (
-              <div className="p-5 sm:p-6 flex flex-col gap-3 bg-[#1B1511]">
-                <div className="rounded-xl border border-white/10 bg-[#120F0D] p-3 text-xs text-[#B8A99E] space-y-1">
+              <div className="p-5 sm:p-6 flex flex-col gap-3 bg-[#18181b]">
+                <div className="rounded-xl border border-[#3f3f46] bg-[#27272a] p-3 text-xs text-[#a1a1aa] space-y-1">
                   <div className="flex items-center gap-1.5 font-bold text-[#F5EFEA]">
                     <FileText size={14} className="text-[#D96B27]" />
                     <span>Conditions Générales de Vente (CGV)</span>
                   </div>
-                  <p className="text-[11px] text-[#8E7F74]">
+                  <p className="text-[11px] text-[#a1a1aa]">
                     Les travaux sont régis par les CGV annexées (Page 2 ci-dessus), incluant l&apos;Article 7 relatif à la retenue de garantie (Loi n° 71-584).
                   </p>
                 </div>
-                <p className="text-sm text-[#B8A99E]">
+                <p className="text-sm text-[#a1a1aa]">
                   Pour signer ce devis, vous allez recevoir un code par SMS sur le
                   numéro vérifié de ce chantier, puis y apposer votre signature.
                 </p>
@@ -1012,7 +1012,7 @@ export default function ClientPortalPrototype({ params }: { params: Promise<{ co
                   <PenLine size={18} />
                   Recevoir le code et signer
                 </button>
-                <p className="text-[11px] text-[#8E7F74] text-center">
+                <p className="text-[11px] text-[#a1a1aa] text-center">
                   La signature est enregistrée avec la date, l&apos;heure et une
                   empreinte du document. Elle ne peut pas être refaite.
                 </p>

@@ -54,7 +54,7 @@ export default function CalepinageListPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#121212] text-white">
+    <div className="flex min-h-screen flex-col bg-[#09090b] text-white">
       {/* 1. Header (sticky, 56px) */}
       <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-[#2e2e2e] bg-[#161616] px-4 shadow-md">
         <div className="flex items-center gap-3">
@@ -62,7 +62,7 @@ export default function CalepinageListPage() {
             Calepinage
           </h1>
           {!isLoading && (
-            <span className="rounded-full bg-[#252525] px-2.5 py-0.5 text-xs font-semibold text-gray-300 border border-[#333]">
+            <span className="rounded-full bg-[#27272a] px-2.5 py-0.5 text-xs font-semibold text-gray-300 border border-[#333]">
               {zones.length} zone{zones.length > 1 ? "s" : ""}
             </span>
           )}
@@ -89,7 +89,7 @@ export default function CalepinageListPage() {
           </div>
         ) : zones.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-[#333] bg-[#181818]/60 p-8 text-center">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#252525] text-xl">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#27272a] text-xl">
               📐
             </div>
             <p className="mt-4 text-base font-semibold text-gray-200">

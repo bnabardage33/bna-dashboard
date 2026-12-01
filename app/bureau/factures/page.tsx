@@ -561,8 +561,8 @@ export default function FacturesPage() {
         </Surface>
       </div>
 
-      <div className="flex flex-wrap items-center gap-1.5 rounded-2xl border border-white/10 bg-[#1B1511] p-2.5">
-        <span className="text-xs font-semibold text-[#B8A99E] px-2">Corps d&apos;état :</span>
+      <div className="flex flex-wrap items-center gap-1.5 rounded-2xl border border-[#27272a] bg-[#18181b] p-2.5">
+        <span className="text-xs font-semibold text-[#a1a1aa] px-2">Corps d&apos;état :</span>
         {(
           [
             { key: "tous", label: "Tous" },
@@ -578,7 +578,7 @@ export default function FacturesPage() {
             className={`rounded-xl px-3 py-1 text-xs font-semibold border transition-colors cursor-pointer ${
               metierFilter === opt.key
                 ? "border-[#D96B27] bg-[#D96B27] text-white"
-                : "border-white/10 bg-[#120F0D] text-[#B8A99E] hover:text-white"
+                : "border-[#3f3f46] bg-[#27272a] text-[#a1a1aa] hover:text-white"
             }`}
           >
             {opt.label}
@@ -587,11 +587,11 @@ export default function FacturesPage() {
       </div>
 
       {loading ? (
-        <div className="rounded-2xl border border-white/10 bg-[#1E1E1E]/40 p-12 text-center text-xs text-gray-400">
+        <div className="rounded-2xl border border-[#27272a] bg-[#18181b]/40 p-12 text-center text-xs text-gray-400">
           Chargement des factures…
         </div>
       ) : factures.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-white/10 bg-[#1E1E1E]/30 p-12 text-center space-y-3">
+        <div className="rounded-2xl border border-dashed border-[#27272a] bg-[#18181b]/30 p-12 text-center space-y-3">
           <p className="text-sm font-medium text-gray-400">Aucune facture pour l&apos;instant.</p>
           <button
             onClick={() => setModalOuvert(true)}
@@ -626,7 +626,7 @@ export default function FacturesPage() {
             return (
               <div
                 key={f.id}
-                className={`flex flex-col justify-between rounded-2xl border bg-[#1E1E1E] p-4.5 shadow-md transition-all ${f.statut === "envoyee" && f.echeance && new Date(f.echeance) < new Date() ? "border-rose-500/60 hover:border-rose-400 bg-rose-950/10" : "border-white/10 hover:border-red-600/60 hover:bg-[#1E1E1E]"}`}
+                className={`flex flex-col justify-between rounded-2xl border bg-[#18181b] p-4.5 shadow-md transition-all ${f.statut === "envoyee" && f.echeance && new Date(f.echeance) < new Date() ? "border-rose-500/60 hover:border-rose-400 bg-rose-950/10" : "border-[#27272a] hover:border-red-600/60 hover:bg-[#18181b]"}`}
               >
                 <div className="space-y-3">
                   <div className="flex items-start justify-between gap-2">
@@ -658,11 +658,11 @@ export default function FacturesPage() {
                       onChange={(e) => changerStatut(f, e.target.value)}
                       className={`rounded-xl border px-2.5 py-1 text-xs font-bold uppercase tracking-wider focus:outline-none disabled:opacity-60 ${
                         f.statut === "payee"
-                          ? "border-white/10 bg-white/5 text-gray-400"
+                          ? "border-[#27272a] bg-white/5 text-gray-400"
                           : f.statut === "annulee"
                           ? "border-rose-500/30 bg-rose-950/20 text-rose-300"
                           : f.statut === "envoyee"
-                          ? "border-white/10 bg-white/5 text-gray-400"
+                          ? "border-[#27272a] bg-white/5 text-gray-400"
                           : "border-slate-600 bg-transparent text-gray-300"
                       }`}
                       aria-label="Statut de la facture"
@@ -676,7 +676,7 @@ export default function FacturesPage() {
                     </select>
                   </div>
 
-                  <div className="flex items-center justify-between rounded-xl bg-transparent p-2.5 border border-white/10">
+                  <div className="flex items-center justify-between rounded-xl bg-transparent p-2.5 border border-[#27272a]">
                     <div>
                       <p className="text-2xs uppercase tracking-wide text-gray-500">Montant HT</p>
                       <p className="text-xs font-semibold text-gray-300">{fmtEuro(ht)}</p>
@@ -710,10 +710,10 @@ export default function FacturesPage() {
                   )}
                 </div>
 
-                <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3">
+                <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-[#27272a] pt-3">
                   <button
                     onClick={() => setApercu(f)}
-                    className="rounded-xl border border-slate-600 bg-transparent px-3 py-1.5 text-xs font-semibold text-gray-300 hover:bg-[#1E1E1E] flex items-center gap-1"
+                    className="rounded-xl border border-slate-600 bg-transparent px-3 py-1.5 text-xs font-semibold text-gray-300 hover:bg-[#18181b] flex items-center gap-1"
                   >
                     👁️ Aperçu Facture
                   </button>
@@ -771,11 +771,11 @@ export default function FacturesPage() {
           <form
             onSubmit={creerFacture}
             onClick={(e) => e.stopPropagation()}
-            className="bg-[#1E1E1E] w-full max-w-2xl max-h-[85vh] flex flex-col rounded-xl border border-white/10 shadow-2xl animate-in fade-in"
+            className="bg-[#18181b] w-full max-w-2xl max-h-[85vh] flex flex-col rounded-xl border border-[#27272a] shadow-2xl animate-in fade-in"
           >
-            <div className="flex items-center justify-between border-b border-white/10 p-4 shrink-0">
+            <div className="flex items-center justify-between border-b border-[#27272a] p-4 shrink-0">
               <h2 className="text-base font-bold text-white">Nouvelle Facture</h2>
-              <button type="button" onClick={() => setModalOuvert(false)} className="rounded-lg p-1.5 text-gray-400 hover:bg-[#1E1E1E] hover:text-white" aria-label="Fermer">
+              <button type="button" onClick={() => setModalOuvert(false)} className="rounded-lg p-1.5 text-gray-400 hover:bg-[#18181b] hover:text-white" aria-label="Fermer">
                 ✕
               </button>
             </div>
@@ -891,7 +891,7 @@ export default function FacturesPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-xl border border-[#27272a] bg-white/[0.03] p-3">
                 <label className="flex items-center gap-2 cursor-pointer text-xs font-semibold text-amber-200">
                   <input
                     type="checkbox"
@@ -912,7 +912,7 @@ export default function FacturesPage() {
                     onChange={(e) => setSirenClient(e.target.value)}
                     placeholder="SIREN client (B2B, optionnel — 9 chiffres)"
                     maxLength={20}
-                    className="w-full rounded-xl border border-slate-600 bg-transparent px-3 py-2 text-xs text-white placeholder:text-[#8E7F74] focus:border-red-600 focus:outline-none"
+                    className="w-full rounded-xl border border-slate-600 bg-transparent px-3 py-2 text-xs text-white placeholder:text-[#a1a1aa] focus:border-red-600 focus:outline-none"
                   />
                 </div>
               </div>
@@ -974,7 +974,7 @@ export default function FacturesPage() {
                   <button
                     type="button"
                     onClick={ajouterLigne}
-                    className="rounded-xl border border-slate-600 bg-transparent px-3 py-1.5 text-xs font-semibold text-gray-200 hover:bg-[#1E1E1E]"
+                    className="rounded-xl border border-slate-600 bg-transparent px-3 py-1.5 text-xs font-semibold text-gray-200 hover:bg-[#18181b]"
                   >
                     + Ajouter une ligne vierge
                   </button>
@@ -984,7 +984,7 @@ export default function FacturesPage() {
                       insererDepuisCatalogue(e.target.value);
                       e.target.value = "";
                     }}
-                    className="flex-1 rounded-xl border border-red-600/50 bg-transparent px-3 py-1.5 text-xs text-gray-400 font-medium hover:border-white/15"
+                    className="flex-1 rounded-xl border border-red-600/50 bg-transparent px-3 py-1.5 text-xs text-gray-400 font-medium hover:border-[#3f3f46]"
                     aria-label="Insérer un ouvrage depuis le catalogue standard"
                   >
                     <option value="" disabled>
@@ -1000,7 +1000,7 @@ export default function FacturesPage() {
               </div>
 
               {/* Option Retenue de Garantie (Loi n° 71-584) */}
-              <div className="rounded-xl border border-white/10 bg-white/5 p-3.5 space-y-3">
+              <div className="rounded-xl border border-[#27272a] bg-white/5 p-3.5 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <label className="flex items-center gap-2 cursor-pointer text-xs font-semibold text-white">
                     <input
@@ -1029,7 +1029,7 @@ export default function FacturesPage() {
                 </div>
 
                 {/* Synthèse financière calculée par le moteur officiel */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 border-t border-white/5 text-2xs">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 border-t border-[#27272a] text-2xs">
                   <div>
                     <span className="text-gray-500 block">Total HT :</span>
                     <span className="font-mono font-bold text-gray-300">{fmtEuro(calculFacture.total_ht)}</span>
@@ -1059,11 +1059,11 @@ export default function FacturesPage() {
               </div>
             </div>
 
-            <div className="p-4 border-t border-white/10 flex justify-end gap-3 mt-auto shrink-0 bg-[#1E1E1E] rounded-b-xl z-10">
+            <div className="p-4 border-t border-[#27272a] flex justify-end gap-3 mt-auto shrink-0 bg-[#18181b] rounded-b-xl z-10">
               <button
                 type="button"
                 onClick={() => setModalOuvert(false)}
-                className="rounded-xl border border-slate-600 bg-[#1E1E1E] px-4 py-2.5 text-xs font-semibold text-gray-300 hover:bg-[#1E1E1E]"
+                className="rounded-xl border border-slate-600 bg-[#18181b] px-4 py-2.5 text-xs font-semibold text-gray-300 hover:bg-[#18181b]"
               >
                 Annuler
               </button>
@@ -1086,9 +1086,9 @@ export default function FacturesPage() {
           <form
             onSubmit={enregistrerReglement}
             onClick={(e) => e.stopPropagation()}
-            className="bg-[#1E1E1E] w-full max-w-lg max-h-[85vh] flex flex-col rounded-xl border border-white/10 shadow-2xl"
+            className="bg-[#18181b] w-full max-w-lg max-h-[85vh] flex flex-col rounded-xl border border-[#27272a] shadow-2xl"
           >
-            <div className="flex items-center justify-between border-b border-white/10 p-4">
+            <div className="flex items-center justify-between border-b border-[#27272a] p-4">
               <div>
                 <h2 className="text-base font-bold text-white">
                   Règlements — {factureReglement.numero}
@@ -1108,14 +1108,14 @@ export default function FacturesPage() {
 
             <div className="p-4 overflow-y-auto space-y-4">
               {(reglementsParFacture[factureReglement.id] || []).length > 0 && (
-                <div className="space-y-1.5 rounded-xl border border-white/10 bg-white/[0.03] p-3">
+                <div className="space-y-1.5 rounded-xl border border-[#27272a] bg-white/[0.03] p-3">
                   <p className="text-3xs font-semibold uppercase text-gray-400">
                     Règlements déjà enregistrés
                   </p>
                   {(reglementsParFacture[factureReglement.id] || []).map((r) => (
                     <div
                       key={r.id}
-                      className="flex items-center justify-between text-xs text-gray-200 border-b border-white/5 pb-1 last:border-0 last:pb-0"
+                      className="flex items-center justify-between text-xs text-gray-200 border-b border-[#27272a] pb-1 last:border-0 last:pb-0"
                     >
                       <span>
                         {new Date(r.date_reglement).toLocaleDateString("fr-FR")} · {r.mode_paiement}
@@ -1166,7 +1166,7 @@ export default function FacturesPage() {
                   <select
                     value={modePaiement}
                     onChange={(e) => setModePaiement(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-slate-600 bg-[#1E1E1E] px-3 py-2 text-xs text-white focus:border-red-600 focus:outline-none"
+                    className="mt-1 w-full rounded-xl border border-slate-600 bg-[#18181b] px-3 py-2 text-xs text-white focus:border-red-600 focus:outline-none"
                   >
                     <option value="virement">Virement bancaire</option>
                     <option value="cheque">Chèque</option>
@@ -1182,13 +1182,13 @@ export default function FacturesPage() {
                     value={referenceReglement}
                     onChange={(e) => setReferenceReglement(e.target.value)}
                     placeholder="Ex: VIR-2026-04"
-                    className="mt-1 w-full rounded-xl border border-slate-600 bg-transparent px-3 py-2 text-xs text-white placeholder:text-[#8E7F74] focus:border-red-600 focus:outline-none"
+                    className="mt-1 w-full rounded-xl border border-slate-600 bg-transparent px-3 py-2 text-xs text-white placeholder:text-[#a1a1aa] focus:border-red-600 focus:outline-none"
                   />
                 </div>
               </div>
             </div>
 
-            <div className="flex justify-end gap-2 border-t border-white/10 p-4">
+            <div className="flex justify-end gap-2 border-t border-[#27272a] p-4">
               <button
                 type="button"
                 onClick={() => setFactureReglement(null)}
@@ -1229,7 +1229,7 @@ export default function FacturesPage() {
               </button>
               <button
                 onClick={() => { setApercu(null); setModeSignature(false); setSignatureData(null); }}
-                className="rounded-xl border border-slate-600 bg-[#1E1E1E] px-4 py-2 text-xs font-semibold text-gray-300 hover:bg-[#1E1E1E]"
+                className="rounded-xl border border-slate-600 bg-[#18181b] px-4 py-2 text-xs font-semibold text-gray-300 hover:bg-[#18181b]"
               >
                 Fermer
               </button>
@@ -1277,7 +1277,7 @@ export default function FacturesPage() {
             />
 
             {modeSignature && (
-              <div className="mt-4 bg-[#1E1E1E] border border-slate-600 rounded-2xl p-6 space-y-4 print:hidden">
+              <div className="mt-4 bg-[#18181b] border border-slate-600 rounded-2xl p-6 space-y-4 print:hidden">
                 <h3 className="text-sm font-bold text-gray-200">✍️ Signature de la facture (Acquittée)</h3>
                 <SignaturePad
                   label="Signature"
@@ -1305,7 +1305,7 @@ export default function FacturesPage() {
                   </button>
                   <button
                     onClick={() => setModeSignature(false)}
-                    className="rounded-xl border border-slate-600 bg-[#1E1E1E] px-4 py-2 text-xs font-semibold text-gray-300 hover:bg-[#1E1E1E] transition-all"
+                    className="rounded-xl border border-slate-600 bg-[#18181b] px-4 py-2 text-xs font-semibold text-gray-300 hover:bg-[#18181b] transition-all"
                   >
                     Annuler
                   </button>

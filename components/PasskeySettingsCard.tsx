@@ -186,7 +186,7 @@ export function PasskeySettingsCard() {
   };
 
   return (
-    <Surface className="p-6 space-y-4 border border-white/10 bg-[#1E1916]">
+    <Surface className="p-6 space-y-4 border border-[#27272a] bg-[#18181b]">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2 text-sm font-bold text-white">
           <Fingerprint className="h-4 w-4 text-[#D96B27]" />
@@ -265,7 +265,7 @@ export function PasskeySettingsCard() {
           {passkeys.map((item) => (
             <div
               key={item.id}
-              className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#120F0D] px-3.5 py-2.5"
+              className="flex items-center justify-between gap-3 rounded-xl border border-[#3f3f46] bg-[#27272a] px-3.5 py-2.5"
             >
               <div className="flex items-center gap-2.5 min-w-0">
                 <Smartphone className="h-4 w-4 text-[#D96B27] shrink-0" />

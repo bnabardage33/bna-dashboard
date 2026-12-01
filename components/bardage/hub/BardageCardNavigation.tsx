@@ -159,7 +159,7 @@ export default function BardageCardNavigation({
           <h2 className="text-base sm:text-lg font-bold text-[#F5EFEA] tracking-tight">
             Modules d&apos;Exploitation Chantier Bardage
           </h2>
-          <p className="text-xs text-[#8E7F74]">
+          <p className="text-xs text-[#a1a1aa]">
             Sélectionnez une carte pour accéder aux outils opérationnels du chantier.
           </p>
         </div>
@@ -174,7 +174,7 @@ export default function BardageCardNavigation({
               key={m.cle}
               type="button"
               onClick={() => onSelectionnerModule(m.cle)}
-              className="group relative flex flex-col justify-between text-left rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511] p-5 shadow-[0_10px_30px_rgba(0,0,0,0.03)] hover:shadow-[0_14px_35px_rgba(184,91,43,0.08)] hover:border-[#D96B27]/40 transition-all duration-200 cursor-pointer overflow-hidden"
+              className="group relative flex flex-col justify-between text-left rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b] p-5 shadow-[0_10px_30px_rgba(0,0,0,0.03)] hover:shadow-[0_14px_35px_rgba(184,91,43,0.08)] hover:border-[#D96B27]/40 transition-all duration-200 cursor-pointer overflow-hidden"
             >
               {/* Effet visuel au survol */}
               <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-[#B85B2B]/5 to-transparent rounded-bl-full pointer-events-none group-hover:from-[#B85B2B]/10 transition-all" />
@@ -194,7 +194,7 @@ export default function BardageCardNavigation({
                         ? "bg-emerald-500/15 text-emerald-300 border-emerald-200"
                         : m.indicateur.couleur === "bleu"
                         ? "bg-sky-50 text-sky-800 border-sky-200"
-                        : "bg-[#120F0D] text-[#8E7F74] border-white/10"
+                        : "bg-[#27272a] text-[#a1a1aa] border-[#3f3f46]"
                     }`}
                   >
                     {m.indicateur.label}
@@ -210,15 +210,15 @@ export default function BardageCardNavigation({
                 </p>
 
                 {/* Description */}
-                <p className="mt-2 text-xs text-[#8E7F74] line-clamp-3 leading-relaxed">
+                <p className="mt-2 text-xs text-[#a1a1aa] line-clamp-3 leading-relaxed">
                   {m.description}
                 </p>
               </div>
 
               {/* Pied de carte : Action d'ouverture */}
-              <div className="mt-5 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-bold text-[#8E7F74] group-hover:text-[#D96B27] transition-colors">
+              <div className="mt-5 pt-3 border-t border-[#27272a] flex items-center justify-between text-xs font-bold text-[#a1a1aa] group-hover:text-[#D96B27] transition-colors">
                 <span className="text-3xs uppercase tracking-wider">Ouvrir le module</span>
-                <div className="flex h-7 w-7 items-center justify-center rounded-xl bg-[#120F0D] group-hover:bg-[#D96B27] group-hover:text-white transition-all">
+                <div className="flex h-7 w-7 items-center justify-center rounded-xl bg-[#27272a] group-hover:bg-[#D96B27] group-hover:text-white transition-all">
                   <ArrowRight size={13} />
                 </div>
               </div>

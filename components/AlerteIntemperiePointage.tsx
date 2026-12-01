@@ -146,7 +146,7 @@ export function AlerteIntemperiePointage({
   if (!rapport) return null;
 
   return (
-    <div className="rounded-xl border border-[#D96B27]/70 bg-[#1B1511] p-4 text-sm text-amber-100 shadow-sm">
+    <div className="rounded-xl border border-[#D96B27]/70 bg-[#18181b] p-4 text-sm text-amber-100 shadow-sm">
       <div className="flex items-start gap-3">
         <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#D96B27]/40 bg-[#D96B27]/20 text-[#D96B27]">
           <AlertTriangle className="h-4 w-4" />
@@ -162,7 +162,7 @@ export function AlerteIntemperiePointage({
             <p className="text-xs text-gray-300">{rapport.motif}</p>
           )}
           {regleIndemnite && (
-            <p className="rounded-lg border border-white/10 bg-[#120F0D] px-2.5 py-1.5 text-xs text-amber-200/90">
+            <p className="rounded-lg border border-[#3f3f46] bg-[#27272a] px-2.5 py-1.5 text-xs text-amber-200/90">
               {regleIndemnite}
             </p>
           )}

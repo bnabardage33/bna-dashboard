@@ -183,12 +183,12 @@ function HubTerrasseContenu() {
 
   if (loading) {
     return (
-      <div className="-mt-4 -mb-12 -mx-4 sm:mx-0 min-h-screen bg-[#120F0D] text-[#F5EFEA] px-4 py-6 sm:py-8 transition-colors">
+      <div className="-mt-4 -mb-12 -mx-4 sm:mx-0 min-h-screen bg-[#09090b] text-[#F5EFEA] px-4 py-6 sm:py-8 transition-colors">
         <div className="mx-auto w-full max-w-5xl">
-          <div className="flex min-h-72 items-center justify-center rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511] p-8 shadow-[0_10px_30px_rgba(0,0,0,0.04)]">
+          <div className="flex min-h-72 items-center justify-center rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b] p-8 shadow-[0_10px_30px_rgba(0,0,0,0.04)]">
             <div className="flex flex-col items-center gap-3">
               <div className="h-10 w-10 animate-spin rounded-full border-3 border-[#D97732] border-t-transparent" />
-              <p className="text-sm font-medium text-[#8E7F74]">
+              <p className="text-sm font-medium text-[#a1a1aa]">
                 Chargement du Hub Terrasse...
               </p>
             </div>
@@ -200,11 +200,11 @@ function HubTerrasseContenu() {
 
   if (!chantier) {
     return (
-      <div className="-mt-4 -mb-12 -mx-4 sm:mx-0 min-h-screen bg-[#120F0D] text-[#F5EFEA] px-4 py-6 sm:py-8 transition-colors">
+      <div className="-mt-4 -mb-12 -mx-4 sm:mx-0 min-h-screen bg-[#09090b] text-[#F5EFEA] px-4 py-6 sm:py-8 transition-colors">
         <div className="mx-auto w-full max-w-5xl">
-          <div className="rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511] p-10 sm:p-12 text-center shadow-[0_10px_30px_rgba(0,0,0,0.04)]">
+          <div className="rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b] p-10 sm:p-12 text-center shadow-[0_10px_30px_rgba(0,0,0,0.04)]">
             <h3 className="text-lg font-bold text-[#F5EFEA]">Chantier Terrasse introuvable</h3>
-            <p className="mt-1 text-xs text-[#8E7F74]">
+            <p className="mt-1 text-xs text-[#a1a1aa]">
               Ce chantier n&apos;existe pas ou a été archivé.
             </p>
             <Link
@@ -221,15 +221,15 @@ function HubTerrasseContenu() {
   }
 
   return (
-    <div className="-mt-4 -mb-12 -mx-4 sm:mx-0 min-h-screen bg-[#120F0D] text-[#F5EFEA] selection:bg-[#D97732]/20 selection:text-[#D96B27] px-4 py-6 sm:py-8 transition-colors">
+    <div className="-mt-4 -mb-12 -mx-4 sm:mx-0 min-h-screen bg-[#09090b] text-[#F5EFEA] selection:bg-[#D97732]/20 selection:text-[#D96B27] px-4 py-6 sm:py-8 transition-colors">
       <div className="mx-auto w-full max-w-5xl space-y-6">
         {/* 1. En-tête Général du Hub Terrasse (Identité Météo) */}
-        <header className="rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511] p-5 sm:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.04)]">
+        <header className="rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b] p-5 sm:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.04)]">
           {/* Ligne 1 : Navigation retour & Fil d'ariane */}
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3 text-xs">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#27272a] pb-3 text-xs">
             <Link
               href="/terrain/terrasse"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-[#120F0D] hover:bg-[#221B17] hover:border-[#D96B27]/40 px-3.5 py-1.5 text-xs font-bold text-[#F5EFEA] hover:text-[#D96B27] transition-all shadow-xs"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#3f3f46] bg-[#27272a] hover:bg-[#27272a] hover:border-[#D96B27]/40 px-3.5 py-1.5 text-xs font-bold text-[#F5EFEA] hover:text-[#D96B27] transition-all shadow-xs"
               title="Retour à la page d'accueil des chantiers Terrasse"
             >
               <Home className="h-4 w-4 text-[#D96B27]" />
@@ -237,7 +237,7 @@ function HubTerrasseContenu() {
             </Link>
 
             {moduleActif ? (
-              <div className="flex items-center gap-1.5 font-semibold text-[#8E7F74]">
+              <div className="flex items-center gap-1.5 font-semibold text-[#a1a1aa]">
                 <button
                   type="button"
                   onClick={() => selectionnerModule(null)}
@@ -272,7 +272,7 @@ function HubTerrasseContenu() {
                       ? "bg-emerald-500/15 text-emerald-300 border border-emerald-200"
                       : chantier.statut === "en_cours"
                       ? "bg-amber-500/15 text-amber-900 border border-amber-200"
-                      : "bg-[#120F0D] text-[#8E7F74] border border-white/10"
+                      : "bg-[#27272a] text-[#a1a1aa] border border-[#3f3f46]"
                   }`}
                 >
                   {chantier.statut === "termine"
@@ -283,7 +283,7 @@ function HubTerrasseContenu() {
                 </span>
               </div>
 
-              <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#8E7F74]">
+              <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#a1a1aa]">
                 <span className="flex items-center gap-1 font-semibold text-[#F5EFEA]">
                   <User className="h-3.5 w-3.5 text-gray-400" />
                   {chantier.clients?.nom || "Client inconnu"}{" "}
@@ -291,14 +291,14 @@ function HubTerrasseContenu() {
                 </span>
 
                 {chantier.adresse_chantier && (
-                  <span className="flex items-center gap-1 text-[#8E7F74]">
+                  <span className="flex items-center gap-1 text-[#a1a1aa]">
                     <MapPin className="h-3.5 w-3.5 text-[#D96B27]" />
                     {chantier.adresse_chantier}
                   </span>
                 )}
 
                 {chantier.date_debut && (
-                  <span className="flex items-center gap-1 text-[#8E7F74]">
+                  <span className="flex items-center gap-1 text-[#a1a1aa]">
                     <Calendar className="h-3.5 w-3.5 text-gray-400" />
                     Du {new Date(chantier.date_debut).toLocaleDateString("fr-FR")}{" "}
                     {chantier.date_fin ? `au ${new Date(chantier.date_fin).toLocaleDateString("fr-FR")}` : ""}
@@ -313,7 +313,7 @@ function HubTerrasseContenu() {
                 <button
                   type="button"
                   onClick={handleCopierCode}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#120F0D] hover:bg-[#221B17] px-3 py-1.5 text-xs font-semibold text-[#F5EFEA] hover:border-[#D96B27] transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#3f3f46] bg-[#27272a] hover:bg-[#27272a] px-3 py-1.5 text-xs font-semibold text-[#F5EFEA] hover:border-[#D96B27] transition-colors"
                   title="Copier le code client"
                 >
                   <KeyRound className="h-3.5 w-3.5 text-[#D96B27]" />
@@ -327,7 +327,7 @@ function HubTerrasseContenu() {
               )}
 
               <div className="rounded-xl border border-[#D96B27]/20 bg-[#D96B27]/10 px-3.5 py-1.5 text-right">
-                <p className="text-[10px] font-bold uppercase tracking-wider text-[#8E7F74]">Avancement DTU</p>
+                <p className="text-[10px] font-bold uppercase tracking-wider text-[#a1a1aa]">Avancement DTU</p>
                 <p className="text-xs font-bold text-[#D96B27]">{avancementPct}% validé</p>
               </div>
             </div>
@@ -335,7 +335,7 @@ function HubTerrasseContenu() {
 
           {/* Si un module est actif : bandeau de retour immédiat vers les cartes du Hub */}
           {moduleActif && (
-            <div className="mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
+            <div className="mt-5 pt-4 border-t border-[#27272a] flex flex-wrap items-center justify-between gap-2">
               <button
                 type="button"
                 onClick={() => selectionnerModule(null)}
@@ -447,12 +447,12 @@ export default function HubChantierTerrassePage() {
   return (
     <Suspense
       fallback={
-        <div className="-mt-4 -mb-12 -mx-4 sm:mx-0 min-h-screen bg-[#120F0D] text-[#F5EFEA] px-4 py-6 sm:py-8 transition-colors">
+        <div className="-mt-4 -mb-12 -mx-4 sm:mx-0 min-h-screen bg-[#09090b] text-[#F5EFEA] px-4 py-6 sm:py-8 transition-colors">
           <div className="mx-auto w-full max-w-5xl">
-            <div className="flex min-h-72 items-center justify-center rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511] p-8 shadow-[0_10px_30px_rgba(0,0,0,0.04)]">
+            <div className="flex min-h-72 items-center justify-center rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b] p-8 shadow-[0_10px_30px_rgba(0,0,0,0.04)]">
               <div className="flex flex-col items-center gap-3">
                 <div className="h-10 w-10 animate-spin rounded-full border-3 border-[#D97732] border-t-transparent" />
-                <p className="text-sm font-medium text-[#8E7F74]">
+                <p className="text-sm font-medium text-[#a1a1aa]">
                   Initialisation du Hub Terrasse...
                 </p>
               </div>

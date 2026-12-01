@@ -67,8 +67,8 @@ export default function TerrasseMeteoModule({
   return (
     <div className="space-y-6 animate-in fade-in duration-200">
       {/* 1. Conditions Météo du Site Terrasse */}
-      <section className="rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511] p-5 sm:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
+      <section className="rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b] p-5 sm:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#27272a] pb-4">
           <div className="flex items-center gap-3">
             <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#D96B27]/20 bg-[#D96B27]/10 text-[#D96B27]">
               <CloudSun className="h-6 w-6" />
@@ -83,7 +83,7 @@ export default function TerrasseMeteoModule({
             </div>
           </div>
 
-          <div className="flex items-center gap-2 rounded-xl bg-[#120F0D] px-3.5 py-1.5 border border-white/10">
+          <div className="flex items-center gap-2 rounded-xl bg-[#27272a] px-3.5 py-1.5 border border-[#3f3f46]">
             <MapPin className="h-4 w-4 text-[#D96B27]" />
             <span className="text-xs font-semibold text-[#F5EFEA] truncate max-w-xs">
               {adresseChantier || "Adresse non configurée"}
@@ -101,35 +101,35 @@ export default function TerrasseMeteoModule({
           <div className="mt-5 space-y-5">
             {/* Cartouches Météo du jour */}
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <div className="rounded-2xl border border-white/10 bg-[#120F0D] p-4 text-center">
+              <div className="rounded-2xl border border-[#3f3f46] bg-[#27272a] p-4 text-center">
                 <Thermometer className="mx-auto h-5 w-5 text-amber-600 mb-1" />
-                <p className="text-[11px] font-semibold text-[#8E7F74]">Température</p>
+                <p className="text-[11px] font-semibold text-[#a1a1aa]">Température</p>
                 <p className="text-2xl font-bold text-[#F5EFEA]">{texteDegre(tempActuelle)}</p>
               </div>
 
-              <div className="rounded-2xl border border-white/10 bg-[#120F0D] p-4 text-center">
+              <div className="rounded-2xl border border-[#3f3f46] bg-[#27272a] p-4 text-center">
                 <CloudRain className="mx-auto h-5 w-5 text-sky-600 mb-1" />
-                <p className="text-[11px] font-semibold text-[#8E7F74]">Précipitations</p>
+                <p className="text-[11px] font-semibold text-[#a1a1aa]">Précipitations</p>
                 <p className="text-2xl font-bold text-[#F5EFEA]">
                   {texteMm(meteo.cumulPluie ?? 0)}
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-white/10 bg-[#120F0D] p-4 text-center">
+              <div className="rounded-2xl border border-[#3f3f46] bg-[#27272a] p-4 text-center">
                 <Wind className="mx-auto h-5 w-5 text-teal-600 mb-1" />
-                <p className="text-[11px] font-semibold text-[#8E7F74]">Vent max</p>
+                <p className="text-[11px] font-semibold text-[#a1a1aa]">Vent max</p>
                 <p className="text-2xl font-bold text-[#F5EFEA]">{texteKmh(ventActuel)}</p>
               </div>
 
-              <div className="rounded-2xl border border-white/10 bg-[#120F0D] p-4 text-center">
+              <div className="rounded-2xl border border-[#3f3f46] bg-[#27272a] p-4 text-center">
                 <CloudSun className="mx-auto h-5 w-5 text-[#D96B27] mb-1" />
-                <p className="text-[11px] font-semibold text-[#8E7F74]">Conditions</p>
+                <p className="text-[11px] font-semibold text-[#a1a1aa]">Conditions</p>
                 <p className="text-sm font-bold text-[#F5EFEA] mt-1">{meteo.conditions}</p>
               </div>
             </div>
 
             {/* Vigilance Spécifique DTU 51.4 Terrasse */}
-            <div className="rounded-2xl border border-white/10 bg-[#1B1511] p-4">
+            <div className="rounded-2xl border border-[#27272a] bg-[#18181b] p-4">
               <div className="flex items-center gap-2 mb-3">
                 <ShieldAlert className="h-4 w-4 text-[#D96B27]" />
                 <h4 className="text-xs font-bold uppercase tracking-wider text-[#F5EFEA]">
@@ -198,8 +198,8 @@ export default function TerrasseMeteoModule({
       </section>
 
       {/* 2. Rapports Officiels d'Intempéries BTP rattachés à ce chantier */}
-      <section className="rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511] p-5 sm:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
-        <h4 className="mb-4 text-xs font-bold uppercase tracking-wider text-[#8E7F74]">
+      <section className="rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b] p-5 sm:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
+        <h4 className="mb-4 text-xs font-bold uppercase tracking-wider text-[#a1a1aa]">
           Arrêts de Travail & Déclarations Intempéries BTP du Chantier
         </h4>
         <RapportsIntemperiesListe chantierId={chantierId} variante="clair" />

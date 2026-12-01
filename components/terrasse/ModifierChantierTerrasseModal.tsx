@@ -285,11 +285,11 @@ export default function ModifierChantierTerrasseModal({
       onClick={onFermer}
     >
       <div
-        className="relative w-full max-w-lg sm:max-w-xl md:max-w-2xl min-w-0 max-h-[92vh] sm:max-h-[88vh] overflow-hidden rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511] text-[#F5EFEA] shadow-[0_25px_60px_rgba(0,0,0,0.15)] animate-in zoom-in-95 duration-150 flex flex-col"
+        className="relative w-full max-w-lg sm:max-w-xl md:max-w-2xl min-w-0 max-h-[92vh] sm:max-h-[88vh] overflow-hidden rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b] text-[#F5EFEA] shadow-[0_25px_60px_rgba(0,0,0,0.15)] animate-in zoom-in-95 duration-150 flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* En-tête harmonisé BNA clair avec identité Terrasse */}
-        <div className="border-b border-white/10 bg-[#120F0D] px-4 py-3.5 sm:px-6 sm:py-4 shrink-0 min-w-0">
+        <div className="border-b border-[#3f3f46] bg-[#27272a] px-4 py-3.5 sm:px-6 sm:py-4 shrink-0 min-w-0">
           <div className="flex items-center justify-between gap-3 min-w-0">
             <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
               <span className="flex h-9 w-9 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl border border-[#D96B27]/20 bg-[#D96B27]/10 text-[#D96B27]">
@@ -310,7 +310,7 @@ export default function ModifierChantierTerrasseModal({
             <button
               type="button"
               onClick={onFermer}
-              className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl text-gray-400 transition-colors hover:bg-[#221B17] hover:text-[#F5EFEA]"
+              className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl text-gray-400 transition-colors hover:bg-[#27272a] hover:text-[#F5EFEA]"
               aria-label="Fermer"
             >
               <X className="h-4 w-4 sm:h-5 sm:w-5" />
@@ -333,7 +333,7 @@ export default function ModifierChantierTerrasseModal({
 
           {/* Section 1 : Identification du Projet */}
           <div className="space-y-3 sm:space-y-4 min-w-0">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#8E7F74] border-b border-white/10 pb-1.5 min-w-0">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#a1a1aa] border-b border-[#27272a] pb-1.5 min-w-0">
               <Layers3 className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#D96B27] shrink-0" />
               <span className="truncate">Identification du Projet Terrasse</span>
             </div>
@@ -341,7 +341,7 @@ export default function ModifierChantierTerrasseModal({
             <div className="min-w-0">
               <label
                 htmlFor="mod-t-nom-chantier"
-                className="mb-1 sm:mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#8E7F74]"
+                className="mb-1 sm:mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#a1a1aa]"
               >
                 Nom du chantier <span className="text-[#D96B27]">*</span>
               </label>
@@ -352,7 +352,7 @@ export default function ModifierChantierTerrasseModal({
                 onChange={(e) => setNom(e.target.value)}
                 placeholder="Ex. Terrasse Bois Pin CL4 — Villa Cap Ferret"
                 required
-                className="w-full min-w-0 max-w-full rounded-xl border border-white/10 bg-[#1B1511] px-3.5 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-medium text-[#F5EFEA] placeholder:text-gray-400 focus:border-[#D96B27] focus:outline-none focus:ring-2 focus:ring-[#B85B2B]/20 box-border"
+                className="w-full min-w-0 max-w-full rounded-xl border border-[#27272a] bg-[#18181b] px-3.5 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-medium text-[#F5EFEA] placeholder:text-gray-400 focus:border-[#D96B27] focus:outline-none focus:ring-2 focus:ring-[#B85B2B]/20 box-border"
               />
             </div>
 
@@ -360,7 +360,7 @@ export default function ModifierChantierTerrasseModal({
               <div className="min-w-0">
                 <label
                   htmlFor="mod-t-client"
-                  className="mb-1 sm:mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#8E7F74]"
+                  className="mb-1 sm:mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#a1a1aa]"
                 >
                   Client associé <span className="text-[#D96B27]">*</span>
                 </label>
@@ -369,7 +369,7 @@ export default function ModifierChantierTerrasseModal({
                   value={clientId}
                   onChange={(e) => setClientId(e.target.value)}
                   required
-                  className="w-full min-w-0 max-w-full rounded-xl border border-white/10 bg-[#1B1511] px-3 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-medium text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none focus:ring-2 focus:ring-[#B85B2B]/20 box-border truncate"
+                  className="w-full min-w-0 max-w-full rounded-xl border border-[#27272a] bg-[#18181b] px-3 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-medium text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none focus:ring-2 focus:ring-[#B85B2B]/20 box-border truncate"
                 >
                   <option value="">— Sélectionner un client —</option>
                   {clients.map((c) => (
@@ -383,7 +383,7 @@ export default function ModifierChantierTerrasseModal({
               <div className="min-w-0">
                 <label
                   htmlFor="mod-t-statut"
-                  className="mb-1 sm:mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#8E7F74]"
+                  className="mb-1 sm:mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#a1a1aa]"
                 >
                   Statut du chantier
                 </label>
@@ -393,7 +393,7 @@ export default function ModifierChantierTerrasseModal({
                   onChange={(e) =>
                     setStatut(e.target.value as "prevu" | "en_cours" | "termine")
                   }
-                  className="w-full min-w-0 max-w-full rounded-xl border border-white/10 bg-[#1B1511] px-3 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-medium text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none focus:ring-2 focus:ring-[#B85B2B]/20 box-border truncate"
+                  className="w-full min-w-0 max-w-full rounded-xl border border-[#27272a] bg-[#18181b] px-3 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-medium text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none focus:ring-2 focus:ring-[#B85B2B]/20 box-border truncate"
                 >
                   <option value="prevu">Prévu (Non démarré)</option>
                   <option value="en_cours">En cours de réalisation</option>
@@ -405,7 +405,7 @@ export default function ModifierChantierTerrasseModal({
 
           {/* Section 2 : Localisation & Calendrier */}
           <div className="space-y-3 sm:space-y-4 pt-1 sm:pt-2 min-w-0">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#8E7F74] border-b border-white/10 pb-1.5 min-w-0">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#a1a1aa] border-b border-[#27272a] pb-1.5 min-w-0">
               <MapPin className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#D96B27] shrink-0" />
               <span className="truncate">Localisation & Calendrier</span>
             </div>
@@ -413,7 +413,7 @@ export default function ModifierChantierTerrasseModal({
             <div className="min-w-0">
               <label
                 htmlFor="mod-t-adresse"
-                className="mb-1 sm:mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#8E7F74]"
+                className="mb-1 sm:mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#a1a1aa]"
               >
                 Adresse du site des travaux
               </label>
@@ -423,9 +423,9 @@ export default function ModifierChantierTerrasseModal({
                 value={adresse}
                 onChange={(e) => setAdresse(e.target.value)}
                 placeholder="Ex. 18 Allée des Pins, 33950 Lège-Cap-Ferret"
-                className="w-full min-w-0 max-w-full rounded-xl border border-white/10 bg-[#1B1511] px-3.5 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-medium text-[#F5EFEA] placeholder:text-gray-400 focus:border-[#D96B27] focus:outline-none focus:ring-2 focus:ring-[#B85B2B]/20 box-border"
+                className="w-full min-w-0 max-w-full rounded-xl border border-[#27272a] bg-[#18181b] px-3.5 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-medium text-[#F5EFEA] placeholder:text-gray-400 focus:border-[#D96B27] focus:outline-none focus:ring-2 focus:ring-[#B85B2B]/20 box-border"
               />
-              <p className="mt-1 text-[11px] text-[#8E7F74] truncate">
+              <p className="mt-1 text-[11px] text-[#a1a1aa] truncate">
                 L&apos;adresse alimente dynamiquement le calcul du guidage GPS Google Maps Directions API.
               </p>
             </div>
@@ -434,7 +434,7 @@ export default function ModifierChantierTerrasseModal({
               <div className="min-w-0">
                 <label
                   htmlFor="mod-t-date-debut"
-                  className="mb-1 sm:mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#8E7F74]"
+                  className="mb-1 sm:mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#a1a1aa]"
                 >
                   Date début prévue
                 </label>
@@ -443,14 +443,14 @@ export default function ModifierChantierTerrasseModal({
                   type="date"
                   value={dateDebut}
                   onChange={(e) => setDateDebut(e.target.value)}
-                  className="w-full min-w-0 max-w-full rounded-xl border border-white/10 bg-[#1B1511] px-3 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-medium text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none focus:ring-2 focus:ring-[#B85B2B]/20 box-border"
+                  className="w-full min-w-0 max-w-full rounded-xl border border-[#27272a] bg-[#18181b] px-3 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-medium text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none focus:ring-2 focus:ring-[#B85B2B]/20 box-border"
                 />
               </div>
 
               <div className="min-w-0">
                 <label
                   htmlFor="mod-t-date-fin"
-                  className="mb-1 sm:mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#8E7F74]"
+                  className="mb-1 sm:mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#a1a1aa]"
                 >
                   Date fin estimée
                 </label>
@@ -459,7 +459,7 @@ export default function ModifierChantierTerrasseModal({
                   type="date"
                   value={dateFin}
                   onChange={(e) => setDateFin(e.target.value)}
-                  className="w-full min-w-0 max-w-full rounded-xl border border-white/10 bg-[#1B1511] px-3 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-medium text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none focus:ring-2 focus:ring-[#B85B2B]/20 box-border"
+                  className="w-full min-w-0 max-w-full rounded-xl border border-[#27272a] bg-[#18181b] px-3 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-medium text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none focus:ring-2 focus:ring-[#B85B2B]/20 box-border"
                 />
               </div>
             </div>
@@ -467,7 +467,7 @@ export default function ModifierChantierTerrasseModal({
 
           {/* Section 3 : Spécifications Matériaux & Sol (Terrasse DTU 51.4) */}
           <div className="space-y-3 sm:space-y-4 pt-1 sm:pt-2 min-w-0">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#8E7F74] border-b border-white/10 pb-1.5 min-w-0">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#a1a1aa] border-b border-[#27272a] pb-1.5 min-w-0">
               <TreePine className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#D96B27] shrink-0" />
               <span className="truncate">Paramètres Métier Terrasse (DTU 51.4)</span>
             </div>
@@ -476,7 +476,7 @@ export default function ModifierChantierTerrasseModal({
               <div className="min-w-0">
                 <label
                   htmlFor="mod-t-essence"
-                  className="mb-1 sm:mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#8E7F74]"
+                  className="mb-1 sm:mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#a1a1aa]"
                 >
                   Essence de bois
                 </label>
@@ -484,7 +484,7 @@ export default function ModifierChantierTerrasseModal({
                   id="mod-t-essence"
                   value={essenceBois}
                   onChange={(e) => setEssenceBois(e.target.value)}
-                  className="w-full min-w-0 max-w-full rounded-xl border border-white/10 bg-[#1B1511] px-3 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-medium text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none focus:ring-2 focus:ring-[#B85B2B]/20 box-border truncate"
+                  className="w-full min-w-0 max-w-full rounded-xl border border-[#27272a] bg-[#18181b] px-3 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-medium text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none focus:ring-2 focus:ring-[#B85B2B]/20 box-border truncate"
                 >
                   <option value="pin_cl4">Pin sylvestre traité Classe 4</option>
                   <option value="douglas">Douglas hors aubier (Cl. 3b)</option>
@@ -499,7 +499,7 @@ export default function ModifierChantierTerrasseModal({
               <div className="min-w-0">
                 <label
                   htmlFor="mod-t-sol"
-                  className="mb-1 sm:mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#8E7F74]"
+                  className="mb-1 sm:mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#a1a1aa]"
                 >
                   Type de support de sol
                 </label>
@@ -507,7 +507,7 @@ export default function ModifierChantierTerrasseModal({
                   id="mod-t-sol"
                   value={typeSol}
                   onChange={(e) => setTypeSol(e.target.value)}
-                  className="w-full min-w-0 max-w-full rounded-xl border border-white/10 bg-[#1B1511] px-3 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-medium text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none focus:ring-2 focus:ring-[#B85B2B]/20 box-border truncate"
+                  className="w-full min-w-0 max-w-full rounded-xl border border-[#27272a] bg-[#18181b] px-3 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-medium text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none focus:ring-2 focus:ring-[#B85B2B]/20 box-border truncate"
                 >
                   <option value="dalle_beton">Dalle béton existante</option>
                   <option value="terre_stabilisee">Sol naturel stabilisé / Géotextile</option>
@@ -521,7 +521,7 @@ export default function ModifierChantierTerrasseModal({
 
           {/* Section 4 : Contact & Notes */}
           <div className="space-y-3 sm:space-y-4 pt-1 sm:pt-2 min-w-0">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#8E7F74] border-b border-white/10 pb-1.5 min-w-0">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#a1a1aa] border-b border-[#27272a] pb-1.5 min-w-0">
               <Phone className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#D96B27] shrink-0" />
               <span className="truncate">Contact & Notes de Chantier</span>
             </div>
@@ -529,7 +529,7 @@ export default function ModifierChantierTerrasseModal({
             <div className="min-w-0">
               <label
                 htmlFor="mod-t-contact"
-                className="mb-1 sm:mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#8E7F74]"
+                className="mb-1 sm:mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#a1a1aa]"
               >
                 Contact sur place (Nom / Téléphone)
               </label>
@@ -539,14 +539,14 @@ export default function ModifierChantierTerrasseModal({
                 value={contactChantier}
                 onChange={(e) => setContactChantier(e.target.value)}
                 placeholder="Ex. Mme Martin - 06 98 76 54 32"
-                className="w-full min-w-0 max-w-full rounded-xl border border-white/10 bg-[#1B1511] px-3.5 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-medium text-[#F5EFEA] placeholder:text-gray-400 focus:border-[#D96B27] focus:outline-none focus:ring-2 focus:ring-[#B85B2B]/20 box-border"
+                className="w-full min-w-0 max-w-full rounded-xl border border-[#27272a] bg-[#18181b] px-3.5 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-medium text-[#F5EFEA] placeholder:text-gray-400 focus:border-[#D96B27] focus:outline-none focus:ring-2 focus:ring-[#B85B2B]/20 box-border"
               />
             </div>
 
             <div className="min-w-0">
               <label
                 htmlFor="mod-t-notes"
-                className="mb-1 sm:mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#8E7F74]"
+                className="mb-1 sm:mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#a1a1aa]"
               >
                 Notes de terrain / Accès terrasse
               </label>
@@ -556,19 +556,19 @@ export default function ModifierChantierTerrasseModal({
                 value={notesTerrain}
                 onChange={(e) => setNotesTerrain(e.target.value)}
                 placeholder="Ex. Accès par portillon latéral, dénivelé de 15cm côté piscine..."
-                className="w-full min-w-0 max-w-full rounded-xl border border-white/10 bg-[#1B1511] px-3.5 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-medium text-[#F5EFEA] placeholder:text-gray-400 focus:border-[#D96B27] focus:outline-none focus:ring-2 focus:ring-[#B85B2B]/20 resize-none box-border"
+                className="w-full min-w-0 max-w-full rounded-xl border border-[#27272a] bg-[#18181b] px-3.5 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-medium text-[#F5EFEA] placeholder:text-gray-400 focus:border-[#D96B27] focus:outline-none focus:ring-2 focus:ring-[#B85B2B]/20 resize-none box-border"
               />
             </div>
           </div>
         </form>
 
         {/* Pied de modale : Responsive vertical sur mobile, horizontal sur desktop */}
-        <div className="border-t border-white/10 bg-[#120F0D] px-4 py-3 sm:px-6 sm:py-4 shrink-0 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2.5 sm:gap-3 min-w-0">
+        <div className="border-t border-[#3f3f46] bg-[#27272a] px-4 py-3 sm:px-6 sm:py-4 shrink-0 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2.5 sm:gap-3 min-w-0">
           <button
             type="button"
             onClick={onFermer}
             disabled={enCours}
-            className="w-full sm:w-auto h-10 sm:h-9 px-4 inline-flex items-center justify-center rounded-xl border border-white/10 bg-[#1B1511] text-xs font-bold text-[#F5EFEA] hover:bg-[#120F0D] active:scale-[0.98] transition-all disabled:opacity-50"
+            className="w-full sm:w-auto h-10 sm:h-9 px-4 inline-flex items-center justify-center rounded-xl border border-[#3f3f46] bg-[#18181b] text-xs font-bold text-[#F5EFEA] hover:bg-[#27272a] active:scale-[0.98] transition-all disabled:opacity-50"
           >
             Annuler
           </button>

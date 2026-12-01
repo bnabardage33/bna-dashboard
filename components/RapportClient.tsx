@@ -93,8 +93,8 @@ function statutFacadeClair(n: number): {
   }
   return {
     label: "À commencer",
-    cardClass: "border-white/10 bg-[#120F0D]",
-    textClass: "text-[#8E7F74]",
+    cardClass: "border-[#3f3f46] bg-[#27272a]",
+    textClass: "text-[#a1a1aa]",
   };
 }
 
@@ -379,13 +379,13 @@ export default function RapportClient({ chantierId }: { chantierId: string }) {
       )}
 
       {/* Action principale : générer le rapport */}
-      <div className="rounded-2xl border border-white/10 bg-[#1B1511] p-4 sm:p-5 shadow-[0_2px_8px_rgba(0,0,0,0.03)]">
+      <div className="rounded-2xl border border-[#27272a] bg-[#18181b] p-4 sm:p-5 shadow-[0_2px_8px_rgba(0,0,0,0.03)]">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="space-y-0.5">
             <h3 className="text-sm sm:text-base font-bold text-[#F5EFEA]">
               Rapport hebdomadaire client
             </h3>
-            <p className="text-xs text-[#8E7F74]">
+            <p className="text-xs text-[#a1a1aa]">
               Fige un snapshot de la semaine passée (lundi → dimanche) puis envoyez-le au client.
             </p>
           </div>
@@ -412,25 +412,25 @@ export default function RapportClient({ chantierId }: { chantierId: string }) {
       </div>
 
       {/* Liste des rapports existants */}
-      <div className="rounded-2xl border border-white/10 bg-[#1B1511] p-4 sm:p-5 shadow-[0_2px_8px_rgba(0,0,0,0.03)] space-y-3">
+      <div className="rounded-2xl border border-[#27272a] bg-[#18181b] p-4 sm:p-5 shadow-[0_2px_8px_rgba(0,0,0,0.03)] space-y-3">
         <div className="flex items-center justify-between">
           <p className="text-xs font-bold uppercase tracking-wider text-[#F5EFEA]">
             Rapports existants ({rapports.length})
           </p>
           {rapports.length > 0 && (
-            <span className="text-2xs font-semibold text-[#8E7F74]">
+            <span className="text-2xs font-semibold text-[#a1a1aa]">
               Sélectionnez un rapport pour le consulter
             </span>
           )}
         </div>
 
         {chargementListe ? (
-          <div className="flex items-center justify-center gap-2 py-6 text-xs text-[#8E7F74]">
+          <div className="flex items-center justify-center gap-2 py-6 text-xs text-[#a1a1aa]">
             <Loader2 className="h-4 w-4 animate-spin text-[#D96B27]" />
             <span>Chargement des rapports…</span>
           </div>
         ) : rapports.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-white/10 bg-[#120F0D] p-6 text-center text-xs text-[#8E7F74]">
+          <div className="rounded-xl border border-dashed border-[#3f3f46] bg-[#27272a] p-6 text-center text-xs text-[#a1a1aa]">
             Aucun rapport généré. Cliquez sur « Générer le rapport de la semaine passée » pour commencer.
           </div>
         ) : (
@@ -445,7 +445,7 @@ export default function RapportClient({ chantierId }: { chantierId: string }) {
                   className={`rounded-xl border p-3.5 text-left transition-all duration-150 ${
                     actif
                       ? "border-[#D96B27] bg-[#FFF7ED]/70 shadow-xs ring-1 ring-[#B85B2B]/30"
-                      : "border-white/10 bg-[#1B1511] hover:border-[#D96B27]/40 hover:bg-[#120F0D]"
+                      : "border-[#3f3f46] bg-[#18181b] hover:border-[#D96B27]/40 hover:bg-[#27272a]"
                   }`}
                 >
                   <p
@@ -470,7 +470,7 @@ export default function RapportClient({ chantierId }: { chantierId: string }) {
                       />
                       {r.statut === "envoye" ? "Envoyé" : "Brouillon"}
                     </span>
-                    <span className="text-2xs font-semibold font-mono text-[#8E7F74]">
+                    <span className="text-2xs font-semibold font-mono text-[#a1a1aa]">
                       {formatDateFr(r.created_at)}
                     </span>
                   </div>
@@ -485,7 +485,7 @@ export default function RapportClient({ chantierId }: { chantierId: string }) {
       {rapportSelectionne && snapshotSelectionne && (
         <div className="space-y-4">
           {/* En-tête du rapport sélectionné */}
-          <div className="rounded-2xl border border-white/10 bg-[#1B1511] p-4 sm:p-5 shadow-[0_2px_8px_rgba(0,0,0,0.03)]">
+          <div className="rounded-2xl border border-[#27272a] bg-[#18181b] p-4 sm:p-5 shadow-[0_2px_8px_rgba(0,0,0,0.03)]">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="space-y-1">
                 <h3 className="text-sm sm:text-base font-bold text-[#F5EFEA]">
@@ -513,7 +513,7 @@ export default function RapportClient({ chantierId }: { chantierId: string }) {
                       snapshot: snapshotSelectionne,
                     })
                   }
-                  className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-white/10 bg-[#1B1511] px-3.5 py-2 text-xs font-bold text-[#F5EFEA] hover:bg-[#120F0D] hover:border-[#D96B27]/40 hover:text-[#D96B27] shadow-2xs transition-colors active:scale-98"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[#3f3f46] bg-[#18181b] px-3.5 py-2 text-xs font-bold text-[#F5EFEA] hover:bg-[#27272a] hover:border-[#D96B27]/40 hover:text-[#D96B27] shadow-2xs transition-colors active:scale-98"
                 >
                   <Printer className="h-3.5 w-3.5 text-[#D96B27]" />
                   Aperçu PDF
@@ -524,7 +524,7 @@ export default function RapportClient({ chantierId }: { chantierId: string }) {
                     type="button"
                     onClick={sauvegarderMotPatron}
                     disabled={sauvegardeEnCours}
-                    className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-white/10 bg-[#1B1511] px-3.5 py-2 text-xs font-bold text-[#F5EFEA] hover:bg-[#120F0D] hover:border-[#D96B27]/40 hover:text-[#D96B27] shadow-2xs transition-colors active:scale-98 disabled:opacity-50"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[#3f3f46] bg-[#18181b] px-3.5 py-2 text-xs font-bold text-[#F5EFEA] hover:bg-[#27272a] hover:border-[#D96B27]/40 hover:text-[#D96B27] shadow-2xs transition-colors active:scale-98 disabled:opacity-50"
                   >
                     {sauvegardeEnCours ? (
                       <Loader2 className="h-3.5 w-3.5 animate-spin text-[#D96B27]" />
@@ -554,7 +554,7 @@ export default function RapportClient({ chantierId }: { chantierId: string }) {
             </div>
 
             {estEnvoye && (
-              <p className="mt-2.5 text-xs text-[#8E7F74] border-t border-white/10 pt-2">
+              <p className="mt-2.5 text-xs text-[#a1a1aa] border-t border-[#27272a] pt-2">
                 Ce rapport a été transmis au client. Il est désormais figé en lecture seule.
               </p>
             )}
@@ -570,52 +570,52 @@ export default function RapportClient({ chantierId }: { chantierId: string }) {
 
           {/* Indicateurs de synthèse : Delta, Avancement global et Temps */}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <div className="rounded-2xl border border-white/10 bg-[#1B1511] p-4 sm:p-5 shadow-[0_2px_8px_rgba(0,0,0,0.03)]">
-              <p className="text-3xs sm:text-2xs font-bold uppercase tracking-wider text-[#8E7F74]">
+            <div className="rounded-2xl border border-[#27272a] bg-[#18181b] p-4 sm:p-5 shadow-[0_2px_8px_rgba(0,0,0,0.03)]">
+              <p className="text-3xs sm:text-2xs font-bold uppercase tracking-wider text-[#a1a1aa]">
                 Avancement période
               </p>
               <p className="mt-1 text-2xl sm:text-3xl font-black text-[#D96B27]">
                 {snapshotSelectionne.avancement.delta > 0 ? "+" : ""}
                 {snapshotSelectionne.avancement.delta.toFixed(0)}%
               </p>
-              <p className="mt-0.5 text-xs text-[#8E7F74]">
+              <p className="mt-0.5 text-xs text-[#a1a1aa]">
                 {snapshotSelectionne.avancement.pct_debut.toFixed(0)}% →{" "}
                 {snapshotSelectionne.avancement.pct_fin.toFixed(0)}%
               </p>
             </div>
 
-            <div className="rounded-2xl border border-white/10 bg-[#1B1511] p-4 sm:p-5 shadow-[0_2px_8px_rgba(0,0,0,0.03)]">
-              <p className="text-3xs sm:text-2xs font-bold uppercase tracking-wider text-[#8E7F74]">
+            <div className="rounded-2xl border border-[#27272a] bg-[#18181b] p-4 sm:p-5 shadow-[0_2px_8px_rgba(0,0,0,0.03)]">
+              <p className="text-3xs sm:text-2xs font-bold uppercase tracking-wider text-[#a1a1aa]">
                 Avancement global
               </p>
               <p className="mt-1 text-2xl sm:text-3xl font-black text-[#F5EFEA]">
                 {snapshotSelectionne.avancement.pct_fin.toFixed(0)}%
               </p>
-              <p className="mt-0.5 text-xs text-[#8E7F74]">
+              <p className="mt-0.5 text-xs text-[#a1a1aa]">
                 {snapshotSelectionne.avancement.cases_cochees} case(s) cochée(s)
               </p>
             </div>
 
-            <div className="rounded-2xl border border-white/10 bg-[#1B1511] p-4 sm:p-5 shadow-[0_2px_8px_rgba(0,0,0,0.03)]">
-              <p className="text-3xs sm:text-2xs font-bold uppercase tracking-wider text-[#8E7F74]">
+            <div className="rounded-2xl border border-[#27272a] bg-[#18181b] p-4 sm:p-5 shadow-[0_2px_8px_rgba(0,0,0,0.03)]">
+              <p className="text-3xs sm:text-2xs font-bold uppercase tracking-wider text-[#a1a1aa]">
                 Temps de la semaine
               </p>
               <p className="mt-1 text-2xl sm:text-3xl font-black text-[#F5EFEA]">
                 {snapshotSelectionne.pointages.total_heures.toFixed(1)} h
               </p>
-              <p className="mt-0.5 text-xs text-[#8E7F74]">
+              <p className="mt-0.5 text-xs text-[#a1a1aa]">
                 {snapshotSelectionne.pointages.jours_pointes} jour(s) travaillé(s)
               </p>
             </div>
           </div>
 
           {/* Suivi des Façades (Façades dynamiques adaptées) */}
-          <div className="rounded-2xl border border-white/10 bg-[#1B1511] p-4 sm:p-5 shadow-[0_2px_8px_rgba(0,0,0,0.03)] space-y-3">
+          <div className="rounded-2xl border border-[#27272a] bg-[#18181b] p-4 sm:p-5 shadow-[0_2px_8px_rgba(0,0,0,0.03)] space-y-3">
             <div className="flex items-center justify-between">
               <p className="text-xs font-bold uppercase tracking-wider text-[#F5EFEA]">
                 Suivi des Façades
               </p>
-              <span className="text-3xs font-semibold text-[#8E7F74]">
+              <span className="text-3xs font-semibold text-[#a1a1aa]">
                 4 étapes techniques par façade
               </span>
             </div>
@@ -652,12 +652,12 @@ export default function RapportClient({ chantierId }: { chantierId: string }) {
           </div>
 
           {/* Photos de la semaine */}
-          <div className="rounded-2xl border border-white/10 bg-[#1B1511] p-4 sm:p-5 shadow-[0_2px_8px_rgba(0,0,0,0.03)] space-y-3">
+          <div className="rounded-2xl border border-[#27272a] bg-[#18181b] p-4 sm:p-5 shadow-[0_2px_8px_rgba(0,0,0,0.03)] space-y-3">
             <p className="text-xs font-bold uppercase tracking-wider text-[#F5EFEA]">
               Photos de la semaine
             </p>
             {snapshotSelectionne.photos.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-white/10 bg-[#120F0D] p-6 text-center text-xs text-[#8E7F74]">
+              <div className="rounded-xl border border-dashed border-[#3f3f46] bg-[#27272a] p-6 text-center text-xs text-[#a1a1aa]">
                 Aucune photo prise cette semaine.
               </div>
             ) : (
@@ -668,7 +668,7 @@ export default function RapportClient({ chantierId }: { chantierId: string }) {
                     href={photo.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group relative block rounded-xl overflow-hidden border border-white/10 bg-[#120F0D] p-1.5 transition-all hover:border-[#D96B27]/40 hover:shadow-sm"
+                    className="group relative block rounded-xl overflow-hidden border border-[#3f3f46] bg-[#27272a] p-1.5 transition-all hover:border-[#D96B27]/40 hover:shadow-sm"
                   >
                     <Image
                       src={photo.url}
@@ -677,7 +677,7 @@ export default function RapportClient({ chantierId }: { chantierId: string }) {
                       height={180}
                       className="aspect-video w-full rounded-lg object-cover transition-transform group-hover:scale-[1.02]"
                     />
-                    <span className="mt-1.5 block truncate text-xs font-medium text-[#B8A99E] px-1">
+                    <span className="mt-1.5 block truncate text-xs font-medium text-[#a1a1aa] px-1">
                       {photo.legende ||
                         (photo.date ? `Photo du ${formatDateFr(photo.date)}` : "Photo de chantier")}
                     </span>
@@ -690,25 +690,25 @@ export default function RapportClient({ chantierId }: { chantierId: string }) {
           {/* Météo & Intempéries */}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {/* Météo relevée */}
-            <div className="rounded-2xl border border-white/10 bg-[#1B1511] p-4 sm:p-5 shadow-[0_2px_8px_rgba(0,0,0,0.03)] space-y-2.5">
+            <div className="rounded-2xl border border-[#27272a] bg-[#18181b] p-4 sm:p-5 shadow-[0_2px_8px_rgba(0,0,0,0.03)] space-y-2.5">
               <p className="text-xs font-bold uppercase tracking-wider text-[#F5EFEA]">
                 Météo relevée
               </p>
               {snapshotSelectionne.pointages.meteo_relevee.length === 0 ? (
-                <p className="text-xs text-[#8E7F74] italic">Aucun relevé météo cette semaine.</p>
+                <p className="text-xs text-[#a1a1aa] italic">Aucun relevé météo cette semaine.</p>
               ) : (
                 <div className="flex flex-wrap gap-1.5">
                   {snapshotSelectionne.pointages.meteo_relevee.map((m) => (
                     <span
                       key={m}
-                      className="rounded-full border border-white/10 bg-[#120F0D] px-2.5 py-1 text-2xs font-semibold text-[#F5EFEA]"
+                      className="rounded-full border border-[#3f3f46] bg-[#27272a] px-2.5 py-1 text-2xs font-semibold text-[#F5EFEA]"
                     >
                       {m}
                     </span>
                   ))}
                 </div>
               )}
-              <p className="text-xs text-[#8E7F74] border-t border-white/10 pt-2">
+              <p className="text-xs text-[#a1a1aa] border-t border-[#27272a] pt-2">
                 {snapshotSelectionne.pointages.nb_pointages} pointage(s) · Coef météo moyen :{" "}
                 <span className="font-semibold text-[#F5EFEA]">
                   {snapshotSelectionne.pointages.coef_meteo_moyen ?? "—"}
@@ -717,7 +717,7 @@ export default function RapportClient({ chantierId }: { chantierId: string }) {
             </div>
 
             {/* Intempéries & Arrêts */}
-            <div className="rounded-2xl border border-white/10 bg-[#1B1511] p-4 sm:p-5 shadow-[0_2px_8px_rgba(0,0,0,0.03)] space-y-2.5">
+            <div className="rounded-2xl border border-[#27272a] bg-[#18181b] p-4 sm:p-5 shadow-[0_2px_8px_rgba(0,0,0,0.03)] space-y-2.5">
               <div className="flex items-center justify-between">
                 <p className="text-xs font-bold uppercase tracking-wider text-[#F5EFEA]">
                   Intempéries &amp; Arrêts
@@ -729,14 +729,14 @@ export default function RapportClient({ chantierId }: { chantierId: string }) {
                       <span className="capitalize">{snapshotSelectionne.intemperies.vigilance_max}</span>
                     </span>
                   ) : (
-                    <span className="rounded-full border border-white/10 bg-[#120F0D] px-2 py-0.5 text-3xs font-semibold uppercase text-[#8E7F74]">
+                    <span className="rounded-full border border-[#3f3f46] bg-[#27272a] px-2 py-0.5 text-3xs font-semibold uppercase text-[#a1a1aa]">
                       Vigilance indisponible
                     </span>
                   ))}
               </div>
 
               {snapshotSelectionne.intemperies.jours_arret_total === 0 ? (
-                <p className="text-xs text-[#8E7F74] italic">
+                <p className="text-xs text-[#a1a1aa] italic">
                   Aucune interruption météo constatée cette semaine.
                 </p>
               ) : (
@@ -745,7 +745,7 @@ export default function RapportClient({ chantierId }: { chantierId: string }) {
                     <p className="text-2xl font-black text-[#D96B27]">
                       {snapshotSelectionne.intemperies.jours_arret_total} jour(s)
                     </p>
-                    <p className="text-xs text-[#8E7F74]">d&apos;arrêt lié à la météo</p>
+                    <p className="text-xs text-[#a1a1aa]">d&apos;arrêt lié à la météo</p>
                   </div>
 
                   <div className="space-y-1.5 pt-1">
@@ -754,13 +754,13 @@ export default function RapportClient({ chantierId }: { chantierId: string }) {
                       .map((j) => (
                         <div
                           key={j.date}
-                          className="rounded-xl border border-white/10 bg-[#120F0D] p-2.5 text-xs text-[#F5EFEA]"
+                          className="rounded-xl border border-[#3f3f46] bg-[#27272a] p-2.5 text-xs text-[#F5EFEA]"
                         >
                           <div className="flex items-center justify-between">
                             <span className="font-bold text-[#F5EFEA]">{j.date}</span>
                             <span>{EMOJI_VIGILANCE[j.vigilance] ?? "⚪"}</span>
                           </div>
-                          <p className="mt-1 line-clamp-2 text-xs text-[#B8A99E]">{j.motif}</p>
+                          <p className="mt-1 line-clamp-2 text-xs text-[#a1a1aa]">{j.motif}</p>
                         </div>
                       ))}
                   </div>
@@ -772,29 +772,29 @@ export default function RapportClient({ chantierId }: { chantierId: string }) {
           {/* Observations & Mot du patron pour le client */}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {/* Observations de la semaine */}
-            <div className="rounded-2xl border border-white/10 bg-[#1B1511] p-4 sm:p-5 shadow-[0_2px_8px_rgba(0,0,0,0.03)] space-y-2.5">
+            <div className="rounded-2xl border border-[#27272a] bg-[#18181b] p-4 sm:p-5 shadow-[0_2px_8px_rgba(0,0,0,0.03)] space-y-2.5">
               <p className="text-xs font-bold uppercase tracking-wider text-[#F5EFEA]">
                 Observations de la semaine
               </p>
               {snapshotSelectionne.communication.observations ? (
-                <div className="rounded-xl border border-white/10 bg-[#120F0D] p-3.5">
+                <div className="rounded-xl border border-[#3f3f46] bg-[#27272a] p-3.5">
                   <p className="whitespace-pre-wrap text-xs sm:text-sm text-[#F5EFEA] leading-relaxed">
                     {snapshotSelectionne.communication.observations}
                   </p>
                 </div>
               ) : (
-                <p className="text-xs text-[#8E7F74] italic">Aucune observation enregistrée.</p>
+                <p className="text-xs text-[#a1a1aa] italic">Aucune observation enregistrée.</p>
               )}
             </div>
 
             {/* Mot du patron pour le client */}
-            <div className="rounded-2xl border border-white/10 bg-[#1B1511] p-4 sm:p-5 shadow-[0_2px_8px_rgba(0,0,0,0.03)] space-y-2.5">
+            <div className="rounded-2xl border border-[#27272a] bg-[#18181b] p-4 sm:p-5 shadow-[0_2px_8px_rgba(0,0,0,0.03)] space-y-2.5">
               <div className="flex items-center justify-between">
                 <p className="text-xs font-bold uppercase tracking-wider text-[#F5EFEA]">
                   Mot du patron pour le client
                 </p>
                 {estEnvoye && (
-                  <span className="text-3xs font-semibold text-[#8E7F74]">
+                  <span className="text-3xs font-semibold text-[#a1a1aa]">
                     Lecture seule
                   </span>
                 )}
@@ -808,7 +808,7 @@ export default function RapportClient({ chantierId }: { chantierId: string }) {
                 disabled={estEnvoye}
                 rows={4}
                 placeholder="Un mot personnel pour accompagner ce rapport…"
-                className="w-full rounded-xl border border-white/10 bg-[#120F0D] px-3.5 py-2.5 text-xs sm:text-sm text-[#F5EFEA] placeholder-[#999999] focus:border-[#D96B27] focus:bg-[#1E1916] focus:outline-none focus:ring-1 focus:ring-[#B85B2B]/30 disabled:bg-[#221B17] disabled:text-[#8E7F74] disabled:cursor-not-allowed transition-all"
+                className="w-full rounded-xl border border-[#3f3f46] bg-[#27272a] px-3.5 py-2.5 text-xs sm:text-sm text-[#F5EFEA] placeholder-[#999999] focus:border-[#D96B27] focus:bg-[#18181b] focus:outline-none focus:ring-1 focus:ring-[#B85B2B]/30 disabled:bg-[#27272a] disabled:text-[#a1a1aa] disabled:cursor-not-allowed transition-all"
               />
               {statutSauvegarde === "ok" && (
                 <p className="text-xs font-semibold text-emerald-300">✓ Mot enregistré avec succès.</p>
@@ -817,7 +817,7 @@ export default function RapportClient({ chantierId }: { chantierId: string }) {
                 <p className="text-xs font-semibold text-rose-600">✕ Échec de l&apos;enregistrement.</p>
               )}
               {estEnvoye && (
-                <p className="text-xs text-[#8E7F74]">
+                <p className="text-xs text-[#a1a1aa]">
                   Ce message est figé car le rapport a déjà été transmis au client.
                 </p>
               )}
@@ -835,7 +835,7 @@ export default function RapportClient({ chantierId }: { chantierId: string }) {
           className="fixed inset-0 z-[210] flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs animate-in fade-in duration-150"
         >
           <div
-            className="w-full max-w-md rounded-2xl border border-white/10 bg-[#1B1511] p-5 sm:p-6 shadow-2xl space-y-4"
+            className="w-full max-w-md rounded-2xl border border-[#27272a] bg-[#18181b] p-5 sm:p-6 shadow-2xl space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-3">
@@ -850,7 +850,7 @@ export default function RapportClient({ chantierId }: { chantierId: string }) {
                   >
                     Envoyer le rapport au client ?
                   </h3>
-                  <p className="text-xs text-[#8E7F74]">
+                  <p className="text-xs text-[#a1a1aa]">
                     Transmission officielle du compte-rendu hebdomadaire
                   </p>
                 </div>
@@ -859,14 +859,14 @@ export default function RapportClient({ chantierId }: { chantierId: string }) {
                 type="button"
                 onClick={() => !envoiEnCours && setModaleEnvoiOuverte(false)}
                 disabled={envoiEnCours}
-                className="rounded-lg p-1.5 text-[#8E7F74] hover:bg-[#221B17] hover:text-[#B8A99E] transition-colors disabled:opacity-50"
+                className="rounded-lg p-1.5 text-[#a1a1aa] hover:bg-[#27272a] hover:text-[#a1a1aa] transition-colors disabled:opacity-50"
                 aria-label="Fermer"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="rounded-xl border border-slate-100 bg-[#F9F9F8] p-3.5 text-xs text-[#B8A99E] space-y-1.5">
+            <div className="rounded-xl border border-slate-100 bg-[#F9F9F8] p-3.5 text-xs text-[#a1a1aa] space-y-1.5">
               <p>
                 Le rapport <strong className="font-bold text-[#F5EFEA]">{rapportSelectionne?.semaine_label}</strong> sera transmis au client avec votre mot personnalisé.
               </p>
@@ -880,7 +880,7 @@ export default function RapportClient({ chantierId }: { chantierId: string }) {
                 type="button"
                 onClick={() => setModaleEnvoiOuverte(false)}
                 disabled={envoiEnCours}
-                className="h-10 px-4 rounded-xl border border-white/10 bg-[#1B1511] text-xs font-semibold text-[#B8A99E] hover:bg-[#120F0D] transition-colors disabled:opacity-50"
+                className="h-10 px-4 rounded-xl border border-[#3f3f46] bg-[#18181b] text-xs font-semibold text-[#a1a1aa] hover:bg-[#27272a] transition-colors disabled:opacity-50"
               >
                 Annuler
               </button>
@@ -909,10 +909,10 @@ export default function RapportClient({ chantierId }: { chantierId: string }) {
 
       {/* Overlay : aperçu PDF (rendu clair client) */}
       {apercu && (
-        <div className="fixed inset-0 z-[220] overflow-y-auto bg-slate-900/80 p-4 sm:p-6 print:overflow-visible print:bg-[#1B1511] print:p-0 backdrop-blur-xs">
+        <div className="fixed inset-0 z-[220] overflow-y-auto bg-slate-900/80 p-4 sm:p-6 print:overflow-visible print:bg-[#18181b] print:p-0 backdrop-blur-xs">
           <style>{STYLES_PRINT_RAPPORT}</style>
 
-          <div className="mx-auto mb-4 flex max-w-[860px] items-center justify-between gap-3 print:hidden bg-white/95 backdrop-blur-sm rounded-2xl p-4 border border-white/10 shadow-lg">
+          <div className="mx-auto mb-4 flex max-w-[860px] items-center justify-between gap-3 print:hidden bg-white/95 backdrop-blur-sm rounded-2xl p-4 border border-[#27272a] shadow-lg">
             <p className="text-sm font-bold text-[#F5EFEA]">{apercu.titre}</p>
             <div className="flex items-center gap-2">
               <button
@@ -928,7 +928,7 @@ export default function RapportClient({ chantierId }: { chantierId: string }) {
               <button
                 type="button"
                 onClick={() => setApercu(null)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#1B1511] px-3.5 py-2 text-xs font-semibold text-[#B8A99E] hover:bg-[#120F0D] transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#3f3f46] bg-[#18181b] px-3.5 py-2 text-xs font-semibold text-[#a1a1aa] hover:bg-[#27272a] transition-colors"
               >
                 <X className="h-3.5 w-3.5" />
                 Fermer

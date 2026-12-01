@@ -124,34 +124,34 @@ export default function TerrasseQuantitatifTable({
     <div className="space-y-4">
       {/* Grille de synthèse KPIs */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-        <div className="rounded-2xl border border-white/10 bg-[#1B1511] p-3 text-center shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
-          <p className="text-3xs font-semibold uppercase tracking-wider text-[#8E7F74]">Surface platelage</p>
+        <div className="rounded-2xl border border-[#27272a] bg-[#18181b] p-3 text-center shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
+          <p className="text-3xs font-semibold uppercase tracking-wider text-[#a1a1aa]">Surface platelage</p>
           <p className="mt-1 text-lg font-bold text-[#F5EFEA]">{resultat.surfaceNetteM2} m²</p>
-          <p className="text-3xs text-[#8E7F74]">Brut : {resultat.surfaceBruteM2} m²</p>
+          <p className="text-3xs text-[#a1a1aa]">Brut : {resultat.surfaceBruteM2} m²</p>
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-[#1B1511] p-3 text-center shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
+        <div className="rounded-2xl border border-[#27272a] bg-[#18181b] p-3 text-center shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
           <p className="text-3xs font-semibold uppercase tracking-wider text-[#D96B27]">Lames à commander</p>
           <p className="mt-1 text-lg font-bold text-[#D96B27]">{resultat.lames.surfaceACommanderM2} m²</p>
-          <p className="text-3xs text-[#8E7F74]">{resultat.lames.nbLamesStandard} lames std</p>
+          <p className="text-3xs text-[#a1a1aa]">{resultat.lames.nbLamesStandard} lames std</p>
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-[#1B1511] p-3 text-center shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
+        <div className="rounded-2xl border border-[#27272a] bg-[#18181b] p-3 text-center shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
           <p className="text-3xs font-semibold uppercase tracking-wider text-[#D96B27]">Lambourdes</p>
           <p className="mt-1 text-lg font-bold text-[#F5EFEA]">{resultat.lambourdes.lineaireAvecChutesMl} ml</p>
-          <p className="text-3xs text-[#8E7F74]">{resultat.lambourdes.nbBarres} barres</p>
+          <p className="text-3xs text-[#a1a1aa]">{resultat.lambourdes.nbBarres} barres</p>
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-[#1B1511] p-3 text-center shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
-          <p className="text-3xs font-semibold uppercase tracking-wider text-[#8E7F74]">Plots réglables</p>
+        <div className="rounded-2xl border border-[#27272a] bg-[#18181b] p-3 text-center shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
+          <p className="text-3xs font-semibold uppercase tracking-wider text-[#a1a1aa]">Plots réglables</p>
           <p className="mt-1 text-lg font-bold text-[#F5EFEA]">{resultat.plots.nbPlotsTotal} u</p>
-          <p className="text-3xs text-[#8E7F74]">{resultat.plots.densiteParM2} / m²</p>
+          <p className="text-3xs text-[#a1a1aa]">{resultat.plots.densiteParM2} / m²</p>
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-[#1B1511] p-3 text-center shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
-          <p className="text-3xs font-semibold uppercase tracking-wider text-[#8E7F74]">Fixations</p>
+        <div className="rounded-2xl border border-[#27272a] bg-[#18181b] p-3 text-center shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
+          <p className="text-3xs font-semibold uppercase tracking-wider text-[#a1a1aa]">Fixations</p>
           <p className="mt-1 text-lg font-bold text-[#F5EFEA]">{resultat.fixations.nbVisOuClipsTotal} u</p>
-          <p className="text-3xs text-[#8E7F74]">{resultat.fixations.nbBoites} boîtes</p>
+          <p className="text-3xs text-[#a1a1aa]">{resultat.fixations.nbBoites} boîtes</p>
         </div>
 
         <div className="rounded-2xl border border-emerald-200 bg-emerald-500/15/60 p-3 text-center shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
@@ -167,7 +167,7 @@ export default function TerrasseQuantitatifTable({
       {resultat.terrassePro && (
         <div className="space-y-3">
           <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
-            <div className="rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511] p-3.5 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
+            <div className="rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b] p-3.5 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
               <p className="text-3xs font-bold uppercase tracking-wider text-sky-700">
                 1. Quantitatif Net Géométrique (Q_net)
               </p>
@@ -179,13 +179,13 @@ export default function TerrasseQuantitatifTable({
                 (réservations déduites :{" "}
                 {resultat.terrassePro.quantities.geometricNet.reservationsDeductedAreaM2} m²)
               </p>
-              <p className="mt-0.5 text-3xs text-[#8E7F74]">
+              <p className="mt-0.5 text-3xs text-[#a1a1aa]">
                 Lames nettes : {resultat.terrassePro.quantities.geometricNet.totalBladeNetLinearMeters} ml •{" "}
                 Segments posés : {resultat.terrassePro.geometry.blades.length} (tous ≥ 400 mm)
               </p>
             </div>
 
-            <div className="rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511] p-3.5 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
+            <div className="rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b] p-3.5 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
               <p className="text-3xs font-bold uppercase tracking-wider text-[#D96B27]">
                 2. Quantitatif Technique Découpe 1D (Q_tech)
               </p>
@@ -199,7 +199,7 @@ export default function TerrasseQuantitatifTable({
                   {resultat.terrassePro.quantities.technicalCut.joistsByCommercialLength[0]?.count ?? 0} lambourdes
                 </span>
               </p>
-              <p className="mt-0.5 text-3xs text-[#8E7F74]">
+              <p className="mt-0.5 text-3xs text-[#a1a1aa]">
                 Chute lames : {resultat.terrassePro.quantities.technicalCut.globalBladeWasteRatePercent}% •{" "}
                 Chutes réemployées ♻️ :{" "}
                 <span className="font-bold text-emerald-300">
@@ -208,7 +208,7 @@ export default function TerrasseQuantitatifTable({
               </p>
             </div>
 
-            <div className="rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511] p-3.5 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
+            <div className="rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b] p-3.5 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
               <p className="text-3xs font-bold uppercase tracking-wider text-emerald-300">
                 3. Approvisionnement (+3% Tri DTU & Colisage)
               </p>
@@ -219,7 +219,7 @@ export default function TerrasseQuantitatifTable({
                 </span>{" "}
                 (dont +{resultat.terrassePro.quantities.commercialSupply.dtu3PercentSortingMarginBladesCount} marge 3%)
               </p>
-              <p className="mt-0.5 text-3xs text-[#8E7F74]">
+              <p className="mt-0.5 text-3xs text-[#a1a1aa]">
                 Fixations : Inox {resultat.terrassePro.quantities.commercialSupply.fastenerSpec.stainlessGrade}
                 {resultat.terrassePro.quantities.commercialSupply.fastenerSpec.diameterMm
                   ? ` Ø${resultat.terrassePro.quantities.commercialSupply.fastenerSpec.diameterMm}x${resultat.terrassePro.quantities.commercialSupply.fastenerSpec.minLengthMm} mm`
@@ -231,7 +231,7 @@ export default function TerrasseQuantitatifTable({
 
           {resultat.terrassePro.topAdmissibleScenarios &&
             resultat.terrassePro.topAdmissibleScenarios.length > 0 && (
-              <div className="rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511] p-3.5 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
+              <div className="rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b] p-3.5 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
                 <p className="text-3xs font-bold uppercase tracking-wider text-[#D96B27] mb-2">
                   Scénarios d&apos;Optimisation 1D Admissibles (Tous segments ≥ 400 mm & appuis DTU 51.4 validés)
                 </p>
@@ -242,7 +242,7 @@ export default function TerrasseQuantitatifTable({
                       className={`flex items-center justify-between rounded-xl px-3 py-2 text-xs border ${
                         sc.rank === 1
                           ? "bg-emerald-500/15 border-emerald-300 text-emerald-950"
-                          : "bg-[#120F0D] border-white/10 text-[#F5EFEA]"
+                          : "bg-[#27272a] border-[#3f3f46] text-[#F5EFEA]"
                       }`}
                     >
                       <div>
@@ -261,7 +261,7 @@ export default function TerrasseQuantitatifTable({
                         <span className="font-bold text-[#D96B27]">
                           {sc.totalBladesToOrderCount} lames
                         </span>{" "}
-                        <span className="text-3xs text-[#8E7F74]">
+                        <span className="text-3xs text-[#a1a1aa]">
                           (chute {sc.wasteRatePercent}%)
                         </span>
                       </div>
@@ -274,14 +274,14 @@ export default function TerrasseQuantitatifTable({
       )}
 
       {/* Tableau détaillé des approvisionnements */}
-      <div className="rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511] overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
-        <div className="flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5 border-b border-white/10">
+      <div className="rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b] overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
+        <div className="flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5 border-b border-[#27272a]">
           <div>
             <h3 className="text-xs font-bold uppercase tracking-wider text-[#F5EFEA] flex items-center gap-2">
               <PackageCheck className="h-4 w-4 text-[#D96B27]" />
               Nomenclature & Quantitatif Détaillé
             </h3>
-            <p className="text-3xs text-[#8E7F74] mt-0.5">
+            <p className="text-3xs text-[#a1a1aa] mt-0.5">
               Calculé automatiquement d&apos;après les règles du DTU 51.4 et les coefficients de marge
             </p>
           </div>
@@ -308,7 +308,7 @@ export default function TerrasseQuantitatifTable({
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-white/10 bg-[#120F0D] text-3xs font-semibold uppercase text-[#8E7F74]">
+            <thead className="border-b border-[#3f3f46] bg-[#27272a] text-3xs font-semibold uppercase text-[#a1a1aa]">
               <tr>
                 <th className="px-4 py-3">Code</th>
                 <th className="px-4 py-3">Catégorie</th>
@@ -319,12 +319,12 @@ export default function TerrasseQuantitatifTable({
                 <th className="px-4 py-3 text-right">Total HT</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/10">
+            <tbody className="divide-y divide-[#27272a]">
               {resultat.chiffrage.lignes.map((l) => (
-                <tr key={l.code} className="hover:bg-[#120F0D] transition-colors">
-                  <td className="px-4 py-3 font-mono text-3xs text-[#8E7F74]">{l.code}</td>
+                <tr key={l.code} className="hover:bg-[#27272a] transition-colors">
+                  <td className="px-4 py-3 font-mono text-3xs text-[#a1a1aa]">{l.code}</td>
                   <td className="px-4 py-3">
-                    <span className="rounded-md bg-[#221B17] px-2 py-0.5 text-3xs font-medium text-[#F5EFEA]">
+                    <span className="rounded-md bg-[#27272a] px-2 py-0.5 text-3xs font-medium text-[#F5EFEA]">
                       {l.categorie}
                     </span>
                   </td>
@@ -332,8 +332,8 @@ export default function TerrasseQuantitatifTable({
                   <td className="px-4 py-3 text-right font-bold text-[#F5EFEA]">
                     {l.quantite.toLocaleString("fr-FR")}
                   </td>
-                  <td className="px-4 py-3 text-center text-[#8E7F74]">{l.unite}</td>
-                  <td className="px-4 py-3 text-right text-[#8E7F74]">
+                  <td className="px-4 py-3 text-center text-[#a1a1aa]">{l.unite}</td>
+                  <td className="px-4 py-3 text-right text-[#a1a1aa]">
                     {fmtEuro(l.prixUnitaireHt)}
                   </td>
                   <td className="px-4 py-3 text-right font-bold text-emerald-300">
@@ -342,7 +342,7 @@ export default function TerrasseQuantitatifTable({
                 </tr>
               ))}
             </tbody>
-            <tfoot className="border-t-2 border-white/10 bg-[#120F0D] font-bold">
+            <tfoot className="border-t-2 border-[#3f3f46] bg-[#27272a] font-bold">
               <tr>
                 <td colSpan={6} className="px-4 py-3.5 text-right text-[#F5EFEA] text-xs">
                   TOTAL ESTIMATIF FOURNITURES :

@@ -200,7 +200,7 @@ export default function TerrasseAvancementModule({
   return (
     <div className="space-y-6 animate-in fade-in duration-200">
       {/* 1. Carte Synthèse & Jauge Globale */}
-      <section className="rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511] p-5 sm:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
+      <section className="rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b] p-5 sm:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#D96B27]/20 bg-[#D96B27]/10 text-[#D96B27]">
@@ -218,7 +218,7 @@ export default function TerrasseAvancementModule({
 
           <div className="flex items-center gap-4">
             <div className="text-right">
-              <p className="text-xs font-semibold text-[#8E7F74]">Progression globale</p>
+              <p className="text-xs font-semibold text-[#a1a1aa]">Progression globale</p>
               <p className="text-2xl font-bold tracking-tight text-[#D96B27]">{pourcentage}%</p>
             </div>
             {messageSucces && (
@@ -237,7 +237,7 @@ export default function TerrasseAvancementModule({
               style={{ width: `${pourcentage}%` }}
             />
           </div>
-          <div className="mt-2 flex items-center justify-between text-xs font-semibold text-[#8E7F74]">
+          <div className="mt-2 flex items-center justify-between text-xs font-semibold text-[#a1a1aa]">
             <span>{nbTermine} sur 6 phases achevées</span>
             <span>Phase active : <strong className="text-[#F5EFEA]">{phaseActive}</strong></span>
           </div>
@@ -257,8 +257,8 @@ export default function TerrasseAvancementModule({
                 estTermine
                   ? "border-emerald-200 bg-emerald-500/15/30"
                   : estEnCours
-                  ? "border-[#D96B27]/40 bg-[#1B1511] shadow-sm ring-1 ring-[#B85B2B]/20"
-                  : "border-white/10 bg-[#1B1511]"
+                  ? "border-[#D96B27]/40 bg-[#18181b] shadow-sm ring-1 ring-[#B85B2B]/20"
+                  : "border-[#27272a] bg-[#18181b]"
               }`}
             >
               <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
@@ -266,7 +266,7 @@ export default function TerrasseAvancementModule({
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <h4 className="text-base font-bold text-[#F5EFEA]">{phase.nom}</h4>
-                    <span className="rounded-md border border-white/10 bg-[#120F0D] px-2 py-0.5 text-[10px] font-bold text-[#8E7F74]">
+                    <span className="rounded-md border border-[#3f3f46] bg-[#27272a] px-2 py-0.5 text-[10px] font-bold text-[#a1a1aa]">
                       {phase.normeDTU}
                     </span>
                     {phase.dateValidation && (
@@ -275,7 +275,7 @@ export default function TerrasseAvancementModule({
                       </span>
                     )}
                   </div>
-                  <p className="mt-1 text-xs leading-relaxed text-[#8E7F74]">
+                  <p className="mt-1 text-xs leading-relaxed text-[#a1a1aa]">
                     {phase.description}
                   </p>
 
@@ -287,19 +287,19 @@ export default function TerrasseAvancementModule({
                       onChange={(e) => handleModifierRemarques(phase.id, e.target.value)}
                       onBlur={() => persisterPhases()}
                       placeholder="Remarques éventuelles sur cette phase (ex: dénivelé compensé de 4 cm)..."
-                      className="w-full rounded-xl border border-white/10 bg-[#120F0D] focus:bg-[#1E1916] px-3 py-1.5 text-xs text-[#F5EFEA] placeholder:text-[#8E7F74] focus:border-[#D96B27] focus:outline-none focus:ring-2 focus:ring-[#B85B2B]/20 transition-all"
+                      className="w-full rounded-xl border border-[#3f3f46] bg-[#27272a] focus:bg-[#18181b] px-3 py-1.5 text-xs text-[#F5EFEA] placeholder:text-[#a1a1aa] focus:border-[#D96B27] focus:outline-none focus:ring-2 focus:ring-[#B85B2B]/20 transition-all"
                     />
                   </div>
                 </div>
 
                 {/* Sélecteur de statut à 3 boutons */}
-                <div className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#F7F7F6] p-1 shrink-0">
+                <div className="flex items-center gap-1.5 rounded-xl border border-[#27272a] bg-[#F7F7F6] p-1 shrink-0">
                   <button
                     type="button"
                     onClick={() => handleModifierStatut(phase.id, "a_faire")}
                     className={`rounded-lg px-2.5 py-1 text-xs font-bold transition-colors ${
                       phase.statut === "a_faire"
-                        ? "bg-[#1B1511] text-[#F5EFEA] shadow-sm"
+                        ? "bg-[#18181b] text-[#F5EFEA] shadow-sm"
                         : "text-gray-500 hover:text-[#F5EFEA]"
                     }`}
                   >

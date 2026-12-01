@@ -9,12 +9,12 @@ export default function TvaWidget({ mois }: { mois?: string }) {
   const moisAffiche = new Date().toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
 
   if (isLoading) {
-    return <div className="animate-pulse h-64 rounded-xl border border-white/10 bg-[#1E1E1E]/50"></div>;
+    return <div className="animate-pulse h-64 rounded-xl border border-[#27272a] bg-[#18181b]/50"></div>;
   }
 
   return (
-    <div className="rounded-xl border border-white/10 bg-[#1B1511] flex flex-col h-full">
-      <div className="flex items-center justify-between gap-3 border-b border-white/10 p-4">
+    <div className="rounded-xl border border-[#27272a] bg-[#18181b] flex flex-col h-full">
+      <div className="flex items-center justify-between gap-3 border-b border-[#27272a] p-4">
         <div className="flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#D96B27]/30 bg-[#D96B27]/15 text-[#D96B27]">
             <Calculator className="h-5 w-5" />
@@ -23,7 +23,7 @@ export default function TvaWidget({ mois }: { mois?: string }) {
             <h2 className="text-lg font-bold text-[#F5EFEA] capitalize">
               TVA EURL — {moisAffiche}
             </h2>
-            <p className="text-[11px] text-[#8E7F74]">
+            <p className="text-[11px] text-[#a1a1aa]">
               Collectée (5,5% · 10% · 20%) vs Déductible
             </p>
           </div>
@@ -33,19 +33,19 @@ export default function TvaWidget({ mois }: { mois?: string }) {
       <div className="flex flex-col gap-4 p-5 flex-1 justify-between">
         <div className="space-y-2.5 text-sm">
           <div className="flex items-center justify-between text-gray-300">
-            <span>TVA collectée 20% <span className="text-[11px] text-[#8E7F74]">(Neuf / Terrasse / Clôture)</span></span>
+            <span>TVA collectée 20% <span className="text-[11px] text-[#a1a1aa]">(Neuf / Terrasse / Clôture)</span></span>
             <span className="font-medium text-white">{fmtEuro(tva.collectee_20)}</span>
           </div>
           <div className="flex items-center justify-between text-gray-300">
-            <span>TVA collectée 10% <span className="text-[11px] text-[#8E7F74]">(Rénov. &gt; 2 ans)</span></span>
+            <span>TVA collectée 10% <span className="text-[11px] text-[#a1a1aa]">(Rénov. &gt; 2 ans)</span></span>
             <span className="font-medium text-white">{fmtEuro(tva.collectee_10)}</span>
           </div>
           <div className="flex items-center justify-between text-gray-300">
-            <span>TVA collectée 5,5% <span className="text-[11px] text-[#8E7F74]">(ITE / Énergie)</span></span>
+            <span>TVA collectée 5,5% <span className="text-[11px] text-[#a1a1aa]">(ITE / Énergie)</span></span>
             <span className="font-medium text-white">{fmtEuro(tva.collectee_5_5)}</span>
           </div>
           
-          <div className="my-2 border-t border-white/10"></div>
+          <div className="my-2 border-t border-[#27272a]"></div>
           
           <div className="flex items-center justify-between font-semibold text-[#F5EFEA]">
             <span>Total TVA collectée</span>
@@ -59,7 +59,7 @@ export default function TvaWidget({ mois }: { mois?: string }) {
         </div>
 
         <div>
-          <div className="mb-3 border-t border-white/10"></div>
+          <div className="mb-3 border-t border-[#27272a]"></div>
           
           <div className="flex items-end justify-between">
             <span className={`text-xs font-bold uppercase tracking-wider ${tva.type_solde === 'a_payer' ? 'text-[#D96B27]' : 'text-emerald-400'}`}>

@@ -369,7 +369,7 @@ function RapportDetailContent() {
   return (
     <div className="space-y-4">
       {/* Barre d'action supérieure */}
-      <div className="space-y-3 border-b border-white/10 pb-3 print:hidden">
+      <div className="space-y-3 border-b border-[#27272a] pb-3 print:hidden">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <button
             onClick={() => router.back()}
@@ -391,7 +391,7 @@ function RapportDetailContent() {
                 <button
                   onClick={() => validerArretChantier(false)}
                   disabled={validentEnCours}
-                  className="rounded-xl border border-white/15 bg-[#1B1511] px-3.5 py-2 text-xs font-medium text-gray-200 hover:border-[#D96B27]/50 disabled:opacity-50 transition-colors"
+                  className="rounded-xl border border-[#3f3f46] bg-[#18181b] px-3.5 py-2 text-xs font-medium text-gray-200 hover:border-[#D96B27]/50 disabled:opacity-50 transition-colors"
                 >
                   Travail maintenu
                 </button>
@@ -400,7 +400,7 @@ function RapportDetailContent() {
 
             <button
               onClick={imprimer}
-              className="flex items-center gap-1.5 rounded-xl border border-[#D96B27]/40 bg-[#1B1511] px-4 py-2 text-xs font-bold text-[#F59E0B] hover:bg-[#D96B27]/15 transition-all"
+              className="flex items-center gap-1.5 rounded-xl border border-[#D96B27]/40 bg-[#18181b] px-4 py-2 text-xs font-bold text-[#F59E0B] hover:bg-[#D96B27]/15 transition-all"
             >
               <span>🖨️</span> Imprimer / Exporter PDF
             </button>
@@ -408,7 +408,7 @@ function RapportDetailContent() {
         </div>
 
         {/* Récapitulatif métier + seuils & option décalage planning */}
-        <div className="flex flex-col gap-2 rounded-xl border border-white/10 bg-[#1B1511] px-4 py-3 text-xs text-gray-300 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-2 rounded-xl border border-[#27272a] bg-[#18181b] px-4 py-3 text-xs text-gray-300 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <span className="font-semibold text-[#D96B27]">
               {LABELS_METIER_METEO[normaliserMetierChantier(rapport.metier)]}
@@ -429,7 +429,7 @@ function RapportDetailContent() {
                 type="checkbox"
                 checked={decalerDateFin}
                 onChange={(e) => setDecalerDateFin(e.target.checked)}
-                className="h-4 w-4 rounded border-white/20 bg-[#120F0D] accent-[#D96B27]"
+                className="h-4 w-4 rounded border-white/20 bg-[#27272a] accent-[#D96B27]"
               />
               <span>
                 Décaler automatiquement la date de fin (+{Math.max(1, Math.ceil((Number(heuresPerdues) || 7) / 7))} j ouvré(s), hors week-end) sur le planning
@@ -440,7 +440,7 @@ function RapportDetailContent() {
 
         {/* Formulaire légal & signature tactile avant validation */}
         {rapport.a_valider && (
-          <div className="space-y-4 rounded-2xl border border-[#D96B27]/35 bg-[#1B1511] p-4">
+          <div className="space-y-4 rounded-2xl border border-[#D96B27]/35 bg-[#18181b] p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-sm font-bold text-white">
                 Validation légale de l&apos;arrêt de chantier
@@ -462,7 +462,7 @@ function RapportDetailContent() {
                     setHeureArretConstatee(e.target.value);
                     setHeuresPerdues(calculerHeuresPerduesDepuisHeure(e.target.value));
                   }}
-                  className="w-full rounded-xl border border-white/10 bg-[#120F0D] px-3 py-2 text-sm text-white focus:border-[#D96B27] focus:outline-none"
+                  className="w-full rounded-xl border border-[#3f3f46] bg-[#27272a] px-3 py-2 text-sm text-white focus:border-[#D96B27] focus:outline-none"
                 />
               </div>
 
@@ -477,12 +477,12 @@ function RapportDetailContent() {
                   max="12"
                   value={heuresPerdues}
                   onChange={(e) => setHeuresPerdues(parseFloat(e.target.value) || 0)}
-                  className="w-full rounded-xl border border-white/10 bg-[#120F0D] px-3 py-2 text-sm text-white focus:border-[#D96B27] focus:outline-none"
+                  className="w-full rounded-xl border border-[#3f3f46] bg-[#27272a] px-3 py-2 text-sm text-white focus:border-[#D96B27] focus:outline-none"
                 />
               </div>
 
               <div className="flex items-end">
-                <label className="flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#120F0D] px-3 py-2 text-xs text-gray-200">
+                <label className="flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl border border-[#3f3f46] bg-[#27272a] px-3 py-2 text-xs text-gray-200">
                   <span>Équipe déplacée sur place avant l&apos;arrêt ?</span>
                   <input
                     type="checkbox"
@@ -494,7 +494,7 @@ function RapportDetailContent() {
               </div>
             </div>
 
-            <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-white/10 bg-[#120F0D] p-3 text-xs text-amber-100">
+            <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-[#3f3f46] bg-[#27272a] p-3 text-xs text-amber-100">
               <input
                 type="checkbox"
                 checked={repliImpossible}
@@ -527,7 +527,7 @@ function RapportDetailContent() {
       </div>
 
       {/* Rendu PDF A4 */}
-      <Surface className="p-2 shadow-2xl print:border-none print:bg-[#1E1E1E] print:p-0">
+      <Surface className="p-2 shadow-2xl print:border-none print:bg-[#18181b] print:p-0">
         <RapportIntemperiesPDF
           rapport={rapport}
           entreprise={entreprise}

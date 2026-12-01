@@ -140,32 +140,32 @@ export default function BardageDocumentsModule({
     <div className="space-y-6">
       {/* 1. Synthèse financière */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div className="rounded-2xl border border-white/10 bg-[#1B1511] p-4 shadow-[0_10px_30px_rgba(0,0,0,0.03)] text-center">
-          <p className="text-3xs uppercase tracking-wider font-semibold text-[#8E7F74]">Total Devisé HT</p>
+        <div className="rounded-2xl border border-[#27272a] bg-[#18181b] p-4 shadow-[0_10px_30px_rgba(0,0,0,0.03)] text-center">
+          <p className="text-3xs uppercase tracking-wider font-semibold text-[#a1a1aa]">Total Devisé HT</p>
           <p className="mt-1 text-xl font-bold text-[#F5EFEA]">{fmtEuro(totalDeviseHt)}</p>
-          <p className="text-3xs text-[#8E7F74]">{devisLies.length} devis rattaché(s)</p>
+          <p className="text-3xs text-[#a1a1aa]">{devisLies.length} devis rattaché(s)</p>
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-[#1B1511] p-4 shadow-[0_10px_30px_rgba(0,0,0,0.03)] text-center">
+        <div className="rounded-2xl border border-[#27272a] bg-[#18181b] p-4 shadow-[0_10px_30px_rgba(0,0,0,0.03)] text-center">
           <p className="text-3xs uppercase tracking-wider font-semibold text-[#D96B27]">Total Facturé TTC</p>
           <p className="mt-1 text-xl font-bold text-[#D96B27]">{fmtEuro(totalFactureTtc)}</p>
-          <p className="text-3xs text-[#8E7F74]">{facturesLiees.length} facture(s)</p>
+          <p className="text-3xs text-[#a1a1aa]">{facturesLiees.length} facture(s)</p>
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-[#1B1511] p-4 shadow-[0_10px_30px_rgba(0,0,0,0.03)] text-center">
-          <p className="text-3xs uppercase tracking-wider font-semibold text-[#8E7F74]">Achats Matériaux HT</p>
+        <div className="rounded-2xl border border-[#27272a] bg-[#18181b] p-4 shadow-[0_10px_30px_rgba(0,0,0,0.03)] text-center">
+          <p className="text-3xs uppercase tracking-wider font-semibold text-[#a1a1aa]">Achats Matériaux HT</p>
           <p className="mt-1 text-xl font-bold text-[#F5EFEA]">{fmtEuro(totalAchatsHt)}</p>
-          <p className="text-3xs text-[#8E7F74]">{commandesLiees.length} commande(s) fournisseur</p>
+          <p className="text-3xs text-[#a1a1aa]">{commandesLiees.length} commande(s) fournisseur</p>
         </div>
       </div>
 
       {loading ? (
-        <p className="py-6 text-center text-xs text-[#8E7F74]">Chargement des documents du chantier...</p>
+        <p className="py-6 text-center text-xs text-[#a1a1aa]">Chargement des documents du chantier...</p>
       ) : (
         <div className="space-y-6">
           {/* 2. Devis Client */}
-          <div className="rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511] p-5 shadow-[0_10px_30px_rgba(0,0,0,0.03)] space-y-4">
-            <div className="flex items-center justify-between border-b border-white/10 pb-3">
+          <div className="rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b] p-5 shadow-[0_10px_30px_rgba(0,0,0,0.03)] space-y-4">
+            <div className="flex items-center justify-between border-b border-[#27272a] pb-3">
               <div className="flex items-center gap-2">
                 <FileSpreadsheet className="h-5 w-5 text-[#D96B27]" />
                 <h3 className="text-xs font-bold uppercase tracking-wider text-[#F5EFEA]">
@@ -182,12 +182,12 @@ export default function BardageDocumentsModule({
             </div>
 
             {devisLies.length === 0 ? (
-              <p className="py-3 text-xs text-[#8E7F74]">Aucun devis lié pour ce client.</p>
+              <p className="py-3 text-xs text-[#a1a1aa]">Aucun devis lié pour ce client.</p>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="border-b border-white/10 bg-[#120F0D] text-3xs font-semibold uppercase text-[#8E7F74]">
+                    <tr className="border-b border-[#3f3f46] bg-[#27272a] text-3xs font-semibold uppercase text-[#a1a1aa]">
                       <th className="p-3">Numéro</th>
                       <th className="p-3">Objet</th>
                       <th className="p-3">Date</th>
@@ -195,14 +195,14 @@ export default function BardageDocumentsModule({
                       <th className="p-3">Statut</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-white/10">
+                  <tbody className="divide-y divide-[#27272a]">
                     {devisLies.map((d) => {
                       const ht = (d.lignes || []).reduce((s, l) => s + l.qte * l.pu_ht, 0);
                       return (
-                        <tr key={d.id} className="hover:bg-[#120F0D] transition-colors">
+                        <tr key={d.id} className="hover:bg-[#27272a] transition-colors">
                           <td className="p-3 font-bold text-[#F5EFEA]">{d.numero}</td>
-                          <td className="p-3 text-[#B8A99E]">{d.objet || "—"}</td>
-                          <td className="p-3 text-[#8E7F74]">
+                          <td className="p-3 text-[#a1a1aa]">{d.objet || "—"}</td>
+                          <td className="p-3 text-[#a1a1aa]">
                             {new Date(d.date_emission).toLocaleDateString("fr-FR")}
                           </td>
                           <td className="p-3 text-right font-bold text-[#F5EFEA]">{fmtEuro(ht)}</td>
@@ -213,7 +213,7 @@ export default function BardageDocumentsModule({
                                   ? "bg-emerald-500/15 text-emerald-300 border border-emerald-200"
                                   : d.statut === "refuse"
                                   ? "bg-red-500/15 text-red-900 border border-red-200"
-                                  : "bg-[#120F0D] text-[#8E7F74] border border-white/10"
+                                  : "bg-[#27272a] text-[#a1a1aa] border border-[#3f3f46]"
                               }`}
                             >
                               {d.statut}
@@ -229,8 +229,8 @@ export default function BardageDocumentsModule({
           </div>
 
           {/* 3. Factures & Acomptes */}
-          <div className="rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511] p-5 shadow-[0_10px_30px_rgba(0,0,0,0.03)] space-y-4">
-            <div className="flex items-center justify-between border-b border-white/10 pb-3">
+          <div className="rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b] p-5 shadow-[0_10px_30px_rgba(0,0,0,0.03)] space-y-4">
+            <div className="flex items-center justify-between border-b border-[#27272a] pb-3">
               <div className="flex items-center gap-2">
                 <FileText className="h-5 w-5 text-[#D96B27]" />
                 <h3 className="text-xs font-bold uppercase tracking-wider text-[#F5EFEA]">
@@ -247,12 +247,12 @@ export default function BardageDocumentsModule({
             </div>
 
             {facturesLiees.length === 0 ? (
-              <p className="py-3 text-xs text-[#8E7F74]">Aucune facture pour ce client.</p>
+              <p className="py-3 text-xs text-[#a1a1aa]">Aucune facture pour ce client.</p>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="border-b border-white/10 bg-[#120F0D] text-3xs font-semibold uppercase text-[#8E7F74]">
+                    <tr className="border-b border-[#3f3f46] bg-[#27272a] text-3xs font-semibold uppercase text-[#a1a1aa]">
                       <th className="p-3">Numéro</th>
                       <th className="p-3">Type</th>
                       <th className="p-3">Objet</th>
@@ -261,20 +261,20 @@ export default function BardageDocumentsModule({
                       <th className="p-3">Statut</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-white/10">
+                  <tbody className="divide-y divide-[#27272a]">
                     {facturesLiees.map((f) => {
                       const ht = (f.lignes || []).reduce((s, l) => s + l.qte * l.pu_ht, 0);
                       const ttc = ht * (1 + (f.tva_pct || 10) / 100);
                       return (
-                        <tr key={f.id} className="hover:bg-[#120F0D] transition-colors">
+                        <tr key={f.id} className="hover:bg-[#27272a] transition-colors">
                           <td className="p-3 font-bold text-[#F5EFEA]">{f.numero}</td>
                           <td className="p-3">
-                            <span className="rounded-md bg-[#221B17] px-2 py-0.5 text-3xs uppercase font-medium text-[#F5EFEA]">
+                            <span className="rounded-md bg-[#27272a] px-2 py-0.5 text-3xs uppercase font-medium text-[#F5EFEA]">
                               {f.type_facture || "totale"}
                             </span>
                           </td>
-                          <td className="p-3 text-[#B8A99E]">{f.objet || "—"}</td>
-                          <td className="p-3 text-[#8E7F74]">
+                          <td className="p-3 text-[#a1a1aa]">{f.objet || "—"}</td>
+                          <td className="p-3 text-[#a1a1aa]">
                             {new Date(f.date_emission).toLocaleDateString("fr-FR")}
                           </td>
                           <td className="p-3 text-right font-bold text-[#F5EFEA]">{fmtEuro(ttc)}</td>
@@ -285,7 +285,7 @@ export default function BardageDocumentsModule({
                                   ? "bg-emerald-500/15 text-emerald-300 border border-emerald-200"
                                   : f.statut === "envoyee"
                                   ? "bg-sky-50 text-sky-800 border border-sky-200"
-                                  : "bg-[#120F0D] text-[#8E7F74] border border-white/10"
+                                  : "bg-[#27272a] text-[#a1a1aa] border border-[#3f3f46]"
                               }`}
                             >
                               {f.statut}
@@ -301,8 +301,8 @@ export default function BardageDocumentsModule({
           </div>
 
           {/* 4. Procès-Verbaux de Réception */}
-          <div className="rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511] p-5 shadow-[0_10px_30px_rgba(0,0,0,0.03)] space-y-4">
-            <div className="flex items-center justify-between border-b border-white/10 pb-3">
+          <div className="rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b] p-5 shadow-[0_10px_30px_rgba(0,0,0,0.03)] space-y-4">
+            <div className="flex items-center justify-between border-b border-[#27272a] pb-3">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="h-5 w-5 text-[#D96B27]" />
                 <h3 className="text-xs font-bold uppercase tracking-wider text-[#F5EFEA]">
@@ -319,12 +319,12 @@ export default function BardageDocumentsModule({
             </div>
 
             {pvsLies.length === 0 ? (
-              <p className="py-3 text-xs text-[#8E7F74]">Aucun procès-verbal émis pour ce chantier.</p>
+              <p className="py-3 text-xs text-[#a1a1aa]">Aucun procès-verbal émis pour ce chantier.</p>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="border-b border-white/10 bg-[#120F0D] text-3xs font-semibold uppercase text-[#8E7F74]">
+                    <tr className="border-b border-[#3f3f46] bg-[#27272a] text-3xs font-semibold uppercase text-[#a1a1aa]">
                       <th className="p-3">Numéro</th>
                       <th className="p-3">Date</th>
                       <th className="p-3">Statut</th>
@@ -332,14 +332,14 @@ export default function BardageDocumentsModule({
                       <th className="p-3 text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-white/10">
+                  <tbody className="divide-y divide-[#27272a]">
                     {pvsLies.map((p) => {
                       const nbRes = (p.reserves || []).length;
                       const nbLevees = (p.reserves || []).filter((r) => r.levee).length;
                       return (
-                        <tr key={p.id} className="hover:bg-[#120F0D] transition-colors">
+                        <tr key={p.id} className="hover:bg-[#27272a] transition-colors">
                           <td className="p-3 font-bold font-mono text-[#F5EFEA]">{p.numero}</td>
-                          <td className="p-3 text-[#8E7F74]">
+                          <td className="p-3 text-[#a1a1aa]">
                             {new Date(p.date_reception).toLocaleDateString("fr-FR")}
                           </td>
                           <td className="p-3">
@@ -359,13 +359,13 @@ export default function BardageDocumentsModule({
                                 : "Avec réserves"}
                             </span>
                           </td>
-                          <td className="p-3 text-center text-[#8E7F74]">
+                          <td className="p-3 text-center text-[#a1a1aa]">
                             {nbRes === 0 ? "—" : `${nbLevees}/${nbRes} levée(s)`}
                           </td>
                           <td className="p-3 text-right">
                             <Link
                               href="/bureau/fin-chantier"
-                              className="rounded-xl bg-[#120F0D] hover:bg-[#D96B27] hover:text-white border border-white/10 px-2.5 py-1 text-2xs font-bold text-[#F5EFEA] transition"
+                              className="rounded-xl bg-[#27272a] hover:bg-[#D96B27] hover:text-white border border-[#3f3f46] px-2.5 py-1 text-2xs font-bold text-[#F5EFEA] transition"
                             >
                               Gérer / PDF →
                             </Link>
@@ -380,7 +380,7 @@ export default function BardageDocumentsModule({
           </div>
 
           {/* 5. Retenue de Garantie (5%) */}
-          <div className="rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511] p-5 shadow-[0_10px_30px_rgba(0,0,0,0.03)] space-y-4">
+          <div className="rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b] p-5 shadow-[0_10px_30px_rgba(0,0,0,0.03)] space-y-4">
             <RetenueGarantieChantier
               chantierId={chantierId}
               chantierNom={chantierNom}
@@ -388,8 +388,8 @@ export default function BardageDocumentsModule({
           </div>
 
           {/* 6. Commandes Fournisseurs & Matériaux */}
-          <div className="rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511] p-5 shadow-[0_10px_30px_rgba(0,0,0,0.03)] space-y-4">
-            <div className="flex items-center justify-between border-b border-white/10 pb-3">
+          <div className="rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b] p-5 shadow-[0_10px_30px_rgba(0,0,0,0.03)] space-y-4">
+            <div className="flex items-center justify-between border-b border-[#27272a] pb-3">
               <div className="flex items-center gap-2">
                 <ShoppingCart className="h-5 w-5 text-[#D96B27]" />
                 <h3 className="text-xs font-bold uppercase tracking-wider text-[#F5EFEA]">
@@ -406,12 +406,12 @@ export default function BardageDocumentsModule({
             </div>
 
             {commandesLiees.length === 0 ? (
-              <p className="py-3 text-xs text-[#8E7F74]">Aucune commande fournisseur pour ce chantier.</p>
+              <p className="py-3 text-xs text-[#a1a1aa]">Aucune commande fournisseur pour ce chantier.</p>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="border-b border-white/10 bg-[#120F0D] text-3xs font-semibold uppercase text-[#8E7F74]">
+                    <tr className="border-b border-[#3f3f46] bg-[#27272a] text-3xs font-semibold uppercase text-[#a1a1aa]">
                       <th className="p-3">Fournisseur</th>
                       <th className="p-3">Désignation</th>
                       <th className="p-3">Quantité</th>
@@ -420,20 +420,20 @@ export default function BardageDocumentsModule({
                       <th className="p-3">Statut</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-white/10">
+                  <tbody className="divide-y divide-[#27272a]">
                     {commandesLiees.map((c) => (
-                      <tr key={c.id} className="hover:bg-[#120F0D] transition-colors">
+                      <tr key={c.id} className="hover:bg-[#27272a] transition-colors">
                         <td className="p-3 font-bold text-[#F5EFEA]">
                           {c.fournisseurs?.nom || "Fournisseur"}
                         </td>
-                        <td className="p-3 text-[#B8A99E]">{c.designation}</td>
-                        <td className="p-3 text-[#8E7F74]">
+                        <td className="p-3 text-[#a1a1aa]">{c.designation}</td>
+                        <td className="p-3 text-[#a1a1aa]">
                           {c.quantite ? `${c.quantite} ${c.unite || ""}` : "—"}
                         </td>
                         <td className="p-3 text-right font-bold text-[#F5EFEA]">
                           {c.montant_ht ? fmtEuro(c.montant_ht) : "—"}
                         </td>
-                        <td className="p-3 text-[#8E7F74]">
+                        <td className="p-3 text-[#a1a1aa]">
                           {c.date_livraison_prevue
                             ? new Date(c.date_livraison_prevue).toLocaleDateString("fr-FR")
                             : "—"}
@@ -445,7 +445,7 @@ export default function BardageDocumentsModule({
                                 ? "bg-emerald-500/15 text-emerald-300 border border-emerald-200"
                                 : c.statut === "commandee"
                                 ? "bg-sky-50 text-sky-800 border border-sky-200"
-                                : "bg-[#120F0D] text-[#8E7F74] border border-white/10"
+                                : "bg-[#27272a] text-[#a1a1aa] border border-[#3f3f46]"
                             }`}
                           >
                             {c.statut}

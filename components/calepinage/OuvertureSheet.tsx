@@ -93,7 +93,7 @@ function ChampMm({
     onChange(String((Number.isFinite(n) ? n : 0) + delta));
   };
   const boutonCls =
-    "flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#333] bg-[#1E1E1E] text-xl font-bold text-white active:bg-[#2a2a2a]";
+    "flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#333] bg-[#18181b] text-xl font-bold text-white active:bg-[#2a2a2a]";
   return (
     <div>
       <label htmlFor={id} className="mb-1 block text-xs font-bold text-gray-400">
@@ -239,7 +239,7 @@ export default function OuvertureSheet({
               className={`h-12 flex-1 rounded-xl border text-sm font-bold ${
                 type === t.valeur
                   ? "border-red-500 bg-red-600/20 text-white"
-                  : "border-[#333] bg-[#1E1E1E] text-gray-400"
+                  : "border-[#333] bg-[#18181b] text-gray-400"
               }`}
             >
               {t.label}

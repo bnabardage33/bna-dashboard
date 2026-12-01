@@ -27,16 +27,16 @@
    * valeur résolue change.
    */
 
-  /* ── Surfaces ─────────────────────────────────────────────────────────── */
-  --color-surface: #1E1E1E; /* carte, modale, zone vide, survol secondaire */
-  --color-surface-page: #121212; /* fond d'application (body) */
-  --color-surface-raised: #252525; /* champ de saisie, en-tête de tableau */
-  --color-surface-drawer: #1A1A1A; /* fond du menu hamburger */
-  --color-surface-mobile: #232323; /* carte sur petit écran */
+  /* ── Surfaces (hiérarchie zinc-950 / zinc-900 / zinc-800) ─────────────── */
+  --color-surface: #18181b; /* zinc-900 : carte, modale, panneau principal */
+  --color-surface-page: #09090b; /* zinc-950 : fond d'application (body) */
+  --color-surface-raised: #27272a; /* zinc-800 : sous-bloc, champ, bouton secondaire, survol */
+  --color-surface-drawer: #18181b; /* zinc-900 : fond du menu hamburger */
+  --color-surface-mobile: #27272a; /* zinc-800 : carte imbriquée sur petit écran */
 
   /* ── Bordures et séparateurs ──────────────────────────────────────────── */
-  --color-border: #2E2E2E; /* bordure standard */
-  --color-divider: #3A3A3A; /* séparateur interne */
+  --color-border: #27272a; /* zinc-800 : bordure de carte principale */
+  --color-divider: #3f3f46; /* zinc-700 : bordure d'élément imbriqué / séparateur */
 
   /* ── Marque ───────────────────────────────────────────────────────────── */
   --color-brand: #B85B2B; /* cuivre : action principale */
@@ -46,8 +46,8 @@
   /* ── Encre (textes) ───────────────────────────────────────────────────── */
   --color-ink-title: #F5F5F5; /* titres */
   --color-ink: #E0E0E0; /* texte principal */
-  --color-ink-muted: #BDBDBD; /* texte secondaire */
-  --color-ink-disabled: #757575; /* texte désactivé */
+  --color-ink-muted: #a1a1aa; /* zinc-400 : texte secondaire / labels */
+  --color-ink-disabled: #71717a; /* zinc-500 : texte désactivé uniquement */
 
   /* ── Couleurs d'état ──────────────────────────────────────────────────── */
   /* Introduites pour que l'interface ne soit pas intégralement rouge. */
@@ -96,9 +96,9 @@
    * claires (espace client, impression), qui conservent leur identité propre.
    */
   --color-gray-300: #E0E0E0;
-  --color-gray-400: #BDBDBD;
-  --color-gray-500: #9E9E9E;
-  --color-gray-600: #757575;
+  --color-gray-400: #a1a1aa;
+  --color-gray-500: #a1a1aa;
+  --color-gray-600: #71717a;
 
   /*
    * Échelle typographique dense. L'échelle Tailwind saute de text-xs (12px)

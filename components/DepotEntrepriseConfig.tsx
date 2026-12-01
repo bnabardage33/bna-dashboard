@@ -93,7 +93,7 @@ export default function DepotEntrepriseConfig({
   }
 
   return (
-    <div className="mb-5 rounded-xl border border-white/10 bg-[#1B1511] overflow-hidden">
+    <div className="mb-5 rounded-xl border border-[#27272a] bg-[#18181b] overflow-hidden">
       <button
         type="button"
         onClick={() => setOuvert(!ouvert)}
@@ -118,7 +118,7 @@ export default function DepotEntrepriseConfig({
       </button>
 
       {ouvert && (
-        <form onSubmit={handleSave} className="space-y-3 border-t border-white/10 p-4 text-xs">
+        <form onSubmit={handleSave} className="space-y-3 border-t border-[#27272a] p-4 text-xs">
           <div>
             <label className="mb-1 flex items-center gap-1.5 text-gray-400">
               <MapPin className="h-3.5 w-3.5 text-[#D96B27]" />
@@ -129,7 +129,7 @@ export default function DepotEntrepriseConfig({
               value={adresse}
               onChange={(e) => setAdresse(e.target.value)}
               placeholder="Ex: 12 Rue de l'Artisanat, 33000 Bordeaux"
-              className="w-full rounded-lg border border-white/10 bg-[#120F0D] px-3 py-2 text-sm text-white placeholder:text-gray-500 focus:border-[#D96B27] focus:outline-none"
+              className="w-full rounded-lg border border-[#3f3f46] bg-[#27272a] px-3 py-2 text-sm text-white placeholder:text-gray-500 focus:border-[#D96B27] focus:outline-none"
             />
           </div>
 
@@ -144,7 +144,7 @@ export default function DepotEntrepriseConfig({
           </label>
 
           {feedback && (
-            <p className="rounded-lg border border-white/10 bg-[#120F0D] px-3 py-2 text-xs text-amber-100">
+            <p className="rounded-lg border border-[#3f3f46] bg-[#27272a] px-3 py-2 text-xs text-amber-100">
               {feedback}
             </p>
           )}

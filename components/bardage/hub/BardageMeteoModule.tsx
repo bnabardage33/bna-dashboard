@@ -67,8 +67,8 @@ export default function BardageMeteoModule({
   return (
     <div className="space-y-6">
       {/* 1. Météo en direct & Décision de Pose */}
-      <div className="rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511] p-5 sm:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)] space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
+      <div className="rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b] p-5 sm:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)] space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#27272a] pb-4">
           <div className="flex items-center gap-3">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#D96B27]/20 bg-[#D96B27]/10 text-[#D96B27]">
               <CloudSun className="h-6 w-6" />
@@ -80,7 +80,7 @@ export default function BardageMeteoModule({
               <h3 className="text-base sm:text-lg font-bold text-[#F5EFEA] tracking-tight">
                 Météo Site · {adresseChantier || "Adresse non renseignée"}
               </h3>
-              <p className="text-xs text-[#8E7F74]">
+              <p className="text-xs text-[#a1a1aa]">
                 Matériau : <strong>{LABELS_MATERIAU[materiauStructurel]}</strong> · Accès :{" "}
                 <strong>{LABELS_ACCES[moyenAcces]}</strong>
               </p>
@@ -111,7 +111,7 @@ export default function BardageMeteoModule({
         </div>
 
         {loading ? (
-          <p className="py-6 text-center text-xs text-[#8E7F74]">
+          <p className="py-6 text-center text-xs text-[#a1a1aa]">
             Chargement des relevés météo en temps réel...
           </p>
         ) : meteo ? (
@@ -136,7 +136,7 @@ export default function BardageMeteoModule({
               <div
                 className={`rounded-xl border p-4 text-xs ${
                   meteo.pose.statut === "non_determine"
-                    ? "border-white/10 bg-[#120F0D] text-[#8E7F74]"
+                    ? "border-[#3f3f46] bg-[#27272a] text-[#a1a1aa]"
                     : meteo.pose.niveau === "rouge"
                     ? "border-red-200 bg-red-500/15 text-red-900"
                     : meteo.pose.niveau === "orange"
@@ -146,7 +146,7 @@ export default function BardageMeteoModule({
                     : "border-emerald-200 bg-emerald-500/15 text-emerald-900"
                 }`}
               >
-                <p className="text-3xs uppercase font-bold tracking-wider text-[#8E7F74]">
+                <p className="text-3xs uppercase font-bold tracking-wider text-[#a1a1aa]">
                   Décision de pose sur les horaires du chantier
                 </p>
                 <p className="mt-1 font-bold">
@@ -162,7 +162,7 @@ export default function BardageMeteoModule({
                   {meteo.pose.motif}
                 </p>
                 {meteo.pose.horairesStatut === "non_configuree" && (
-                  <p className="mt-1.5 text-3xs text-[#8E7F74]">
+                  <p className="mt-1.5 text-3xs text-[#a1a1aa]">
                     Renseignez vos horaires de travail dans le module « Photos & Notes » pour affiner cette décision.
                   </p>
                 )}
@@ -183,32 +183,32 @@ export default function BardageMeteoModule({
 
             {/* KPIs synthétiques */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <div className="rounded-xl border border-white/10 bg-[#120F0D] p-3 text-center">
-                <p className="text-3xs uppercase font-semibold text-[#8E7F74]">Matin</p>
+              <div className="rounded-xl border border-[#3f3f46] bg-[#27272a] p-3 text-center">
+                <p className="text-3xs uppercase font-semibold text-[#a1a1aa]">Matin</p>
                 <p className="text-lg font-bold text-[#F5EFEA]">{texteDegre(meteo.matin.temp)}</p>
-                <p className="text-3xs text-[#8E7F74]">Rafales {texteKmh(meteo.matin.rafales)}</p>
+                <p className="text-3xs text-[#a1a1aa]">Rafales {texteKmh(meteo.matin.rafales)}</p>
               </div>
 
-              <div className="rounded-xl border border-white/10 bg-[#120F0D] p-3 text-center">
-                <p className="text-3xs uppercase font-semibold text-[#8E7F74]">Après-midi</p>
+              <div className="rounded-xl border border-[#3f3f46] bg-[#27272a] p-3 text-center">
+                <p className="text-3xs uppercase font-semibold text-[#a1a1aa]">Après-midi</p>
                 <p className="text-lg font-bold text-[#F5EFEA]">{texteDegre(meteo.apresMidi.temp)}</p>
-                <p className="text-3xs text-[#8E7F74]">Rafales {texteKmh(meteo.apresMidi.rafales)}</p>
+                <p className="text-3xs text-[#a1a1aa]">Rafales {texteKmh(meteo.apresMidi.rafales)}</p>
               </div>
 
-              <div className="rounded-xl border border-white/10 bg-[#120F0D] p-3 text-center">
+              <div className="rounded-xl border border-[#3f3f46] bg-[#27272a] p-3 text-center">
                 <p className="text-3xs uppercase font-semibold text-[#D96B27]">Rafales Max</p>
                 <p className="text-lg font-bold text-[#D96B27]">
                   {texteKmh(maxConnu(meteo.matin.rafales, meteo.apresMidi.rafales))}
                 </p>
-                <p className="text-3xs text-[#8E7F74]">Sur la journée</p>
+                <p className="text-3xs text-[#a1a1aa]">Sur la journée</p>
               </div>
 
-              <div className="rounded-xl border border-white/10 bg-[#120F0D] p-3 text-center">
-                <p className="text-3xs uppercase font-semibold text-[#8E7F74]">Précipitations</p>
+              <div className="rounded-xl border border-[#3f3f46] bg-[#27272a] p-3 text-center">
+                <p className="text-3xs uppercase font-semibold text-[#a1a1aa]">Précipitations</p>
                 <p className="text-lg font-bold text-[#F5EFEA]">
                   {texteMm(meteo.cumulPluie ?? sommeConnue(meteo.heures.map((h) => h.pluie)))}
                 </p>
-                <p className="text-3xs text-[#8E7F74]">Cumul journalier</p>
+                <p className="text-3xs text-[#a1a1aa]">Cumul journalier</p>
               </div>
             </div>
 
@@ -225,8 +225,8 @@ export default function BardageMeteoModule({
       </div>
 
       {/* 2. Liste & Déclarations des Rapports d'Intempéries BTP */}
-      <div className="rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511] p-5 sm:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)] space-y-4">
-        <div className="flex items-center gap-2.5 border-b border-white/10 pb-3">
+      <div className="rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b] p-5 sm:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)] space-y-4">
+        <div className="flex items-center gap-2.5 border-b border-[#27272a] pb-3">
           <ShieldAlert className="h-5 w-5 text-[#D96B27]" />
           <h4 className="text-xs font-bold uppercase tracking-wider text-[#F5EFEA]">
             Arrêts de Travail &amp; Déclarations Intempéries BTP du Chantier

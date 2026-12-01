@@ -33,12 +33,11 @@ describe("BNA — Harmonisation visuelle du module Rapport Client (Hub Bardage)"
   const wrapperSource = readFileSync(wrapperPath, "utf-8");
 
   describe("1. Charte graphique sombre cuivrée BNA", () => {
-    it("utilise les fonds et bordures de la charte BNA (#1B1511, #120F0D, border-white/10)", () => {
-      expect(rapportClientSource).toContain("bg-[#1B1511]");
-      expect(rapportClientSource).toContain("bg-[#120F0D]");
-      expect(rapportClientSource).toContain("border-white/10");
+    it("utilise les fonds et bordures de la charte BNA (#18181b, #27272a, border-[#27272a])", () => {
+      expect(rapportClientSource).toContain("bg-[#18181b]");
+      expect(rapportClientSource).toContain("bg-[#27272a]");
+      expect(rapportClientSource).toContain("border-[#27272a]");
       expect(rapportClientSource).toContain("text-[#F5EFEA]");
-      expect(rapportClientSource).toContain("text-[#B8A99E]");
       expect(rapportClientSource).toContain("bg-[#D96B27]");
     });
 
@@ -50,7 +49,7 @@ describe("BNA — Harmonisation visuelle du module Rapport Client (Hub Bardage)"
     });
 
     it("l'en-tête du module BardageRapportClientModule adopte la carte sombre BNA avec icône cuivre", () => {
-      expect(moduleSource).toContain("rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511]");
+      expect(moduleSource).toContain("rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b]");
       expect(moduleSource).toContain("text-[#D96B27]");
       expect(moduleSource).toContain("Compte-Rendu d&apos;Intervention &amp; Rapport Client");
       expect(moduleSource).toContain("Synthèse hebdomadaire Bardage");
@@ -127,7 +126,7 @@ describe("BNA — Harmonisation visuelle du module Rapport Client (Hub Bardage)"
       expect(rapportClientSource).toContain("statutFacadeClair");
       expect(rapportClientSource).toContain("border-emerald-200 bg-emerald-500/15/70");
       expect(rapportClientSource).toContain("border-amber-200 bg-amber-500/15/70");
-      expect(rapportClientSource).toContain("border-white/10 bg-[#120F0D]");
+      expect(rapportClientSource).toContain("border-[#3f3f46] bg-[#27272a]");
     });
   });
 

@@ -217,13 +217,13 @@ export default function CommandeModal({
 
   return (
     <div className="fixed inset-0 z-[210] flex items-start justify-center overflow-y-auto bg-black/80 p-4 py-8 backdrop-blur-sm" onClick={onClose}>
-      <div className="relative w-full max-w-6xl rounded-2xl border border-white/10 bg-[#121212] p-6 shadow-2xl flex flex-col max-h-[90vh]" onClick={e => e.stopPropagation()}>
-        <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-4">
+      <div className="relative w-full max-w-6xl rounded-2xl border border-[#27272a] bg-[#121212] p-6 shadow-2xl flex flex-col max-h-[90vh]" onClick={e => e.stopPropagation()}>
+        <div className="flex items-center justify-between border-b border-[#27272a] pb-4 mb-4">
           <div>
             <h2 className="text-xl font-bold text-white">Chiffrage / Commande</h2>
             <p className="text-sm text-gray-400">{chantierNom} — {zoneNom}</p>
           </div>
-          <button onClick={onClose} className="rounded-lg p-2 text-gray-400 hover:bg-[#1E1E1E] hover:text-white transition-colors" aria-label="Fermer">
+          <button onClick={onClose} className="rounded-lg p-2 text-gray-400 hover:bg-[#18181b] hover:text-white transition-colors" aria-label="Fermer">
             <X size={20} />
           </button>
         </div>
@@ -245,7 +245,7 @@ export default function CommandeModal({
                       Imprimer / Exporter PDF
                     </button>
                   </div>
-                  <div className="rounded-xl border border-white/10 bg-[#1B1511] p-2">
+                  <div className="rounded-xl border border-[#27272a] bg-[#18181b] p-2">
                     <BonCommandePDF
                       commande={g.commande}
                       fournisseur={g.fournisseur}
@@ -284,7 +284,7 @@ export default function CommandeModal({
           ) : (
             <div className="w-full overflow-x-auto pb-4">
               <table className="w-full text-left text-sm text-gray-300 min-w-[700px]">
-                <thead className="bg-[#1E1E1E]/50 text-gray-400 sticky top-0 z-10">
+                <thead className="bg-[#18181b]/50 text-gray-400 sticky top-0 z-10">
                   <tr>
                     <th className="p-3 font-medium rounded-tl-lg whitespace-nowrap">Besoin (Calepinage)</th>
                     <th className="p-3 font-medium w-32 whitespace-nowrap">Quantité</th>
@@ -315,7 +315,7 @@ export default function CommandeModal({
                     }).slice(0, 15);
 
                     return (
-                      <tr key={index} className="hover:bg-[#1E1E1E]/30 transition-colors">
+                      <tr key={index} className="hover:bg-[#18181b]/30 transition-colors">
                         <td className="p-3 font-medium text-white">{ligne.designation}</td>
                         <td className="p-3 text-gray-300 font-bold">{ligne.quantite} {ligne.unite}</td>
                         <td className="p-3">
@@ -346,7 +346,7 @@ export default function CommandeModal({
                                             setDropdownOpen({ ...dropdownOpen, [index]: true });
                                           }}
                                           className={`px-3 py-1 rounded-full text-2xs font-bold uppercase whitespace-nowrap transition-colors ${
-                                            isActive ? "bg-red-700 text-white" : "bg-[#1E1E1E] text-gray-400 hover:bg-slate-700 border border-white/10"
+                                            isActive ? "bg-red-700 text-white" : "bg-[#18181b] text-gray-400 hover:bg-slate-700 border border-[#27272a]"
                                           }`}
                                         >
                                           {cat}
@@ -362,16 +362,16 @@ export default function CommandeModal({
                                       value={term}
                                       onChange={e => setSearchTerms({...searchTerms, [index]: e.target.value})}
                                       onFocus={() => setDropdownOpen({...dropdownOpen, [index]: true})}
-                                      className="w-full rounded-lg border border-white/10 bg-[#121212] pl-9 pr-3 py-2 text-sm text-white focus:border-red-600 focus:ring-1 focus:ring-red-600 outline-none"
+                                      className="w-full rounded-lg border border-[#27272a] bg-[#121212] pl-9 pr-3 py-2 text-sm text-white focus:border-red-600 focus:ring-1 focus:ring-red-600 outline-none"
                                     />
                                   </div>
                                   {dropdownOpen[index] && (
-                                    <div className="absolute z-50 mt-1 w-full max-h-48 overflow-y-auto rounded-lg border border-white/10 bg-[#1E1E1E] shadow-xl">
+                                    <div className="absolute z-50 mt-1 w-full max-h-48 overflow-y-auto rounded-lg border border-[#27272a] bg-[#18181b] shadow-xl">
                                       {filteredCatalog.map(a => (
                                         <button
                                           key={a.id}
                                           onClick={() => handleSelectArticle(index, a)}
-                                          className="flex w-full flex-col items-start px-3 py-2 text-left hover:bg-slate-700 transition-colors border-b border-white/10 last:border-0"
+                                          className="flex w-full flex-col items-start px-3 py-2 text-left hover:bg-slate-700 transition-colors border-b border-[#27272a] last:border-0"
                                         >
                                           <span className="text-white text-xs font-semibold">{a.designation}</span>
                                           <span className="text-gray-500 text-2xs mt-1">
@@ -392,7 +392,7 @@ export default function CommandeModal({
                             <select 
                               value={ligne.fournisseurSelectionneId || ""}
                               onChange={(e) => handleSelectFournisseur(index, e.target.value)}
-                              className="w-full rounded-lg border border-white/10 bg-[#1E1E1E] px-3 py-1.5 text-xs text-gray-300 focus:border-red-600 focus:ring-1 focus:ring-red-600 outline-none appearance-none"
+                              className="w-full rounded-lg border border-[#27272a] bg-[#18181b] px-3 py-1.5 text-xs text-gray-300 focus:border-red-600 focus:ring-1 focus:ring-red-600 outline-none appearance-none"
                               aria-label="Fournisseur"
                             >
                               <option value="">-- Choisir un fournisseur --</option>
@@ -418,21 +418,21 @@ export default function CommandeModal({
         </div>
 
         {!groupesCommande && (
-        <div className="mt-6 border-t border-white/10 pt-4 flex flex-col sm:flex-row flex-wrap items-center justify-between gap-4 w-full">
+        <div className="mt-6 border-t border-[#27272a] pt-4 flex flex-col sm:flex-row flex-wrap items-center justify-between gap-4 w-full">
           <p className="text-gray-400 text-sm hidden sm:block">
             Remplissez les correspondances catalogue et choisissez un fournisseur.
           </p>
           <div className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
-            <div className="flex items-center gap-2 sm:border-r border-white/10 sm:pr-6 w-full sm:w-auto justify-between sm:justify-start">
+            <div className="flex items-center gap-2 sm:border-r border-[#27272a] sm:pr-6 w-full sm:w-auto justify-between sm:justify-start">
               <label htmlFor="chp-livraison-souhaitee" className="text-xs text-gray-500 whitespace-nowrap">Livraison souhaitee</label>
               <input id="chp-livraison-souhaitee"
                 type="date"
                 value={dateLivraisonPrevue}
                 onChange={(e) => setDateLivraisonPrevue(e.target.value)}
-                className="rounded-lg border border-white/10 bg-[#1E1E1E] px-2 py-1.5 text-xs text-gray-300"
+                className="rounded-lg border border-[#27272a] bg-[#18181b] px-2 py-1.5 text-xs text-gray-300"
               />
             </div>
-            <div className="flex items-center gap-4 sm:border-r border-white/10 sm:pr-6 w-full sm:w-auto justify-between sm:justify-start">
+            <div className="flex items-center gap-4 sm:border-r border-[#27272a] sm:pr-6 w-full sm:w-auto justify-between sm:justify-start">
               <span className="text-sm uppercase tracking-wide text-gray-500">Total Général HT</span>
               <span className="text-2xl font-black text-emerald-400 whitespace-nowrap">{fmtEuro(totalGeneralHT)}</span>
             </div>

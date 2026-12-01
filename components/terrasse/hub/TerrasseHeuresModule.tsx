@@ -219,8 +219,8 @@ export default function TerrasseHeuresModule({
   return (
     <div className="space-y-6 animate-in fade-in duration-200">
       {/* 1. Synthèse des heures pointées */}
-      <section className="rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511] p-5 sm:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
+      <section className="rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b] p-5 sm:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#27272a] pb-4">
           <div className="flex items-center gap-3">
             <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#D96B27]/20 bg-[#D96B27]/10 text-[#D96B27]">
               <Clock className="h-6 w-6" />
@@ -237,15 +237,15 @@ export default function TerrasseHeuresModule({
 
           <div className="flex flex-wrap items-center gap-3">
             {estimationPrevue && (
-              <div className="rounded-2xl border border-white/10 bg-[#120F0D] px-4 py-2 text-right">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[#8E7F74]">Heures prévues</p>
+              <div className="rounded-2xl border border-[#3f3f46] bg-[#27272a] px-4 py-2 text-right">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#a1a1aa]">Heures prévues</p>
                 <p className="text-2xl font-bold tracking-tight text-[#F5EFEA]">
                   {totalPrevu.toFixed(1)} h
                 </p>
               </div>
             )}
-            <div className="rounded-2xl border border-white/10 bg-[#120F0D] px-4 py-2 text-right">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-[#8E7F74]">Heures réalisées</p>
+            <div className="rounded-2xl border border-[#3f3f46] bg-[#27272a] px-4 py-2 text-right">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-[#a1a1aa]">Heures réalisées</p>
               <p className="text-2xl font-bold tracking-tight text-[#D96B27]">
                 {totalHeures.toFixed(1)} h
               </p>
@@ -258,7 +258,7 @@ export default function TerrasseHeuresModule({
                     : "border-red-200 bg-red-500/15/70"
                 }`}
               >
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[#8E7F74]">Écart prévu / réalisé</p>
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#a1a1aa]">Écart prévu / réalisé</p>
                 <p
                   className={`text-xl font-bold tracking-tight ${
                     ecartTotalH >= 0 ? "text-emerald-300" : "text-red-300"
@@ -281,15 +281,15 @@ export default function TerrasseHeuresModule({
             return (
               <div
                 key={ph.id}
-                className="rounded-xl border border-white/10 bg-[#120F0D] p-3 text-left space-y-1.5"
+                className="rounded-xl border border-[#3f3f46] bg-[#27272a] p-3 text-left space-y-1.5"
               >
-                <p className="text-[11px] font-semibold text-[#8E7F74] truncate">{ph.label}</p>
+                <p className="text-[11px] font-semibold text-[#a1a1aa] truncate">{ph.label}</p>
                 <div className="flex items-baseline justify-between gap-2">
                   <p className="text-lg font-bold text-[#F5EFEA]">
-                    {ph.total.toFixed(1)} <span className="text-xs font-normal text-[#8E7F74]">h</span>
+                    {ph.total.toFixed(1)} <span className="text-xs font-normal text-[#a1a1aa]">h</span>
                   </p>
                   {estimationPrevue && (
-                    <span className="text-[11px] font-medium text-[#8E7F74]">
+                    <span className="text-[11px] font-medium text-[#a1a1aa]">
                       / {ph.prevu.toFixed(1)} h prévues
                     </span>
                   )}
@@ -320,7 +320,7 @@ export default function TerrasseHeuresModule({
       </section>
 
       {/* 2. Formulaire de saisie d'un pointage */}
-      <section className="rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511] p-5 sm:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
+      <section className="rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b] p-5 sm:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
         <p className="mb-4 text-xs font-bold uppercase tracking-wider text-[#D96B27]">
           Pointer des heures sur ce chantier
         </p>
@@ -328,11 +328,11 @@ export default function TerrasseHeuresModule({
         <form onSubmit={handleValiderPointage} className="space-y-4">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-4">
             <div>
-              <label className="mb-1 block text-xs font-semibold text-[#8E7F74]">Compagnon / Poseur</label>
+              <label className="mb-1 block text-xs font-semibold text-[#a1a1aa]">Compagnon / Poseur</label>
               <select
                 value={ouvrierId}
                 onChange={(e) => setOuvrierId(e.target.value)}
-                className="w-full rounded-xl border border-white/10 bg-[#1B1511] px-3 py-2 text-sm text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none"
+                className="w-full rounded-xl border border-[#27272a] bg-[#18181b] px-3 py-2 text-sm text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none"
               >
                 <option value="">Pointage collectif (Équipe)</option>
                 {ouvriers.map((u) => (
@@ -344,18 +344,18 @@ export default function TerrasseHeuresModule({
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-semibold text-[#8E7F74]">Date d&apos;intervention</label>
+              <label className="mb-1 block text-xs font-semibold text-[#a1a1aa]">Date d&apos;intervention</label>
               <input
                 type="date"
                 required
                 value={datePointage}
                 onChange={(e) => setDatePointage(e.target.value)}
-                className="w-full rounded-xl border border-white/10 bg-[#1B1511] px-3 py-2 text-sm text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none"
+                className="w-full rounded-xl border border-[#27272a] bg-[#18181b] px-3 py-2 text-sm text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-semibold text-[#8E7F74]">Heures effectuées</label>
+              <label className="mb-1 block text-xs font-semibold text-[#a1a1aa]">Heures effectuées</label>
               <input
                 type="number"
                 step="0.5"
@@ -364,16 +364,16 @@ export default function TerrasseHeuresModule({
                 required
                 value={heures}
                 onChange={(e) => setHeures(Number(e.target.value))}
-                className="w-full rounded-xl border border-white/10 bg-[#1B1511] px-3 py-2 text-sm font-bold text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none"
+                className="w-full rounded-xl border border-[#27272a] bg-[#18181b] px-3 py-2 text-sm font-bold text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-semibold text-[#8E7F74]">Phase Terrasse</label>
+              <label className="mb-1 block text-xs font-semibold text-[#a1a1aa]">Phase Terrasse</label>
               <select
                 value={phaseSelectionnee}
                 onChange={(e) => setPhaseSelectionnee(e.target.value)}
-                className="w-full rounded-xl border border-white/10 bg-[#1B1511] px-3 py-2 text-xs font-semibold text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none"
+                className="w-full rounded-xl border border-[#27272a] bg-[#18181b] px-3 py-2 text-xs font-semibold text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none"
               >
                 {PHASES_TERRASSE_HEURES.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -385,7 +385,7 @@ export default function TerrasseHeuresModule({
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-semibold text-[#8E7F74]">
+            <label className="mb-1 block text-xs font-semibold text-[#a1a1aa]">
               Commentaire / Tâches réalisées (optionnel)
             </label>
             <input
@@ -393,7 +393,7 @@ export default function TerrasseHeuresModule({
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Ex : Réglage au laser de 45 plots et pose des bandes EPDM..."
-              className="w-full rounded-xl border border-white/10 bg-[#1B1511] px-3 py-2 text-sm text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none"
+              className="w-full rounded-xl border border-[#27272a] bg-[#18181b] px-3 py-2 text-sm text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none"
             />
           </div>
 
@@ -414,21 +414,21 @@ export default function TerrasseHeuresModule({
       </section>
 
       {/* 3. Historique des pointages du chantier */}
-      <section className="rounded-[24px] border border-white/10 bg-[#1B1511] p-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
-        <h4 className="mb-4 text-xs font-bold uppercase tracking-wider text-[#8E7F74]">
+      <section className="rounded-[24px] border border-[#27272a] bg-[#18181b] p-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
+        <h4 className="mb-4 text-xs font-bold uppercase tracking-wider text-[#a1a1aa]">
           Journal des Interventions ({pointages.length})
         </h4>
 
         {loading ? (
           <p className="py-6 text-center text-xs text-gray-400">Chargement des heures...</p>
         ) : pointages.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-white/10 p-8 text-center text-xs text-gray-500">
+          <div className="rounded-2xl border border-dashed border-[#27272a] p-8 text-center text-xs text-gray-500">
             Aucun pointage n&apos;a été saisi pour l&apos;instant sur ce chantier terrasse.
           </div>
         ) : (
-          <div className="overflow-hidden rounded-xl border border-white/10">
+          <div className="overflow-hidden rounded-xl border border-[#27272a]">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#F7F7F6] text-[#8E7F74]">
+              <thead className="bg-[#F7F7F6] text-[#a1a1aa]">
                 <tr>
                   <th className="px-4 py-2.5 font-bold">Date</th>
                   <th className="px-4 py-2.5 font-bold">Compagnon</th>
@@ -439,9 +439,9 @@ export default function TerrasseHeuresModule({
                   <th className="px-4 py-2.5 text-right font-bold">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/10 text-[#F5EFEA]">
+              <tbody className="divide-y divide-[#27272a] text-[#F5EFEA]">
                 {pointages.map((pt) => (
-                  <tr key={pt.id} className="hover:bg-[#120F0D]">
+                  <tr key={pt.id} className="hover:bg-[#27272a]">
                     <td className="px-4 py-3 font-semibold">
                       {new Date(pt.date).toLocaleDateString("fr-FR")}
                     </td>
@@ -452,8 +452,8 @@ export default function TerrasseHeuresModule({
                       </span>
                     </td>
                     <td className="px-4 py-3 font-bold text-[#F5EFEA]">{pt.heures} h</td>
-                    <td className="px-4 py-3 text-[#B8A99E]">{pt.meteo_relevee || "Normale"}</td>
-                    <td className="px-4 py-3 text-[#B8A99E] max-w-xs truncate">
+                    <td className="px-4 py-3 text-[#a1a1aa]">{pt.meteo_relevee || "Normale"}</td>
+                    <td className="px-4 py-3 text-[#a1a1aa] max-w-xs truncate">
                       {pt.commentaire || "—"}
                     </td>
                     <td className="px-4 py-3 text-right">

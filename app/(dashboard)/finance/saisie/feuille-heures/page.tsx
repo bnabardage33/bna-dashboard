@@ -188,13 +188,13 @@ export default function FeuilleHeuresPage() {
         <h1 className="text-2xl font-bold text-white">Feuille d'heures</h1>
 
         {/* Paramètres du jour */}
-        <div className="rounded-xl border border-white/10 bg-[#1E1E1E]/50 p-4 grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="rounded-xl border border-[#27272a] bg-[#18181b]/50 p-4 grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
             <label htmlFor="chp-chantier" className="block text-sm text-gray-400 mb-1">Chantier</label>
             <select id="chp-chantier"
               value={chantierId}
               onChange={(e) => setChantierId(e.target.value)}
-              className="w-full bg-[#252525] border border-white/10 rounded-md p-2 focus:border-white/10 outline-none"
+              className="w-full bg-[#27272a] border border-[#3f3f46] rounded-md p-2 focus:border-[#3f3f46] outline-none"
             >
               {chantiers.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -209,7 +209,7 @@ export default function FeuilleHeuresPage() {
               type="date"
               value={date}
               onChange={(e) => setDate(e.target.value)}
-              className="w-full bg-[#252525] border border-white/10 rounded-md p-2 focus:border-white/10 outline-none"
+              className="w-full bg-[#27272a] border border-[#3f3f46] rounded-md p-2 focus:border-[#3f3f46] outline-none"
             />
           </div>
           <div>
@@ -219,7 +219,7 @@ export default function FeuilleHeuresPage() {
               step="0.01"
               value={tauxHoraire}
               onChange={(e) => setTauxHoraire(parseFloat(e.target.value) || 0)}
-              className="w-full bg-[#252525] border border-white/10 rounded-md p-2 focus:border-white/10 outline-none"
+              className="w-full bg-[#27272a] border border-[#3f3f46] rounded-md p-2 focus:border-[#3f3f46] outline-none"
             />
           </div>
           <div>
@@ -232,7 +232,7 @@ export default function FeuilleHeuresPage() {
               disabled={Boolean(rapportArrete)}
               value={indemnitesCalculees.panier}
               onChange={(e) => setPanierBase(parseFloat(e.target.value) || 0)}
-              className="w-full bg-[#252525] border border-white/10 rounded-md p-2 text-sm disabled:opacity-60 outline-none"
+              className="w-full bg-[#27272a] border border-[#3f3f46] rounded-md p-2 text-sm disabled:opacity-60 outline-none"
             />
           </div>
           <div>
@@ -245,7 +245,7 @@ export default function FeuilleHeuresPage() {
               disabled={Boolean(rapportArrete)}
               value={indemnitesCalculees.transport}
               onChange={(e) => setTransportBase(parseFloat(e.target.value) || 0)}
-              className="w-full bg-[#252525] border border-white/10 rounded-md p-2 text-sm disabled:opacity-60 outline-none"
+              className="w-full bg-[#27272a] border border-[#3f3f46] rounded-md p-2 text-sm disabled:opacity-60 outline-none"
             />
           </div>
           <div>
@@ -258,7 +258,7 @@ export default function FeuilleHeuresPage() {
               disabled={Boolean(rapportArrete)}
               value={indemnitesCalculees.trajet}
               onChange={(e) => setTrajetBase(parseFloat(e.target.value) || 0)}
-              className="w-full bg-[#252525] border border-white/10 rounded-md p-2 text-sm disabled:opacity-60 outline-none"
+              className="w-full bg-[#27272a] border border-[#3f3f46] rounded-md p-2 text-sm disabled:opacity-60 outline-none"
             />
           </div>
         </div>
@@ -287,10 +287,10 @@ export default function FeuilleHeuresPage() {
         />
 
         {/* Formulaire ajout ouvrier (dépliable) */}
-        <div className="rounded-xl border border-white/10 bg-[#1E1E1E]/50 overflow-hidden">
+        <div className="rounded-xl border border-[#27272a] bg-[#18181b]/50 overflow-hidden">
           <button
             onClick={() => setFormOuvrierOuvert(!formOuvrierOuvert)}
-            className="w-full flex items-center justify-between p-4 text-sm font-semibold text-gray-400 hover:bg-[#1E1E1E]/30 transition-colors"
+            className="w-full flex items-center justify-between p-4 text-sm font-semibold text-gray-400 hover:bg-[#18181b]/30 transition-colors"
           >
             <span className="flex items-center gap-2">
               <UserPlus className="h-4 w-4" />
@@ -300,7 +300,7 @@ export default function FeuilleHeuresPage() {
           </button>
 
           {formOuvrierOuvert && (
-            <form onSubmit={handleAjouterOuvrier} className="p-4 pt-0 space-y-3 border-t border-white/10">
+            <form onSubmit={handleAjouterOuvrier} className="p-4 pt-0 space-y-3 border-t border-[#27272a]">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                 <input
                   type="text"
@@ -308,21 +308,21 @@ export default function FeuilleHeuresPage() {
                   required
                   value={nouveauNom}
                   onChange={(e) => setNouveauNom(e.target.value)}
-                  className="bg-[#252525] border border-white/10 rounded-md p-2 text-sm focus:border-white/10 outline-none"
+                  className="bg-[#27272a] border border-[#3f3f46] rounded-md p-2 text-sm focus:border-[#3f3f46] outline-none"
                 />
                 <input
                   type="text"
                   placeholder="Qualification (ex: bardeur confirmé)"
                   value={nouvelleQualif}
                   onChange={(e) => setNouvelleQualif(e.target.value)}
-                  className="bg-[#252525] border border-white/10 rounded-md p-2 text-sm focus:border-white/10 outline-none"
+                  className="bg-[#27272a] border border-[#3f3f46] rounded-md p-2 text-sm focus:border-[#3f3f46] outline-none"
                 />
                 <select
                   value={nouveauStatut}
                   onChange={(e) =>
                     setNouveauStatut(e.target.value as "gerant_tns" | "salarie" | "interimaire")
                   }
-                  className="bg-[#252525] border border-white/10 rounded-md p-2 text-sm focus:border-white/10 outline-none"
+                  className="bg-[#27272a] border border-[#3f3f46] rounded-md p-2 text-sm focus:border-[#3f3f46] outline-none"
                   aria-label="Statut"
                 >
                   <option value="salarie">Salarié</option>
@@ -337,7 +337,7 @@ export default function FeuilleHeuresPage() {
                     placeholder="Agence intérim (ex: Manpower)"
                     value={agenceInterim}
                     onChange={(e) => setAgenceInterim(e.target.value)}
-                    className="bg-[#252525] border border-white/10 rounded-md p-2 text-xs outline-none"
+                    className="bg-[#27272a] border border-[#3f3f46] rounded-md p-2 text-xs outline-none"
                   />
                   <select
                     value={typeContratInterim}
@@ -346,7 +346,7 @@ export default function FeuilleHeuresPage() {
                       setTypeContratInterim(v);
                       setCoefficientAgence(v === "gestion" ? 1.75 : 2.05);
                     }}
-                    className="bg-[#252525] border border-white/10 rounded-md p-2 text-xs outline-none"
+                    className="bg-[#27272a] border border-[#3f3f46] rounded-md p-2 text-xs outline-none"
                   >
                     <option value="delegation">Délégation (coef ~2.05)</option>
                     <option value="gestion">Gestion (coef ~1.75)</option>
@@ -358,7 +358,7 @@ export default function FeuilleHeuresPage() {
                     placeholder="Taux brut (€)"
                     value={tauxHoraireBrut}
                     onChange={(e) => setTauxHoraireBrut(parseFloat(e.target.value) || 0)}
-                    className="bg-[#252525] border border-white/10 rounded-md p-2 text-xs outline-none"
+                    className="bg-[#27272a] border border-[#3f3f46] rounded-md p-2 text-xs outline-none"
                   />
                   <input
                     type="number"
@@ -367,7 +367,7 @@ export default function FeuilleHeuresPage() {
                     placeholder="Coefficient"
                     value={coefficientAgence}
                     onChange={(e) => setCoefficientAgence(parseFloat(e.target.value) || 2)}
-                    className="bg-[#252525] border border-white/10 rounded-md p-2 text-xs outline-none"
+                    className="bg-[#27272a] border border-[#3f3f46] rounded-md p-2 text-xs outline-none"
                   />
                 </div>
               )}
@@ -383,7 +383,7 @@ export default function FeuilleHeuresPage() {
         </div>
 
         {/* Tableau des ouvriers */}
-        <div className="rounded-xl border border-white/10 bg-[#1E1E1E]/50 p-4">
+        <div className="rounded-xl border border-[#27272a] bg-[#18181b]/50 p-4">
           <h2 className="text-sm font-bold text-gray-300 uppercase tracking-wide mb-3">
             Équipe ({ouvriers.length})
           </h2>
@@ -401,7 +401,7 @@ export default function FeuilleHeuresPage() {
                   <div
                     key={o.id}
                     className={`flex flex-wrap items-center gap-3 rounded-lg border p-3 transition-colors ${
-                      ligne.coche ? "border-white/10 bg-red-600/5" : "border-white/10 bg-transparent"
+                      ligne.coche ? "border-[#27272a] bg-red-600/5" : "border-[#27272a] bg-transparent"
                     }`}
                   >
                     <input
@@ -430,7 +430,7 @@ export default function FeuilleHeuresPage() {
                       value={ligne.heures}
                       onChange={(e) => majLigne(o.id, "heures", parseFloat(e.target.value) || 0)}
                       disabled={!ligne.coche}
-                      className="w-20 bg-[#252525] border border-white/10 rounded-md p-1.5 text-sm text-center focus:border-white/10 outline-none disabled:opacity-40"
+                      className="w-20 bg-[#27272a] border border-[#3f3f46] rounded-md p-1.5 text-sm text-center focus:border-[#3f3f46] outline-none disabled:opacity-40"
                       aria-label="Heures"
                     />
                     <span className="text-xs text-gray-500">h</span>
@@ -438,7 +438,7 @@ export default function FeuilleHeuresPage() {
                       value={ligne.type_heure}
                       onChange={(e) => majLigne(o.id, "type_heure", e.target.value)}
                       disabled={!ligne.coche}
-                      className="bg-[#252525] border border-white/10 rounded-md p-1.5 text-xs focus:border-white/10 outline-none disabled:opacity-40"
+                      className="bg-[#27272a] border border-[#3f3f46] rounded-md p-1.5 text-xs focus:border-[#3f3f46] outline-none disabled:opacity-40"
                       aria-label="Type d'heure"
                     >
                       <option value="productive">Productive</option>

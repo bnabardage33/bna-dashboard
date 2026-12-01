@@ -50,8 +50,8 @@ describe("Phase 2 — Accueil & Cockpit Principal Responsive", () => {
     });
 
     it("les cartes métiers utilisent la charte sombre cuivrée BNA", () => {
-      expect(ACCUEIL_PRO).toContain("border-white/10");
-      expect(ACCUEIL_PRO).toContain("bg-[#1B1511]");
+      expect(ACCUEIL_PRO).toContain("border-[#27272a]");
+      expect(ACCUEIL_PRO).toContain("bg-[#18181b]");
       expect(ACCUEIL_PRO).toContain("group-hover:-translate-y-0.5");
     });
   });
@@ -82,7 +82,7 @@ describe("Phase 2 — Accueil & Cockpit Principal Responsive", () => {
 
     it("les cartes de notes récentes disposent d'un feedback au survol", () => {
       expect(DASHBOARD).toContain("hover:border-[#D96B27]/40");
-      expect(DASHBOARD).toContain("hover:bg-[#221B17]");
+      expect(DASHBOARD).toContain("hover:bg-[#27272a]");
     });
   });
 

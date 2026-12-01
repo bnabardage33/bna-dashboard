@@ -117,13 +117,13 @@ describe('charte graphique — la palette centrale', () => {
   /** Les 20 valeurs demandees, une par une. */
   const CHARTE: [string, string][] = [
     // Surfaces
-    ['--color-surface-page', '#121212'],
-    ['--color-surface', '#1E1E1E'],
-    ['--color-surface-raised', '#252525'],
-    ['--color-surface-drawer', '#1A1A1A'],
+    ['--color-surface-page', '#09090b'],
+    ['--color-surface', '#18181b'],
+    ['--color-surface-raised', '#27272a'],
+    ['--color-surface-drawer', '#18181b'],
     // Bordures
-    ['--color-border', '#2E2E2E'],
-    ['--color-divider', '#3A3A3A'],
+    ['--color-border', '#27272a'],
+    ['--color-divider', '#3f3f46'],
     // Marque
     ['--color-brand', '#B85B2B'],
     ['--color-brand-dark', '#8F431C'],
@@ -131,8 +131,8 @@ describe('charte graphique — la palette centrale', () => {
     // Encre
     ['--color-ink-title', '#F5F5F5'],
     ['--color-ink', '#E0E0E0'],
-    ['--color-ink-muted', '#BDBDBD'],
-    ['--color-ink-disabled', '#757575'],
+    ['--color-ink-muted', '#a1a1aa'],
+    ['--color-ink-disabled', '#71717a'],
     // Etats
     ['--color-state-success', '#4CAF50'],
     ['--color-state-info', '#42A5F5'],
@@ -167,9 +167,9 @@ describe('charte graphique — le mecanisme qui fait suivre les composants', () 
     ['--color-red-600', '#B85B2B'], // action principale
     ['--color-red-700', '#8F431C'], // survol
     ['--color-gray-300', '#E0E0E0'], // texte principal
-    ['--color-gray-400', '#BDBDBD'], // texte secondaire
-    ['--color-gray-500', '#9E9E9E'], // texte discret
-    ['--color-gray-600', '#757575'], // texte desactive
+    ['--color-gray-400', '#a1a1aa'], // texte secondaire
+    ['--color-gray-500', '#a1a1aa'], // texte discret
+    ['--color-gray-600', '#71717a'], // texte desactive
   ]
 
   for (const [jeton, valeur] of ECHELLES) {
@@ -239,16 +239,16 @@ describe('charte graphique — la migration est complete', () => {
 // ─────────────────────────────────────────────────────────────────────────────
 
 describe('charte graphique — le perimetre n\'a pas deborde', () => {
-  it('le portail client garde sa surface claire d\'origine', () => {
+  it('le portail client adopte la charte sombre BNA', () => {
     const p = code(join('app', 'espace-client', '[code_acces]', 'page.tsx'))
-    expect(p).toMatch(/bg-slate-50/)
-    expect(p).toMatch(/bg-white/)
-    expect(p).toMatch(/#111111/i)
+    expect(p).toMatch(/bg-\[#09090b\]/)
+    expect(p).toMatch(/bg-\[#18181b\]/)
+    expect(p).toMatch(/border-\[#27272a\]/)
   })
 
   it('le portail client garde sa marque BNA', () => {
     const p = code(join('app', 'espace-client', '[code_acces]', 'page.tsx'))
-    expect(p).toMatch(/#B85B2B\b/i)
+    expect(p).toMatch(/#D96B27\b/i)
   })
 
   it('les 4 niveaux de vigilance meteo n\'ont pas ete recolores', () => {
@@ -270,9 +270,9 @@ describe('charte graphique — le perimetre n\'a pas deborde', () => {
     expect(p).not.toMatch(/#E53935|#C62828|#FF6F60/i)
   })
 
-  it('le module outils porte la charte sombre cuivrée BNA (#120F0D / #D96B27)', () => {
+  it('le module outils porte la charte sombre cuivrée BNA (#09090b / #18181b / #D96B27)', () => {
     const p = code(join('app', 'terrain', 'outils', 'page.tsx'))
-    expect(p).toMatch(/#120F0D/i)
+    expect(p).toMatch(/#09090b/i)
     expect(p).toMatch(/#D96B27/i)
   })
 
@@ -310,9 +310,9 @@ describe('charte graphique — le rouge attire sans dominer', () => {
     expect(rouge).toBeLessThan(neutre * 0.15) // mais il ne domine pas
   })
 
-  it('les bordures restent subtiles (border-white/10), pas du rouge', () => {
+  it('les bordures restent subtiles (border-[#27272a]), pas du rouge', () => {
     const p = code('app/terrain/outils/page.tsx')
-    expect(p).toMatch(/border-white\/10/)
+    expect(p).toMatch(/border-\[#27272a\]/)
     expect(p).not.toMatch(/border-red-/)
   })
 })
@@ -322,8 +322,8 @@ describe('charte graphique — le rouge attire sans dominer', () => {
 describe('charte graphique — le tiroir de navigation (§6)', () => {
   const D = code('components/MenuNavigationMobile.tsx')
 
-  it('le fond du tiroir est sombre (#16120F)', () => {
-    expect(D).toMatch(/bg-\[#16120F\]/)
+  it('le fond du tiroir est sombre (#18181b)', () => {
+    expect(D).toMatch(/bg-\[#18181b\]/)
   })
 
   it('l\'icone active est la marque BNA', () => {
@@ -369,7 +369,7 @@ describe('charte graphique — les statuts de chantier (§9)', () => {
 
   it('« en cours » est distinct dans la liste', () => {
     expect(LISTE).toMatch(/bg-amber-500\/15 text-amber-900/)
-    expect(PLANNING).toMatch(/border border-white\/10 bg-\[#1B1511\]/)
+    expect(PLANNING).toMatch(/border border-\[#27272a\] bg-\[#18181b\]/)
   })
 
   it('« termine » est distinct dans la liste', () => {
@@ -377,13 +377,13 @@ describe('charte graphique — les statuts de chantier (§9)', () => {
   })
 
   it('« prevu » est distinct dans la liste', () => {
-    expect(LISTE).toMatch(/bg-\[#120F0D\] text-\[#8E7F74\]/)
+    expect(LISTE).toMatch(/bg-\[#27272a\] text-\[#a1a1aa\]/)
   })
 
   const LISTE_ATTENDUE: [string, RegExp][] = [
     ['termine', /ch\.statut === "termine"\s*\?\s*"bg-emerald-500\/15 text-emerald-300 border border-emerald-200"/],
     ['en_cours', /ch\.statut === "en_cours"\s*\?\s*"bg-amber-500\/15 text-amber-900 border border-amber-200"/],
-    ['prevu (defaut)', /:\s*"bg-\[#120F0D\] text-\[#8E7F74\] border border-white\/10"/],
+    ['prevu (defaut)', /:\s*"bg-\[#27272a\] text-\[#a1a1aa\] border border-\[#3f3f46\]"/],
   ]
 
   it('la liste associe chaque statut a sa couleur', () => {
@@ -401,7 +401,7 @@ describe('charte graphique — les statuts de chantier (§9)', () => {
   it('chaque badge conserve sa classe de style « border »', () => {
     expect(LISTE).toContain('border border-emerald-200')
     expect(LISTE).toContain('border border-amber-200')
-    expect(LISTE).toContain('border border-white/10')
+    expect(LISTE).toContain('border border-[#3f3f46]')
   })
 
   it('aucune des deux vues ne recycle une couleur d\'autre statut', () => {
@@ -451,7 +451,7 @@ describe('charte graphique — le fond global et son reflet rouge', () => {
   const BODY = baliseBodyLayout()
 
   it('le reflet est porte par le <body> du layout partage', () => {
-    expect(BODY).toMatch(/bg-\[radial-gradient\(ellipse_at_top,rgba\(184,91,43,0\.15\),transparent_60%\)\]/)
+    expect(BODY).toMatch(/bg-\[radial-gradient\(ellipse_at_top,rgba\(217,107,39,0\.14\),transparent_60%\)\]/)
   })
 
   it('le fond est pose sur un conteneur present sur toutes les pages', () => {
@@ -506,8 +506,8 @@ describe('charte graphique — le fond global et son reflet rouge', () => {
   })
 
   it('l\'opacite du reflet reste discrete', () => {
-    expect(BODY).toMatch(/rgba\(184,91,43,0\.15\)/)
-    expect(BODY).not.toMatch(/rgba\(184,91,43,(?:0\.[2-9]|1)\)/)
+    expect(BODY).toMatch(/rgba\(217,107,39,0\.14\)/)
+    expect(BODY).not.toMatch(/rgba\(217,107,39,(?:0\.[2-9]|1)\)/)
   })
 
   it('le fond est une couche de fond, pas un div superpose', () => {
@@ -528,10 +528,10 @@ describe('charte graphique — le fond global et son reflet rouge', () => {
     expect(MAIN).not.toMatch(/radial-gradient/)
   })
 
-  it('le fond de page #121212 reste porte par le <body>', () => {
+  it('le fond de page #09090b reste porte par le <body>', () => {
     // Le reflet est une atmosphere par-dessus la surface ; il ne remplace pas
     // la couleur de fond, qui reste celle de la charte.
-    expect(code('app/layout.tsx')).toMatch(/<body[^>]*className="[^"]*bg-\[#121212\]/)
+    expect(code('app/layout.tsx')).toMatch(/<body[^>]*className="[^"]*bg-\[#09090b\]/)
   })
 
   it('l\'ancien rouge du reflet a disparu de toute l\'application', () => {

@@ -85,10 +85,10 @@ export default function SAVPage() {
   }, [tickets, filtreStatut, filtreMetier, filtreOrigine, recherche]);
 
   return (
-    <div className="-mt-4 -mb-12 -mx-4 sm:mx-0 min-h-screen bg-[#120F0D] text-[#F5EFEA] px-4 py-6 sm:py-8">
+    <div className="-mt-4 -mb-12 -mx-4 sm:mx-0 min-h-screen bg-[#09090b] text-[#F5EFEA] px-4 py-6 sm:py-8">
       <div className="mx-auto w-full max-w-6xl space-y-6 pb-24">
         {/* En-tête blanc épuré + accents Terracotta #B85B2B */}
-        <section className="rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511] p-5 sm:p-7 shadow-[0_10px_30px_rgba(0,0,0,0.04)]">
+        <section className="rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b] p-5 sm:p-7 shadow-[0_10px_30px_rgba(0,0,0,0.04)]">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <div className="flex items-center gap-2.5">
@@ -102,7 +102,7 @@ export default function SAVPage() {
               <h1 className="mt-2 text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-[#F5EFEA]">
                 SAV &amp; Garanties
               </h1>
-              <p className="mt-1 text-xs sm:text-sm text-[#8E7F74]">
+              <p className="mt-1 text-xs sm:text-sm text-[#a1a1aa]">
                 Suivi des garanties légales (GPA, Biennale, Décennale) sur chantiers BNA et dépannages clients externes.
               </p>
             </div>
@@ -117,21 +117,21 @@ export default function SAVPage() {
           </div>
 
           {/* Barre de recherche et filtres */}
-          <div className="mt-6 space-y-3 pt-5 border-t border-white/10">
+          <div className="mt-6 space-y-3 pt-5 border-t border-[#27272a]">
             <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
               <div className="relative flex-1 max-w-md">
-                <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#8E7F74]" />
+                <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#a1a1aa]" />
                 <input
                   type="text"
                   placeholder="Rechercher un chantier, client ou sinistre..."
                   value={recherche}
                   onChange={(e) => setRecherche(e.target.value)}
-                  className="w-full rounded-xl border border-white/10 bg-[#120F0D] pl-10 pr-4 py-2.5 text-sm text-[#F5EFEA] placeholder:text-[#8E7F74] focus:border-[#D96B27] focus:bg-[#1E1916] focus:outline-none"
+                  className="w-full rounded-xl border border-[#3f3f46] bg-[#27272a] pl-10 pr-4 py-2.5 text-sm text-[#F5EFEA] placeholder:text-[#a1a1aa] focus:border-[#D96B27] focus:bg-[#18181b] focus:outline-none"
                 />
               </div>
 
               {/* Filtre Métier */}
-              <div className="flex flex-wrap items-center gap-1 rounded-xl border border-white/10 bg-[#120F0D] p-1">
+              <div className="flex flex-wrap items-center gap-1 rounded-xl border border-[#3f3f46] bg-[#27272a] p-1">
                 {(
                   [
                     { id: "tous", label: "Tous métiers" },
@@ -146,8 +146,8 @@ export default function SAVPage() {
                     onClick={() => setFiltreMetier(m.id)}
                     className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-all ${
                       filtreMetier === m.id
-                        ? "bg-[#1B1511] text-[#D96B27] shadow-xs"
-                        : "text-[#8E7F74] hover:text-[#F5EFEA]"
+                        ? "bg-[#18181b] text-[#D96B27] shadow-xs"
+                        : "text-[#a1a1aa] hover:text-[#F5EFEA]"
                     }`}
                   >
                     {m.label}
@@ -158,7 +158,7 @@ export default function SAVPage() {
 
             <div className="flex flex-wrap items-center justify-between gap-3">
               {/* Filtre Origine */}
-              <div className="flex flex-wrap items-center gap-1 rounded-xl border border-white/10 bg-[#120F0D] p-1">
+              <div className="flex flex-wrap items-center gap-1 rounded-xl border border-[#3f3f46] bg-[#27272a] p-1">
                 {(
                   [
                     { id: "tous", label: "Toutes origines" },
@@ -172,8 +172,8 @@ export default function SAVPage() {
                     onClick={() => setFiltreOrigine(o.id)}
                     className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-all ${
                       filtreOrigine === o.id
-                        ? "bg-[#1B1511] text-[#F5EFEA] shadow-xs"
-                        : "text-[#8E7F74] hover:text-[#F5EFEA]"
+                        ? "bg-[#18181b] text-[#F5EFEA] shadow-xs"
+                        : "text-[#a1a1aa] hover:text-[#F5EFEA]"
                     }`}
                   >
                     {o.label}
@@ -182,7 +182,7 @@ export default function SAVPage() {
               </div>
 
               {/* Filtre Statut / Garantie */}
-              <div className="flex flex-wrap items-center gap-1 rounded-xl border border-white/10 bg-[#120F0D] p-1">
+              <div className="flex flex-wrap items-center gap-1 rounded-xl border border-[#3f3f46] bg-[#27272a] p-1">
                 {[
                   { id: "tous", label: "Tous" },
                   { id: "ouvert", label: "Ouverts" },
@@ -196,8 +196,8 @@ export default function SAVPage() {
                     onClick={() => setFiltreStatut(f.id)}
                     className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-all ${
                       filtreStatut === f.id
-                        ? "bg-[#1B1511] text-[#F5EFEA] shadow-xs"
-                        : "text-[#8E7F74] hover:text-[#F5EFEA]"
+                        ? "bg-[#18181b] text-[#F5EFEA] shadow-xs"
+                        : "text-[#a1a1aa] hover:text-[#F5EFEA]"
                     }`}
                   >
                     {f.label}
@@ -210,18 +210,18 @@ export default function SAVPage() {
 
         {/* Liste des tickets SAV */}
         {loading ? (
-          <div className="flex min-h-60 items-center justify-center rounded-2xl border border-white/10 bg-[#1B1511] p-10">
+          <div className="flex min-h-60 items-center justify-center rounded-2xl border border-[#27272a] bg-[#18181b] p-10">
             <div className="h-9 w-9 animate-spin rounded-full border-3 border-[#D96B27] border-t-transparent" />
           </div>
         ) : ticketsFiltres.length === 0 ? (
-          <section className="rounded-2xl sm:rounded-3xl border border-dashed border-[#DCDCDC] bg-[#1B1511] p-12 text-center shadow-xs">
+          <section className="rounded-2xl sm:rounded-3xl border border-dashed border-[#DCDCDC] bg-[#18181b] p-12 text-center shadow-xs">
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#D96B27]/10 text-[#D96B27]">
               <CheckCircle className="h-7 w-7" />
             </div>
             <h3 className="mt-4 text-lg font-bold text-[#F5EFEA]">
               Aucun ticket SAV correspondant
             </h3>
-            <p className="mt-1 text-xs text-[#8E7F74]">
+            <p className="mt-1 text-xs text-[#a1a1aa]">
               Créez un ticket rattaché à un chantier BNA ou une intervention externe facturable.
             </p>
           </section>
@@ -243,7 +243,7 @@ export default function SAVPage() {
                 <Link
                   href={`/bureau/sav/${ticket.id}`}
                   key={ticket.id}
-                  className="group flex flex-col justify-between rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511] p-5 shadow-[0_10px_30px_rgba(0,0,0,0.03)] transition-all duration-200 hover:-translate-y-1 hover:border-[#D96B27]/60"
+                  className="group flex flex-col justify-between rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b] p-5 shadow-[0_10px_30px_rgba(0,0,0,0.03)] transition-all duration-200 hover:-translate-y-1 hover:border-[#D96B27]/60"
                 >
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-1.5 mb-3">
@@ -257,7 +257,7 @@ export default function SAVPage() {
                           className={`rounded-md border px-2 py-0.5 text-[10px] font-bold uppercase ${
                             estExterne
                               ? "border-purple-200 bg-purple-50 text-purple-700"
-                              : "border-white/10 bg-[#221B17] text-[#B8A99E]"
+                              : "border-[#3f3f46] bg-[#27272a] text-[#a1a1aa]"
                           }`}
                         >
                           {estExterne ? "Client Externe" : "Chantier BNA"}
@@ -278,7 +278,7 @@ export default function SAVPage() {
                     <h3 className="text-base font-bold text-[#F5EFEA] truncate group-hover:text-[#D96B27]">
                       {nomClient}
                     </h3>
-                    <p className="text-xs text-[#8E7F74] truncate mt-0.5">
+                    <p className="text-xs text-[#a1a1aa] truncate mt-0.5">
                       {estExterne
                         ? "Intervention indépendante hors chantier BNA"
                         : ticket.chantiers?.nom || "Chantier BNA"}
@@ -305,16 +305,16 @@ export default function SAVPage() {
                     </div>
                   </div>
 
-                  <div className="mt-4 pt-3.5 border-t border-white/10 flex justify-between items-end text-xs">
+                  <div className="mt-4 pt-3.5 border-t border-[#27272a] flex justify-between items-end text-xs">
                     <div className="min-w-0 pr-2">
-                      <p className="text-[10px] text-[#8E7F74] uppercase font-bold">Sinistre</p>
+                      <p className="text-[10px] text-[#a1a1aa] uppercase font-bold">Sinistre</p>
                       <p className="font-semibold text-[#F5EFEA] truncate">
                         {ticket.type_sinistre || "Non défini"}
                       </p>
                     </div>
                     <div className="text-right shrink-0">
-                      <p className="text-[10px] text-[#8E7F74] uppercase font-bold">Créé le</p>
-                      <p className="font-bold text-[#B8A99E]">
+                      <p className="text-[10px] text-[#a1a1aa] uppercase font-bold">Créé le</p>
+                      <p className="font-bold text-[#a1a1aa]">
                         {ticket.created_at
                           ? new Date(ticket.created_at).toLocaleDateString("fr-FR")
                           : "-"}

@@ -302,8 +302,8 @@ export default function SignatureModal({
       aria-modal="true"
       aria-label={`Signature du devis ${numero}`}
     >
-      <div className="w-full max-w-sm rounded-2xl border border-white/10 bg-[#121212] shadow-2xl overflow-hidden max-h-[90vh] overflow-y-auto">
-        <div className="flex items-center justify-between border-b border-white/10 p-4">
+      <div className="w-full max-w-sm rounded-2xl border border-[#27272a] bg-[#121212] shadow-2xl overflow-hidden max-h-[90vh] overflow-y-auto">
+        <div className="flex items-center justify-between border-b border-[#27272a] p-4">
           <h3 className="text-sm font-semibold text-white">Signer {numero}</h3>
           <button
             onClick={onClose}
@@ -328,7 +328,7 @@ export default function SignatureModal({
           {etape === "ENVOI" && (
             <div className="space-y-4">
               <div className="flex justify-center">
-                <div className="bg-[#1E1E1E] p-4 rounded-full border border-white/5">
+                <div className="bg-[#18181b] p-4 rounded-full border border-[#27272a]">
                   <Smartphone className="h-8 w-8 text-sky-400" />
                 </div>
               </div>
@@ -385,7 +385,7 @@ export default function SignatureModal({
               <button
                 onClick={() => void envoyerOtp()}
                 disabled={loading || timeLeft > 0}
-                className="w-full flex items-center justify-center gap-2 rounded-xl border border-white/10 py-2 text-xs text-gray-400 hover:bg-white/5 disabled:opacity-40"
+                className="w-full flex items-center justify-center gap-2 rounded-xl border border-[#27272a] py-2 text-xs text-gray-400 hover:bg-white/5 disabled:opacity-40"
               >
                 <RefreshCw className="h-3 w-3" />
                 Renvoyer un code
@@ -408,7 +408,7 @@ export default function SignatureModal({
                   Effacer
                 </button>
               </div>
-              <div className="w-full h-40 border-2 border-dashed border-slate-600 rounded-xl bg-[#1B1511] overflow-hidden relative touch-none">
+              <div className="w-full h-40 border-2 border-dashed border-slate-600 rounded-xl bg-[#18181b] overflow-hidden relative touch-none">
                 <canvas
                   ref={canvasRef}
                   width={400}
@@ -442,7 +442,7 @@ export default function SignatureModal({
                 />
               </div>
 
-              <label className="flex items-start gap-2 rounded-lg border border-white/10 p-3 cursor-pointer">
+              <label className="flex items-start gap-2 rounded-lg border border-[#27272a] p-3 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={mention}
@@ -496,7 +496,7 @@ export default function SignatureModal({
                 Votre accord est enregistré et daté.
               </p>
               {preuve?.signatureId && (
-                <div className="rounded-lg border border-white/10 p-3 text-left">
+                <div className="rounded-lg border border-[#27272a] p-3 text-left">
                   <p className="text-[10px] uppercase tracking-wide text-gray-500">
                     Référence de la signature
                   </p>
@@ -511,7 +511,7 @@ export default function SignatureModal({
                 </div>
               )}
               {preuve?.devisEmpreinteSha256 && (
-                <div className="rounded-lg border border-white/10 p-3 text-left">
+                <div className="rounded-lg border border-[#27272a] p-3 text-left">
                   <p className="text-[10px] uppercase tracking-wide text-gray-500">
                     Empreinte du document
                   </p>
@@ -532,8 +532,8 @@ export default function SignatureModal({
 
       {showCGV && (
         <div className="fixed inset-0 z-[10003] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-lg rounded-2xl border border-white/10 bg-[#1A1A1A] p-5 shadow-2xl max-h-[85vh] flex flex-col">
-            <div className="flex items-center justify-between border-b border-white/10 pb-3">
+          <div className="w-full max-w-lg rounded-2xl border border-[#27272a] bg-[#18181b] p-5 shadow-2xl max-h-[85vh] flex flex-col">
+            <div className="flex items-center justify-between border-b border-[#27272a] pb-3">
               <div>
                 <h4 className="text-sm font-bold text-white">Conditions Générales de Vente (CGV BTP)</h4>
                 <p className="text-[10px] text-gray-400">Texte intégral des 9 articles contractuels applicables aux travaux</p>
@@ -561,7 +561,7 @@ export default function SignatureModal({
                 </div>
               ))}
             </div>
-            <div className="border-t border-white/10 pt-3 flex justify-end">
+            <div className="border-t border-[#27272a] pt-3 flex justify-end">
               <button
                 type="button"
                 onClick={() => setShowCGV(false)}

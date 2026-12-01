@@ -30,7 +30,7 @@ export default function MargeParTypeChart({
 
   if (isLoading) {
     return (
-      <div className="flex h-[300px] items-center justify-center rounded-xl border border-white/10 bg-[#1B1511]">
+      <div className="flex h-[300px] items-center justify-center rounded-xl border border-[#27272a] bg-[#18181b]">
         <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#D96B27]/30 border-t-[#D96B27]" />
       </div>
     );
@@ -43,8 +43,8 @@ export default function MargeParTypeChart({
 
   if (!liste || liste.length === 0) {
     return (
-      <div className="flex h-[300px] items-center justify-center rounded-xl border border-white/10 bg-[#1B1511]">
-        <span className="text-xs text-[#8E7F74]">Aucun chantier analysable</span>
+      <div className="flex h-[300px] items-center justify-center rounded-xl border border-[#27272a] bg-[#18181b]">
+        <span className="text-xs text-[#a1a1aa]">Aucun chantier analysable</span>
       </div>
     );
   }
@@ -75,12 +75,12 @@ export default function MargeParTypeChart({
   }));
 
   return (
-    <div className="rounded-xl border border-white/10 bg-[#1B1511] p-4">
+    <div className="rounded-xl border border-[#27272a] bg-[#18181b] p-4">
       <div className="mb-4 flex items-center justify-between gap-2">
         <h3 className="text-sm font-semibold text-[#F5EFEA]">
           Marge moyenne par métier
         </h3>
-        <div className="flex items-center gap-2 text-[10px] text-[#B8A99E]">
+        <div className="flex items-center gap-2 text-[10px] text-[#a1a1aa]">
           {ORDRE_METIERS.map((code) => (
             <span key={code} className="inline-flex items-center gap-1">
               <span

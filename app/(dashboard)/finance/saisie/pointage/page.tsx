@@ -292,7 +292,7 @@ export default function SaisiePointage() {
   };
 
   return (
-    <div className="max-w-xl mx-auto p-6 bg-[#1B1511] rounded-xl border border-white/10 mt-8 text-white">
+    <div className="max-w-xl mx-auto p-6 bg-[#18181b] rounded-xl border border-[#27272a] mt-8 text-white">
       <h1 className="text-2xl font-bold mb-4">Saisie Pointage</h1>
 
       <DepotEntrepriseConfig
@@ -330,7 +330,7 @@ export default function SaisiePointage() {
           <select
             id="chp-chantier"
             required
-            className="w-full bg-[#120F0D] border border-white/10 rounded-md p-2 focus:border-[#D96B27] outline-none"
+            className="w-full bg-[#27272a] border border-[#3f3f46] rounded-md p-2 focus:border-[#D96B27] outline-none"
             value={formData.chantier_id}
             onChange={(e) => setFormData({ ...formData, chantier_id: e.target.value })}
           >
@@ -365,7 +365,7 @@ export default function SaisiePointage() {
               id="chp-date"
               type="date"
               required
-              className="w-full bg-[#120F0D] border border-white/10 rounded-md p-2 focus:border-[#D96B27] outline-none"
+              className="w-full bg-[#27272a] border border-[#3f3f46] rounded-md p-2 focus:border-[#D96B27] outline-none"
               value={formData.date}
               onChange={(e) => setFormData({ ...formData, date: e.target.value })}
             />
@@ -377,7 +377,7 @@ export default function SaisiePointage() {
             <select
               id="chp-ouvrier"
               required
-              className="w-full bg-[#120F0D] border border-white/10 rounded-md p-2 focus:border-[#D96B27] outline-none"
+              className="w-full bg-[#27272a] border border-[#3f3f46] rounded-md p-2 focus:border-[#D96B27] outline-none"
               value={formData.ouvrier_id}
               onChange={(e) => setFormData({ ...formData, ouvrier_id: e.target.value })}
             >
@@ -398,7 +398,7 @@ export default function SaisiePointage() {
         </div>
 
         {ouvrierSelectionne && (
-          <div className="rounded-lg border border-white/10 bg-[#120F0D] px-3 py-2 text-xs text-gray-300">
+          <div className="rounded-lg border border-[#3f3f46] bg-[#27272a] px-3 py-2 text-xs text-gray-300">
             {coutRessource.detail}
           </div>
         )}
@@ -415,7 +415,7 @@ export default function SaisiePointage() {
               min="0.5"
               max="24"
               required
-              className="w-full bg-[#120F0D] border border-white/10 rounded-md p-2 focus:border-[#D96B27] outline-none"
+              className="w-full bg-[#27272a] border border-[#3f3f46] rounded-md p-2 focus:border-[#D96B27] outline-none"
               value={formData.heures}
               onChange={(e) => setFormData({ ...formData, heures: parseFloat(e.target.value) })}
             />
@@ -430,7 +430,7 @@ export default function SaisiePointage() {
               step="0.01"
               min="0"
               required
-              className="w-full bg-[#120F0D] border border-white/10 rounded-md p-2 focus:border-[#D96B27] outline-none"
+              className="w-full bg-[#27272a] border border-[#3f3f46] rounded-md p-2 focus:border-[#D96B27] outline-none"
               value={formData.taux_horaire_charge}
               onChange={(e) =>
                 setFormData({ ...formData, taux_horaire_charge: parseFloat(e.target.value) })
@@ -450,7 +450,7 @@ export default function SaisiePointage() {
               step="0.01"
               min="0"
               disabled={Boolean(rapportArrete)}
-              className="w-full bg-[#120F0D] border border-white/10 rounded-md p-2 text-sm disabled:opacity-60 outline-none"
+              className="w-full bg-[#27272a] border border-[#3f3f46] rounded-md p-2 text-sm disabled:opacity-60 outline-none"
               value={indemnitesCalculees.panier}
               onChange={(e) =>
                 setFormData({ ...formData, panier_repas: parseFloat(e.target.value) || 0 })
@@ -467,7 +467,7 @@ export default function SaisiePointage() {
               step="0.01"
               min="0"
               disabled={Boolean(rapportArrete)}
-              className="w-full bg-[#120F0D] border border-white/10 rounded-md p-2 text-sm disabled:opacity-60 outline-none"
+              className="w-full bg-[#27272a] border border-[#3f3f46] rounded-md p-2 text-sm disabled:opacity-60 outline-none"
               value={indemnitesCalculees.transport}
               onChange={(e) =>
                 setFormData({ ...formData, indemnite_transport: parseFloat(e.target.value) || 0 })
@@ -484,7 +484,7 @@ export default function SaisiePointage() {
               step="0.01"
               min="0"
               disabled={Boolean(rapportArrete)}
-              className="w-full bg-[#120F0D] border border-white/10 rounded-md p-2 text-sm disabled:opacity-60 outline-none"
+              className="w-full bg-[#27272a] border border-[#3f3f46] rounded-md p-2 text-sm disabled:opacity-60 outline-none"
               value={indemnitesCalculees.trajet}
               onChange={(e) =>
                 setFormData({ ...formData, indemnite_trajet: parseFloat(e.target.value) || 0 })
@@ -500,7 +500,7 @@ export default function SaisiePointage() {
           <select
             id="chp-phase-de-travail"
             required
-            className="w-full bg-[#120F0D] border border-white/10 rounded-md p-2 focus:border-[#D96B27] outline-none"
+            className="w-full bg-[#27272a] border border-[#3f3f46] rounded-md p-2 focus:border-[#D96B27] outline-none"
             value={formData.phase_travail}
             onChange={(e) => setFormData({ ...formData, phase_travail: e.target.value })}
           >
@@ -536,7 +536,7 @@ export default function SaisiePointage() {
                 className={`py-2 px-2 text-xs font-medium rounded-md border transition-colors ${
                   formData.type_heure === opt.value
                     ? "bg-[#D96B27]/25 border-[#D96B27] text-amber-200"
-                    : "border-white/10 bg-transparent text-gray-400 hover:bg-[#120F0D]"
+                    : "border-[#3f3f46] bg-transparent text-gray-400 hover:bg-[#27272a]"
                 }`}
               >
                 {opt.label}
@@ -551,7 +551,7 @@ export default function SaisiePointage() {
         </div>
 
         {/* Récapitulatif Coût total HT imputé au chantier */}
-        <div className="rounded-xl border border-[#D96B27]/35 bg-[#120F0D] p-3.5 text-xs">
+        <div className="rounded-xl border border-[#D96B27]/35 bg-[#27272a] p-3.5 text-xs">
           <div className="flex items-center justify-between text-gray-300">
             <span>Main-d&apos;œuvre HT ({heuresFacturees} h)</span>
             <span className="font-semibold text-white">{fmtEuro(coutMainOeuvreHT)}</span>
@@ -566,7 +566,7 @@ export default function SaisiePointage() {
               )}
             </span>
           </div>
-          <div className="mt-2 flex items-center justify-between border-t border-white/10 pt-2 text-sm font-bold text-[#F59E0B]">
+          <div className="mt-2 flex items-center justify-between border-t border-[#27272a] pt-2 text-sm font-bold text-[#F59E0B]">
             <span>Coût total HT imputé au chantier</span>
             <span>{fmtEuro(coutTotalJourneeHT)}</span>
           </div>

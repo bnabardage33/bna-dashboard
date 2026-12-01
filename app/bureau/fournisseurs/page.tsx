@@ -112,7 +112,7 @@ const STATUTS = [
   {
     value: "a_commander",
     label: "À commander",
-    couleur: "border-white/10 bg-[#120F0D] text-[#B8A99E]",
+    couleur: "border-[#3f3f46] bg-[#27272a] text-[#a1a1aa]",
   },
   {
     value: "commandee",
@@ -145,7 +145,7 @@ const RELATIONS: { value: StatutRelation; label: string; couleurActif: string }[
   {
     value: "regulier",
     label: "Régulier",
-    couleurActif: "border-white/15 bg-[#221B17] text-[#B8A99E]",
+    couleurActif: "border-[#3f3f46] bg-[#27272a] text-[#a1a1aa]",
   },
   {
     value: "remplacant",
@@ -670,10 +670,10 @@ function FournisseursContenu() {
   }
 
   return (
-    <div className="min-h-screen bg-[#120F0D] pb-24 text-[#F5EFEA]">
+    <div className="min-h-screen bg-[#09090b] pb-24 text-[#F5EFEA]">
       <div className="mx-auto max-w-6xl space-y-5 px-4 pt-4 sm:px-6">
         {/* En-tête blanc BNA Pilotage BTP */}
-        <div className="rounded-2xl border border-white/10 bg-[#1B1511] p-5 shadow-xs">
+        <div className="rounded-2xl border border-[#27272a] bg-[#18181b] p-5 shadow-xs">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <div className="inline-flex items-center gap-1.5 rounded-full bg-[#D96B27]/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#D96B27]">
@@ -683,7 +683,7 @@ function FournisseursContenu() {
               <h1 className="mt-2 text-xl font-bold text-[#F5EFEA] sm:text-2xl">
                 Fournisseurs, Commandes & Marges Matériaux
               </h1>
-              <p className="mt-0.5 text-sm text-[#B8A99E]">
+              <p className="mt-0.5 text-sm text-[#a1a1aa]">
                 Répertoire fournisseurs, approvisionnement Bardage / Terrasse / Clôture et suivi des marges.
               </p>
             </div>
@@ -691,7 +691,7 @@ function FournisseursContenu() {
               <button
                 type="button"
                 onClick={() => setModalFournisseur(true)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#120F0D] px-4 py-2.5 text-xs font-bold text-[#F5EFEA] transition-colors hover:bg-[#221B17]"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#3f3f46] bg-[#27272a] px-4 py-2.5 text-xs font-bold text-[#F5EFEA] transition-colors hover:bg-[#27272a]"
               >
                 <Plus className="h-4 w-4 text-[#D96B27]" />
                 Nouveau fournisseur
@@ -710,25 +710,25 @@ function FournisseursContenu() {
 
         {/* KPI Cards */}
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <div className="rounded-2xl border border-white/10 bg-[#1B1511] p-4 shadow-xs">
-            <p className="text-xs font-medium text-[#8E7F74]">Fournisseurs actifs</p>
+          <div className="rounded-2xl border border-[#27272a] bg-[#18181b] p-4 shadow-xs">
+            <p className="text-xs font-medium text-[#a1a1aa]">Fournisseurs actifs</p>
             <p className="mt-1 text-2xl font-bold text-[#F5EFEA]">{kpis.fournisseursActifs}</p>
           </div>
-          <div className="rounded-2xl border border-white/10 bg-[#1B1511] p-4 shadow-xs">
-            <p className="text-xs font-medium text-[#8E7F74]">Commandes en cours</p>
+          <div className="rounded-2xl border border-[#27272a] bg-[#18181b] p-4 shadow-xs">
+            <p className="text-xs font-medium text-[#a1a1aa]">Commandes en cours</p>
             <p className="mt-1 text-2xl font-bold text-[#F5EFEA]">{kpis.commandesEnCours}</p>
-            <p className="mt-0.5 text-[11px] text-[#8E7F74]">
+            <p className="mt-0.5 text-[11px] text-[#a1a1aa]">
               {kpis.livraisonsAttendues} livraison(s) attendue(s)
             </p>
           </div>
-          <div className="rounded-2xl border border-white/10 bg-[#1B1511] p-4 shadow-xs">
-            <p className="text-xs font-medium text-[#8E7F74]">Achats engagés (mois)</p>
+          <div className="rounded-2xl border border-[#27272a] bg-[#18181b] p-4 shadow-xs">
+            <p className="text-xs font-medium text-[#a1a1aa]">Achats engagés (mois)</p>
             <p className="mt-1 text-2xl font-bold text-[#D96B27]">
               {fmtEuro(kpis.achatsEngages)}
             </p>
           </div>
-          <div className="rounded-2xl border border-white/10 bg-[#1B1511] p-4 shadow-xs">
-            <p className="text-xs font-medium text-[#8E7F74]">Achats reçus (mois)</p>
+          <div className="rounded-2xl border border-[#27272a] bg-[#18181b] p-4 shadow-xs">
+            <p className="text-xs font-medium text-[#a1a1aa]">Achats reçus (mois)</p>
             <p className="mt-1 text-2xl font-bold text-emerald-300">
               {fmtEuro(kpis.achatsRecus)}
             </p>
@@ -736,7 +736,7 @@ function FournisseursContenu() {
         </div>
 
         {/* Barre d'onglets + Filtre métier */}
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#1B1511] p-3 shadow-xs">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#27272a] bg-[#18181b] p-3 shadow-xs">
           <div className="flex flex-wrap gap-2">
             {(
               [
@@ -752,7 +752,7 @@ function FournisseursContenu() {
                 className={`rounded-full px-4 py-2 text-xs font-bold transition-all ${
                   tab === t.id
                     ? "bg-[#D96B27] text-white shadow-xs"
-                    : "border border-white/10 bg-[#120F0D] text-[#B8A99E] hover:bg-[#221B17] hover:text-[#F5EFEA]"
+                    : "border border-[#3f3f46] bg-[#27272a] text-[#a1a1aa] hover:bg-[#27272a] hover:text-[#F5EFEA]"
                 }`}
               >
                 {t.label}
@@ -776,7 +776,7 @@ function FournisseursContenu() {
                 className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-all ${
                   filtreMetier === m.id
                     ? "bg-[#23272B] text-white"
-                    : "border border-white/10 bg-[#1B1511] text-[#B8A99E] hover:bg-[#120F0D]"
+                    : "border border-[#3f3f46] bg-[#18181b] text-[#a1a1aa] hover:bg-[#27272a]"
                 }`}
               >
                 {m.label}
@@ -789,11 +789,11 @@ function FournisseursContenu() {
         {tab === "fournisseurs" && (
           <div className="space-y-4">
             {loading ? (
-              <div className="rounded-2xl border border-white/10 bg-[#1B1511] p-8 text-center text-sm text-[#8E7F74]">
+              <div className="rounded-2xl border border-[#27272a] bg-[#18181b] p-8 text-center text-sm text-[#a1a1aa]">
                 Chargement des fournisseurs...
               </div>
             ) : fournisseursFiltres.length === 0 ? (
-              <div className="rounded-2xl border border-white/10 bg-[#1B1511] p-8 text-center text-sm text-[#8E7F74]">
+              <div className="rounded-2xl border border-[#27272a] bg-[#18181b] p-8 text-center text-sm text-[#a1a1aa]">
                 Aucun fournisseur trouvé pour ce filtre.
               </div>
             ) : (
@@ -804,7 +804,7 @@ function FournisseursContenu() {
                   return (
                     <div
                       key={f.id}
-                      className="rounded-2xl border border-white/10 bg-[#1B1511] p-4 shadow-xs transition-shadow hover:shadow-sm"
+                      className="rounded-2xl border border-[#27272a] bg-[#18181b] p-4 shadow-xs transition-shadow hover:shadow-sm"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div>
@@ -814,7 +814,7 @@ function FournisseursContenu() {
                           </div>
                           <div className="mt-2 flex flex-wrap gap-1.5">
                             {f.specialite && (
-                              <span className="inline-block rounded-full border border-white/10 bg-[#120F0D] px-2.5 py-0.5 text-xs font-medium text-[#B8A99E]">
+                              <span className="inline-block rounded-full border border-[#3f3f46] bg-[#27272a] px-2.5 py-0.5 text-xs font-medium text-[#a1a1aa]">
                                 {f.specialite}
                               </span>
                             )}
@@ -828,7 +828,7 @@ function FournisseursContenu() {
                         <button
                           type="button"
                           onClick={() => supprimerFournisseur(f)}
-                          className="rounded-lg p-1.5 text-[#8E7F74] transition-colors hover:bg-red-500/15 hover:text-red-600"
+                          className="rounded-lg p-1.5 text-[#a1a1aa] transition-colors hover:bg-red-500/15 hover:text-red-600"
                           aria-label="Supprimer le fournisseur"
                         >
                           <Trash2 className="h-4 w-4" />
@@ -836,7 +836,7 @@ function FournisseursContenu() {
                       </div>
 
                       {f.contact && (
-                        <p className="mt-2.5 text-sm font-medium text-[#B8A99E]">
+                        <p className="mt-2.5 text-sm font-medium text-[#a1a1aa]">
                           Contact : {f.contact}
                         </p>
                       )}
@@ -853,7 +853,7 @@ function FournisseursContenu() {
                         {f.email && (
                           <a
                             href={`mailto:${f.email}`}
-                            className="inline-flex items-center gap-1 font-medium text-[#B8A99E] hover:text-[#F5EFEA] hover:underline"
+                            className="inline-flex items-center gap-1 font-medium text-[#a1a1aa] hover:text-[#F5EFEA] hover:underline"
                           >
                             <Mail className="h-3.5 w-3.5" />
                             {f.email}
@@ -861,11 +861,11 @@ function FournisseursContenu() {
                         )}
                       </div>
                       {f.conditions_paiement && (
-                        <p className="mt-2 text-xs text-[#8E7F74]">
+                        <p className="mt-2 text-xs text-[#a1a1aa]">
                           Paiement : {f.conditions_paiement}
                         </p>
                       )}
-                      {f.notes && <p className="mt-1 text-xs text-[#8E7F74]">{f.notes}</p>}
+                      {f.notes && <p className="mt-1 text-xs text-[#a1a1aa]">{f.notes}</p>}
                     </div>
                   );
                 })}
@@ -886,7 +886,7 @@ function FournisseursContenu() {
                   className={`rounded-full px-4 py-2 text-xs font-bold transition-all ${
                     filtreCommandes === f
                       ? "bg-[#D96B27] text-white shadow-xs"
-                      : "border border-white/10 bg-[#1B1511] text-[#B8A99E] hover:bg-[#120F0D]"
+                      : "border border-[#3f3f46] bg-[#18181b] text-[#a1a1aa] hover:bg-[#27272a]"
                   }`}
                 >
                   {f === "toutes" ? "Toutes les commandes" : `En retard (${nbRetards})`}
@@ -895,11 +895,11 @@ function FournisseursContenu() {
             </div>
 
             {loading ? (
-              <div className="rounded-2xl border border-white/10 bg-[#1B1511] p-8 text-center text-sm text-[#8E7F74]">
+              <div className="rounded-2xl border border-[#27272a] bg-[#18181b] p-8 text-center text-sm text-[#a1a1aa]">
                 Chargement des commandes...
               </div>
             ) : commandesFiltrees.length === 0 ? (
-              <div className="rounded-2xl border border-white/10 bg-[#1B1511] p-8 text-center text-sm text-[#8E7F74]">
+              <div className="rounded-2xl border border-[#27272a] bg-[#18181b] p-8 text-center text-sm text-[#a1a1aa]">
                 {filtreCommandes === "en_retard"
                   ? "Aucune commande en retard."
                   : "Aucune commande pour l'instant."}
@@ -927,12 +927,12 @@ function FournisseursContenu() {
                     <div
                       key={c.id}
                       id={miseEnAvant ? "commande-notification" : undefined}
-                      className={`flex flex-wrap items-center justify-between gap-3 rounded-2xl border bg-[#1B1511] p-4 shadow-xs ${
+                      className={`flex flex-wrap items-center justify-between gap-3 rounded-2xl border bg-[#18181b] p-4 shadow-xs ${
                         miseEnAvant
                           ? "border-[#D96B27] ring-2 ring-[#B85B2B]/25"
                           : enRetard
                             ? "border-red-300 bg-red-500/15/30"
-                            : "border-white/10"
+                            : "border-[#27272a]"
                       }`}
                     >
                       <div className="min-w-[240px] flex-1">
@@ -958,7 +958,7 @@ function FournisseursContenu() {
                           )}
                         </div>
 
-                        <p className="mt-1 text-xs text-[#B8A99E]">
+                        <p className="mt-1 text-xs text-[#a1a1aa]">
                           <span className="font-semibold text-[#F5EFEA]">
                             {c.fournisseurs?.nom ?? "Fournisseur non défini"}
                           </span>{" "}
@@ -967,14 +967,14 @@ function FournisseursContenu() {
                           {c.montant_ht ? ` · ${fmtEuro(c.montant_ht)} HT` : ""}
                         </p>
 
-                        <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-[#B8A99E]">
+                        <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-[#a1a1aa]">
                           <label className="flex items-center gap-1.5">
                             <span>Commandé le :</span>
                             <input
                               type="date"
                               value={c.date_commande ?? ""}
                               onChange={(e) => definirDateCommande(c, e.target.value)}
-                              className="rounded-lg border border-white/10 bg-[#120F0D] px-2 py-0.5 text-xs text-[#F5EFEA]"
+                              className="rounded-lg border border-[#3f3f46] bg-[#27272a] px-2 py-0.5 text-xs text-[#F5EFEA]"
                               aria-label="Date de commande"
                             />
                           </label>
@@ -992,7 +992,7 @@ function FournisseursContenu() {
                           )}
                         </div>
                         {c.notes && (
-                          <p className="mt-1 text-xs italic text-[#8E7F74]">
+                          <p className="mt-1 text-xs italic text-[#a1a1aa]">
                             Note / BL : {c.notes}
                           </p>
                         )}
@@ -1012,10 +1012,10 @@ function FournisseursContenu() {
                         <button
                           type="button"
                           onClick={() => setApercuCommande(c)}
-                          className="inline-flex items-center gap-1 rounded-xl border border-white/10 bg-[#120F0D] px-3 py-1.5 text-xs font-semibold text-[#F5EFEA] hover:bg-[#221B17]"
+                          className="inline-flex items-center gap-1 rounded-xl border border-[#3f3f46] bg-[#27272a] px-3 py-1.5 text-xs font-semibold text-[#F5EFEA] hover:bg-[#27272a]"
                           title="Voir et imprimer le bon de commande officiel"
                         >
-                          <Printer className="h-3.5 w-3.5 text-[#B8A99E]" />
+                          <Printer className="h-3.5 w-3.5 text-[#a1a1aa]" />
                           Bon PDF
                         </button>
                         <button
@@ -1042,7 +1042,7 @@ function FournisseursContenu() {
                         <button
                           type="button"
                           onClick={() => supprimerCommande(c)}
-                          className="rounded-lg p-1.5 text-[#8E7F74] hover:bg-red-500/15 hover:text-red-600"
+                          className="rounded-lg p-1.5 text-[#a1a1aa] hover:bg-red-500/15 hover:text-red-600"
                           aria-label="Supprimer la commande"
                         >
                           <Trash2 className="h-4 w-4" />
@@ -1061,28 +1061,28 @@ function FournisseursContenu() {
           <div className="space-y-4">
             {/* KPIs globaux marges matériaux */}
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <div className="rounded-2xl border border-white/10 bg-[#1B1511] p-4 shadow-xs">
-                <p className="text-xs font-medium text-[#8E7F74]">
+              <div className="rounded-2xl border border-[#27272a] bg-[#18181b] p-4 shadow-xs">
+                <p className="text-xs font-medium text-[#a1a1aa]">
                   Ventes matériaux devisées HT
                 </p>
                 <p className="mt-1 text-xl font-bold text-[#F5EFEA]">
                   {fmtEuro(analyseMarges.totalVentesMateriauxHt)}
                 </p>
               </div>
-              <div className="rounded-2xl border border-white/10 bg-[#1B1511] p-4 shadow-xs">
-                <p className="text-xs font-medium text-[#8E7F74]">Achats engagés HT</p>
+              <div className="rounded-2xl border border-[#27272a] bg-[#18181b] p-4 shadow-xs">
+                <p className="text-xs font-medium text-[#a1a1aa]">Achats engagés HT</p>
                 <p className="mt-1 text-xl font-bold text-[#D96B27]">
                   {fmtEuro(analyseMarges.totalAchatsEngagesHt)}
                 </p>
               </div>
-              <div className="rounded-2xl border border-white/10 bg-[#1B1511] p-4 shadow-xs">
-                <p className="text-xs font-medium text-[#8E7F74]">Achats livrés HT</p>
+              <div className="rounded-2xl border border-[#27272a] bg-[#18181b] p-4 shadow-xs">
+                <p className="text-xs font-medium text-[#a1a1aa]">Achats livrés HT</p>
                 <p className="mt-1 text-xl font-bold text-emerald-300">
                   {fmtEuro(analyseMarges.totalAchatsLivresHt)}
                 </p>
               </div>
-              <div className="rounded-2xl border border-white/10 bg-[#1B1511] p-4 shadow-xs">
-                <p className="text-xs font-medium text-[#8E7F74]">
+              <div className="rounded-2xl border border-[#27272a] bg-[#18181b] p-4 shadow-xs">
+                <p className="text-xs font-medium text-[#a1a1aa]">
                   Marge brute matériaux
                 </p>
                 <p
@@ -1092,7 +1092,7 @@ function FournisseursContenu() {
                 >
                   {fmtEuro(analyseMarges.margeBruteHt)}
                 </p>
-                <p className="mt-0.5 text-[11px] font-semibold text-[#B8A99E]">
+                <p className="mt-0.5 text-[11px] font-semibold text-[#a1a1aa]">
                   Taux : {analyseMarges.margeBrutePct.toFixed(1)} %
                 </p>
               </div>
@@ -1106,7 +1106,7 @@ function FournisseursContenu() {
                 return (
                   <div
                     key={m}
-                    className="rounded-2xl border border-white/10 bg-[#1B1511] p-4 shadow-xs"
+                    className="rounded-2xl border border-[#27272a] bg-[#18181b] p-4 shadow-xs"
                   >
                     <div className="flex items-center justify-between">
                       <span
@@ -1114,26 +1114,26 @@ function FournisseursContenu() {
                       >
                         {badge.label}
                       </span>
-                      <span className="text-xs text-[#8E7F74]">
+                      <span className="text-xs text-[#a1a1aa]">
                         {stats.nbChantiers} chantier(s)
                       </span>
                     </div>
                     <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
                       <div>
-                        <p className="text-[#8E7F74]">Devisé matériaux</p>
+                        <p className="text-[#a1a1aa]">Devisé matériaux</p>
                         <p className="font-bold text-[#F5EFEA]">
                           {fmtEuro(stats.ventesMateriauxHt)}
                         </p>
                       </div>
                       <div>
-                        <p className="text-[#8E7F74]">Achats engagés</p>
+                        <p className="text-[#a1a1aa]">Achats engagés</p>
                         <p className="font-bold text-[#D96B27]">
                           {fmtEuro(stats.achatsEngagesHt)}
                         </p>
                       </div>
                     </div>
-                    <div className="mt-2 border-t border-white/10 pt-2 flex items-center justify-between text-xs">
-                      <span className="font-semibold text-[#B8A99E]">Marge brute</span>
+                    <div className="mt-2 border-t border-[#27272a] pt-2 flex items-center justify-between text-xs">
+                      <span className="font-semibold text-[#a1a1aa]">Marge brute</span>
                       <span
                         className={`font-bold ${
                           stats.margeBruteHt >= 0 ? "text-emerald-300" : "text-red-600"
@@ -1148,27 +1148,27 @@ function FournisseursContenu() {
             </div>
 
             {/* Tableau comparatif détaillé par chantier */}
-            <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#1B1511] shadow-xs">
-              <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
+            <div className="overflow-hidden rounded-2xl border border-[#27272a] bg-[#18181b] shadow-xs">
+              <div className="flex items-center justify-between border-b border-[#27272a] px-4 py-3">
                 <div className="flex items-center gap-2">
                   <TrendingUp className="h-4 w-4 text-[#D96B27]" />
                   <h2 className="text-sm font-bold text-[#F5EFEA]">
                     Comparatif Devis Matériaux vs Achats Fournisseurs par chantier
                   </h2>
                 </div>
-                <span className="text-xs text-[#8E7F74]">
+                <span className="text-xs text-[#a1a1aa]">
                   {lignesAnalyseFiltrees.length} chantier(s)
                 </span>
               </div>
 
               {lignesAnalyseFiltrees.length === 0 ? (
-                <p className="p-6 text-center text-sm text-[#8E7F74]">
+                <p className="p-6 text-center text-sm text-[#a1a1aa]">
                   Aucune donnée devis ou commande disponible pour ce filtre.
                 </p>
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-[#120F0D] text-[11px] font-bold uppercase tracking-wider text-[#B8A99E]">
+                    <thead className="bg-[#27272a] text-[11px] font-bold uppercase tracking-wider text-[#a1a1aa]">
                       <tr>
                         <th className="px-4 py-3">Chantier</th>
                         <th className="px-4 py-3">Métier</th>
@@ -1180,15 +1180,15 @@ function FournisseursContenu() {
                         <th className="px-4 py-3 text-right">Marge %</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-white/10">
+                    <tbody className="divide-y divide-[#27272a]">
                       {lignesAnalyseFiltrees.map((l) => {
                         const badge = badgeMetierConfig(l.metier);
                         return (
-                          <tr key={l.chantierId} className="hover:bg-[#120F0D]/70">
+                          <tr key={l.chantierId} className="hover:bg-[#27272a]/70">
                             <td className="px-4 py-3">
                               <p className="font-bold text-[#F5EFEA]">{l.chantierNom}</p>
                               {l.clientNom && (
-                                <p className="text-[11px] text-[#8E7F74]">{l.clientNom}</p>
+                                <p className="text-[11px] text-[#a1a1aa]">{l.clientNom}</p>
                               )}
                             </td>
                             <td className="px-4 py-3">
@@ -1198,7 +1198,7 @@ function FournisseursContenu() {
                                 {badge.label}
                               </span>
                             </td>
-                            <td className="px-4 py-3 text-right font-semibold text-[#B8A99E]">
+                            <td className="px-4 py-3 text-right font-semibold text-[#a1a1aa]">
                               {l.nbCommandes}
                             </td>
                             <td className="px-4 py-3 text-right font-semibold text-[#F5EFEA]">
@@ -1245,14 +1245,14 @@ function FournisseursContenu() {
           <form
             onSubmit={creerFournisseur}
             onClick={(e) => e.stopPropagation()}
-            className="flex max-h-[85vh] w-full max-w-lg flex-col rounded-2xl border border-white/10 bg-[#1B1511] shadow-xl"
+            className="flex max-h-[85vh] w-full max-w-lg flex-col rounded-2xl border border-[#27272a] bg-[#18181b] shadow-xl"
           >
-            <div className="flex shrink-0 items-center justify-between border-b border-white/10 p-4">
+            <div className="flex shrink-0 items-center justify-between border-b border-[#27272a] p-4">
               <h2 className="text-base font-bold text-[#F5EFEA]">Nouveau fournisseur</h2>
               <button
                 type="button"
                 onClick={() => setModalFournisseur(false)}
-                className="rounded-lg p-1.5 text-[#8E7F74] hover:bg-[#120F0D] hover:text-[#F5EFEA]"
+                className="rounded-lg p-1.5 text-[#a1a1aa] hover:bg-[#27272a] hover:text-[#F5EFEA]"
                 aria-label="Fermer"
               >
                 <X className="h-4 w-4" />
@@ -1265,12 +1265,12 @@ function FournisseursContenu() {
                 onChange={(e) => setFNom(e.target.value)}
                 placeholder="Nom de l'entreprise"
                 required
-                className="w-full rounded-xl border border-white/10 bg-[#1B1511] px-3.5 py-2.5 text-xs text-[#F5EFEA] placeholder-[#999999] focus:border-[#D96B27] focus:outline-none"
+                className="w-full rounded-xl border border-[#27272a] bg-[#18181b] px-3.5 py-2.5 text-xs text-[#F5EFEA] placeholder-[#999999] focus:border-[#D96B27] focus:outline-none"
               />
               <select
                 value={fSpecialite}
                 onChange={(e) => setFSpecialite(e.target.value)}
-                className="w-full rounded-xl border border-white/10 bg-[#1B1511] px-3.5 py-2.5 text-xs text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none"
+                className="w-full rounded-xl border border-[#27272a] bg-[#18181b] px-3.5 py-2.5 text-xs text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none"
                 aria-label="Spécialité"
               >
                 {SPECIALITES_FOURNISSEUR.map((s) => (
@@ -1283,7 +1283,7 @@ function FournisseursContenu() {
               <div>
                 <label
                   id="grp-statut-du-fournisseur"
-                  className="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-[#8E7F74]"
+                  className="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-[#a1a1aa]"
                 >
                   Statut du fournisseur
                 </label>
@@ -1300,7 +1300,7 @@ function FournisseursContenu() {
                       className={`rounded-xl border px-2 py-2 text-xs font-bold transition-colors ${
                         fStatutRelation === r.value
                           ? r.couleurActif
-                          : "border-white/10 bg-[#120F0D] text-[#B8A99E] hover:bg-[#221B17]"
+                          : "border-[#3f3f46] bg-[#27272a] text-[#a1a1aa] hover:bg-[#27272a]"
                       }`}
                     >
                       {r.label}
@@ -1313,42 +1313,42 @@ function FournisseursContenu() {
                 value={fContact}
                 onChange={(e) => setFContact(e.target.value)}
                 placeholder="Nom du contact"
-                className="w-full rounded-xl border border-white/10 bg-[#1B1511] px-3.5 py-2.5 text-xs text-[#F5EFEA] placeholder-[#999999] focus:border-[#D96B27] focus:outline-none"
+                className="w-full rounded-xl border border-[#27272a] bg-[#18181b] px-3.5 py-2.5 text-xs text-[#F5EFEA] placeholder-[#999999] focus:border-[#D96B27] focus:outline-none"
               />
               <div className="grid grid-cols-2 gap-3">
                 <input
                   value={fTel}
                   onChange={(e) => setFTel(e.target.value)}
                   placeholder="Téléphone"
-                  className="rounded-xl border border-white/10 bg-[#1B1511] px-3.5 py-2.5 text-xs text-[#F5EFEA] placeholder-[#999999] focus:border-[#D96B27] focus:outline-none"
+                  className="rounded-xl border border-[#27272a] bg-[#18181b] px-3.5 py-2.5 text-xs text-[#F5EFEA] placeholder-[#999999] focus:border-[#D96B27] focus:outline-none"
                 />
                 <input
                   value={fEmail}
                   onChange={(e) => setFEmail(e.target.value)}
                   placeholder="Email"
-                  className="rounded-xl border border-white/10 bg-[#1B1511] px-3.5 py-2.5 text-xs text-[#F5EFEA] placeholder-[#999999] focus:border-[#D96B27] focus:outline-none"
+                  className="rounded-xl border border-[#27272a] bg-[#18181b] px-3.5 py-2.5 text-xs text-[#F5EFEA] placeholder-[#999999] focus:border-[#D96B27] focus:outline-none"
                 />
               </div>
               <input
                 value={fConditions}
                 onChange={(e) => setFConditions(e.target.value)}
                 placeholder="Conditions de paiement (ex. 30j fin de mois)"
-                className="w-full rounded-xl border border-white/10 bg-[#1B1511] px-3.5 py-2.5 text-xs text-[#F5EFEA] placeholder-[#999999] focus:border-[#D96B27] focus:outline-none"
+                className="w-full rounded-xl border border-[#27272a] bg-[#18181b] px-3.5 py-2.5 text-xs text-[#F5EFEA] placeholder-[#999999] focus:border-[#D96B27] focus:outline-none"
               />
               <textarea
                 value={fNotes}
                 onChange={(e) => setFNotes(e.target.value)}
                 placeholder="Notes et commentaires"
                 rows={2}
-                className="w-full rounded-xl border border-white/10 bg-[#1B1511] px-3.5 py-2.5 text-xs text-[#F5EFEA] placeholder-[#999999] focus:border-[#D96B27] focus:outline-none"
+                className="w-full rounded-xl border border-[#27272a] bg-[#18181b] px-3.5 py-2.5 text-xs text-[#F5EFEA] placeholder-[#999999] focus:border-[#D96B27] focus:outline-none"
               />
             </div>
 
-            <div className="mt-auto flex shrink-0 justify-end gap-3 rounded-b-2xl border-t border-white/10 bg-[#120F0D] p-4">
+            <div className="mt-auto flex shrink-0 justify-end gap-3 rounded-b-2xl border-t border-[#3f3f46] bg-[#27272a] p-4">
               <button
                 type="button"
                 onClick={() => setModalFournisseur(false)}
-                className="rounded-xl border border-white/10 bg-[#1B1511] px-4 py-2.5 text-xs font-semibold text-[#B8A99E] hover:bg-[#120F0D]"
+                className="rounded-xl border border-[#3f3f46] bg-[#18181b] px-4 py-2.5 text-xs font-semibold text-[#a1a1aa] hover:bg-[#27272a]"
               >
                 Annuler
               </button>
@@ -1372,16 +1372,16 @@ function FournisseursContenu() {
           <form
             onSubmit={creerCommande}
             onClick={(e) => e.stopPropagation()}
-            className="flex max-h-[88vh] w-full max-w-xl flex-col rounded-2xl border border-white/10 bg-[#1B1511] shadow-xl"
+            className="flex max-h-[88vh] w-full max-w-xl flex-col rounded-2xl border border-[#27272a] bg-[#18181b] shadow-xl"
           >
-            <div className="flex shrink-0 items-center justify-between border-b border-white/10 p-4">
+            <div className="flex shrink-0 items-center justify-between border-b border-[#27272a] p-4">
               <h2 className="text-base font-bold text-[#F5EFEA]">
                 {lignesMultiples ? "Commande depuis quantitatifs" : "Nouvelle commande"}
               </h2>
               <button
                 type="button"
                 onClick={fermerModalCommande}
-                className="rounded-lg p-1.5 text-[#8E7F74] hover:bg-[#120F0D] hover:text-[#F5EFEA]"
+                className="rounded-lg p-1.5 text-[#a1a1aa] hover:bg-[#27272a] hover:text-[#F5EFEA]"
                 aria-label="Fermer"
               >
                 <X className="h-4 w-4" />
@@ -1390,15 +1390,15 @@ function FournisseursContenu() {
 
             <div className="flex flex-1 flex-col gap-3.5 overflow-y-auto p-4">
               {/* Sélection chantier + Import quantitatifs Q_appro */}
-              <div className="rounded-xl border border-white/10 bg-[#120F0D] p-3 space-y-2">
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#B8A99E]">
+              <div className="rounded-xl border border-[#3f3f46] bg-[#27272a] p-3 space-y-2">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#a1a1aa]">
                   Chantier & Import quantitatifs (Bardage / Terrasse / Clôture)
                 </label>
                 <div className="flex flex-wrap gap-2">
                   <select
                     value={cChantierId}
                     onChange={(e) => setCChantierId(e.target.value)}
-                    className="flex-1 min-w-[200px] rounded-xl border border-white/10 bg-[#1B1511] px-3 py-2 text-xs text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none"
+                    className="flex-1 min-w-[200px] rounded-xl border border-[#27272a] bg-[#18181b] px-3 py-2 text-xs text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none"
                     aria-label="Chantier"
                   >
                     <option value="">-- Chantier (optionnel) --</option>
@@ -1438,7 +1438,7 @@ function FournisseursContenu() {
                         onChange={(e) =>
                           updateLigneMultiple(i, { designation: e.target.value })
                         }
-                        className="flex-1 rounded-xl border border-white/10 bg-[#1B1511] px-2.5 py-1.5 text-xs text-[#F5EFEA]"
+                        className="flex-1 rounded-xl border border-[#27272a] bg-[#18181b] px-2.5 py-1.5 text-xs text-[#F5EFEA]"
                         aria-label="Désignation"
                       />
                       <input
@@ -1449,26 +1449,26 @@ function FournisseursContenu() {
                             quantite: parseFloat(e.target.value) || 0,
                           })
                         }
-                        className="w-20 rounded-xl border border-white/10 bg-[#1B1511] px-2.5 py-1.5 text-xs text-[#F5EFEA]"
+                        className="w-20 rounded-xl border border-[#27272a] bg-[#18181b] px-2.5 py-1.5 text-xs text-[#F5EFEA]"
                         aria-label="Quantité"
                       />
                       <input
                         value={l.unite}
                         onChange={(e) => updateLigneMultiple(i, { unite: e.target.value })}
-                        className="w-16 rounded-xl border border-white/10 bg-[#1B1511] px-2.5 py-1.5 text-xs text-[#F5EFEA]"
+                        className="w-16 rounded-xl border border-[#27272a] bg-[#18181b] px-2.5 py-1.5 text-xs text-[#F5EFEA]"
                         aria-label="Unité"
                       />
                       <button
                         type="button"
                         onClick={() => supprimerLigneMultiple(i)}
-                        className="rounded-lg p-1 text-[#8E7F74] hover:text-red-600"
+                        className="rounded-lg p-1 text-[#a1a1aa] hover:text-red-600"
                         aria-label="Supprimer la ligne"
                       >
                         <X className="h-3.5 w-3.5" />
                       </button>
                     </div>
                   ))}
-                  <p className="text-[11px] text-[#8E7F74]">
+                  <p className="text-[11px] text-[#a1a1aa]">
                     Sélectionnez le fournisseur ci-dessous. Les lignes sans PU seront créées à chiffrer.
                   </p>
                 </div>
@@ -1478,14 +1478,14 @@ function FournisseursContenu() {
                   onChange={(e) => setCDesignation(e.target.value)}
                   placeholder="Désignation (ex. Bardage Douglas claire-voie)"
                   required
-                  className="w-full rounded-xl border border-white/10 bg-[#1B1511] px-3.5 py-2.5 text-xs text-[#F5EFEA] placeholder-[#999999] focus:border-[#D96B27] focus:outline-none"
+                  className="w-full rounded-xl border border-[#27272a] bg-[#18181b] px-3.5 py-2.5 text-xs text-[#F5EFEA] placeholder-[#999999] focus:border-[#D96B27] focus:outline-none"
                 />
               )}
 
               <select
                 value={cFournisseurId}
                 onChange={(e) => setCFournisseurId(e.target.value)}
-                className="w-full rounded-xl border border-white/10 bg-[#1B1511] px-3.5 py-2.5 text-xs text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none"
+                className="w-full rounded-xl border border-[#27272a] bg-[#18181b] px-3.5 py-2.5 text-xs text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none"
                 aria-label="Fournisseur"
               >
                 <option value="">-- Fournisseur (optionnel) --</option>
@@ -1503,20 +1503,20 @@ function FournisseursContenu() {
                     value={cQuantite}
                     onChange={(e) => setCQuantite(e.target.value)}
                     placeholder="Quantité"
-                    className="rounded-xl border border-white/10 bg-[#1B1511] px-3 py-2 text-xs text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none"
+                    className="rounded-xl border border-[#27272a] bg-[#18181b] px-3 py-2 text-xs text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none"
                   />
                   <input
                     value={cUnite}
                     onChange={(e) => setCUnite(e.target.value)}
                     placeholder="Unité"
-                    className="rounded-xl border border-white/10 bg-[#1B1511] px-3 py-2 text-xs text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none"
+                    className="rounded-xl border border-[#27272a] bg-[#18181b] px-3 py-2 text-xs text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none"
                   />
                   <input
                     type="number"
                     value={cMontant}
                     onChange={(e) => setCMontant(e.target.value)}
                     placeholder="Montant HT (€)"
-                    className="rounded-xl border border-white/10 bg-[#1B1511] px-3 py-2 text-xs text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none"
+                    className="rounded-xl border border-[#27272a] bg-[#18181b] px-3 py-2 text-xs text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none"
                   />
                 </div>
               )}
@@ -1524,7 +1524,7 @@ function FournisseursContenu() {
               <div>
                 <label
                   htmlFor="chp-date-livraison-prevue"
-                  className="text-[11px] font-bold uppercase tracking-wider text-[#8E7F74]"
+                  className="text-[11px] font-bold uppercase tracking-wider text-[#a1a1aa]"
                 >
                   Date de livraison prévue
                 </label>
@@ -1533,16 +1533,16 @@ function FournisseursContenu() {
                   type="date"
                   value={cDateLivraison}
                   onChange={(e) => setCDateLivraison(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-white/10 bg-[#1B1511] px-3 py-2 text-xs text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none"
+                  className="mt-1 w-full rounded-xl border border-[#27272a] bg-[#18181b] px-3 py-2 text-xs text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none"
                 />
               </div>
             </div>
 
-            <div className="mt-auto flex shrink-0 justify-end gap-3 rounded-b-2xl border-t border-white/10 bg-[#120F0D] p-4">
+            <div className="mt-auto flex shrink-0 justify-end gap-3 rounded-b-2xl border-t border-[#3f3f46] bg-[#27272a] p-4">
               <button
                 type="button"
                 onClick={fermerModalCommande}
-                className="rounded-xl border border-white/10 bg-[#1B1511] px-4 py-2.5 text-xs font-semibold text-[#B8A99E] hover:bg-[#120F0D]"
+                className="rounded-xl border border-[#3f3f46] bg-[#18181b] px-4 py-2.5 text-xs font-semibold text-[#a1a1aa] hover:bg-[#27272a]"
               >
                 Annuler
               </button>
@@ -1566,9 +1566,9 @@ function FournisseursContenu() {
           <form
             onSubmit={validerReception}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-2xl border border-white/10 bg-[#1B1511] shadow-xl"
+            className="w-full max-w-md rounded-2xl border border-[#27272a] bg-[#18181b] shadow-xl"
           >
-            <div className="flex items-center justify-between border-b border-white/10 p-4">
+            <div className="flex items-center justify-between border-b border-[#27272a] p-4">
               <div className="flex items-center gap-2">
                 <Package className="h-4 w-4 text-[#D96B27]" />
                 <h2 className="text-base font-bold text-[#F5EFEA]">
@@ -1578,7 +1578,7 @@ function FournisseursContenu() {
               <button
                 type="button"
                 onClick={() => setCommandeReception(null)}
-                className="rounded-lg p-1.5 text-[#8E7F74] hover:bg-[#120F0D]"
+                className="rounded-lg p-1.5 text-[#a1a1aa] hover:bg-[#27272a]"
                 aria-label="Fermer"
               >
                 <X className="h-4 w-4" />
@@ -1586,16 +1586,16 @@ function FournisseursContenu() {
             </div>
 
             <div className="space-y-3.5 p-4">
-              <div className="rounded-xl border border-white/10 bg-[#120F0D] p-3 text-xs">
+              <div className="rounded-xl border border-[#3f3f46] bg-[#27272a] p-3 text-xs">
                 <p className="font-bold text-[#F5EFEA]">{commandeReception.designation}</p>
-                <p className="mt-0.5 text-[#B8A99E]">
+                <p className="mt-0.5 text-[#a1a1aa]">
                   {commandeReception.fournisseurs?.nom ?? "Fournisseur"} ·{" "}
                   {commandeReception.quantite ?? "—"} {commandeReception.unite ?? ""}
                 </p>
               </div>
 
               <div>
-                <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-[#8E7F74]">
+                <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-[#a1a1aa]">
                   Type de réception
                 </label>
                 <div className="grid grid-cols-2 gap-2">
@@ -1605,7 +1605,7 @@ function FournisseursContenu() {
                     className={`rounded-xl border px-3 py-2 text-xs font-bold ${
                       rStatut === "livree"
                         ? "border-emerald-300 bg-emerald-500/15 text-emerald-300"
-                        : "border-white/10 bg-[#1B1511] text-[#B8A99E]"
+                        : "border-[#27272a] bg-[#18181b] text-[#a1a1aa]"
                     }`}
                   >
                     Livraison totale
@@ -1616,7 +1616,7 @@ function FournisseursContenu() {
                     className={`rounded-xl border px-3 py-2 text-xs font-bold ${
                       rStatut === "partiellement_livree"
                         ? "border-amber-300 bg-amber-500/15 text-amber-300"
-                        : "border-white/10 bg-[#1B1511] text-[#B8A99E]"
+                        : "border-[#27272a] bg-[#18181b] text-[#a1a1aa]"
                     }`}
                   >
                     Partielle
@@ -1625,7 +1625,7 @@ function FournisseursContenu() {
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#8E7F74]">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#a1a1aa]">
                   Date de livraison réelle
                 </label>
                 <input
@@ -1633,12 +1633,12 @@ function FournisseursContenu() {
                   value={rDateReelle}
                   onChange={(e) => setRDateReelle(e.target.value)}
                   required
-                  className="mt-1 w-full rounded-xl border border-white/10 bg-[#1B1511] px-3 py-2 text-xs text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none"
+                  className="mt-1 w-full rounded-xl border border-[#27272a] bg-[#18181b] px-3 py-2 text-xs text-[#F5EFEA] focus:border-[#D96B27] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#8E7F74]">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#a1a1aa]">
                   N° Bon de livraison (BL) / Réserves éventuelles
                 </label>
                 <textarea
@@ -1646,16 +1646,16 @@ function FournisseursContenu() {
                   onChange={(e) => setRNoteBl(e.target.value)}
                   rows={2}
                   placeholder="Ex. BL-2026-441 — Conforme, complet"
-                  className="mt-1 w-full rounded-xl border border-white/10 bg-[#1B1511] px-3 py-2 text-xs text-[#F5EFEA] placeholder-[#999999] focus:border-[#D96B27] focus:outline-none"
+                  className="mt-1 w-full rounded-xl border border-[#27272a] bg-[#18181b] px-3 py-2 text-xs text-[#F5EFEA] placeholder-[#999999] focus:border-[#D96B27] focus:outline-none"
                 />
               </div>
             </div>
 
-            <div className="flex justify-end gap-3 rounded-b-2xl border-t border-white/10 bg-[#120F0D] p-4">
+            <div className="flex justify-end gap-3 rounded-b-2xl border-t border-[#3f3f46] bg-[#27272a] p-4">
               <button
                 type="button"
                 onClick={() => setCommandeReception(null)}
-                className="rounded-xl border border-white/10 bg-[#1B1511] px-4 py-2 text-xs font-semibold text-[#B8A99E]"
+                className="rounded-xl border border-[#27272a] bg-[#18181b] px-4 py-2 text-xs font-semibold text-[#a1a1aa]"
               >
                 Annuler
               </button>
@@ -1682,7 +1682,7 @@ function FournisseursContenu() {
               <button
                 type="button"
                 onClick={() => setCommandePourEmail(apercuCommande)}
-                className="flex items-center gap-1.5 rounded-xl border border-[#D96B27]/40 bg-[#1B1511] px-4 py-2 text-xs font-bold text-[#D96B27] hover:bg-[#120F0D]"
+                className="flex items-center gap-1.5 rounded-xl border border-[#D96B27]/40 bg-[#18181b] px-4 py-2 text-xs font-bold text-[#D96B27] hover:bg-[#27272a]"
               >
                 <Mail className="h-3.5 w-3.5" />
                 Envoyer par email
@@ -1698,7 +1698,7 @@ function FournisseursContenu() {
               <button
                 type="button"
                 onClick={() => setApercuCommande(null)}
-                className="rounded-xl border border-white/10 bg-[#1B1511] px-4 py-2 text-xs font-semibold text-[#B8A99E] hover:bg-[#120F0D]"
+                className="rounded-xl border border-[#3f3f46] bg-[#18181b] px-4 py-2 text-xs font-semibold text-[#a1a1aa] hover:bg-[#27272a]"
               >
                 Fermer
               </button>
@@ -1776,7 +1776,7 @@ export default function FournisseursPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#120F0D] p-6 text-sm text-[#8E7F74]">
+        <div className="min-h-screen bg-[#09090b] p-6 text-sm text-[#a1a1aa]">
           Chargement du module Fournisseurs & Achats...
         </div>
       }

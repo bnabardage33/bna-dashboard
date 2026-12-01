@@ -23,7 +23,7 @@ import type { ComponentPropsWithoutRef, ReactNode } from 'react'
  * qui n'existe que pour cela.
  *
  * La deuxième famille presque homogène — les 11 boutons de fermeture de modale,
- * `rounded-lg p-1.5 text-gray-400 hover:bg-[#1E1E1E] hover:text-white`, 66
+ * `rounded-lg p-1.5 text-gray-400 hover:bg-[#18181b] hover:text-white`, 66
  * caractères et 5 jetons — n'est PAS extraite. Ses 11 gestionnaires `onClick`
  * sont tous différents, et surtout aucun des 11 ne porte de `aria-label` : ces
  * boutons n'ont pas de nom accessible. Les factoriser aujourd'hui reviendrait

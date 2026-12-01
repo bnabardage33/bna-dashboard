@@ -102,8 +102,8 @@ export default function TableauPrecipitations({
         }}
         className={
           estClair
-            ? "w-full rounded-xl border border-white/10 bg-[#120F0D] px-3.5 py-2.5 text-left text-xs font-semibold text-[#F5EFEA] hover:border-[#D96B27]/40 hover:text-[#D96B27] transition-colors"
-            : "w-full rounded-lg border border-white/10 bg-transparent px-3 py-2 text-left text-xs font-medium text-gray-300 hover:border-white/20 hover:text-white"
+            ? "w-full rounded-xl border border-[#3f3f46] bg-[#27272a] px-3.5 py-2.5 text-left text-xs font-semibold text-[#F5EFEA] hover:border-[#D96B27]/40 hover:text-[#D96B27] transition-colors"
+            : "w-full rounded-lg border border-[#27272a] bg-transparent px-3 py-2 text-left text-xs font-medium text-gray-300 hover:border-white/20 hover:text-white"
         }
       >
         {ouvert ? libelleOuvert : libelleFerme}
@@ -113,8 +113,8 @@ export default function TableauPrecipitations({
         <div
           className={
             estClair
-              ? "overflow-x-auto rounded-xl border border-white/10 bg-[#1B1511] shadow-xs"
-              : "overflow-x-auto rounded-lg border border-white/10"
+              ? "overflow-x-auto rounded-xl border border-[#27272a] bg-[#18181b] shadow-xs"
+              : "overflow-x-auto rounded-lg border border-[#27272a]"
           }
           // Le dépliant est cliquable en lui-même : on empêche que son
           // défilement ou son clic ne remonte au `<Link>`.
@@ -128,13 +128,13 @@ export default function TableauPrecipitations({
               <tr
                 className={
                   estClair
-                    ? "border-b border-white/10 bg-[#120F0D] text-[#8E7F74]"
-                    : "border-b border-white/10 text-gray-500"
+                    ? "border-b border-[#3f3f46] bg-[#27272a] text-[#a1a1aa]"
+                    : "border-b border-[#27272a] text-gray-500"
                 }
               >
                 <th
                   className={`px-2.5 py-2 font-bold sticky left-0 ${
-                    estClair ? "bg-[#120F0D] text-[#F5EFEA]" : "bg-[#0b0f1a]"
+                    estClair ? "bg-[#27272a] text-[#F5EFEA]" : "bg-[#0b0f1a]"
                   }`}
                 >
                   Heure
@@ -152,19 +152,19 @@ export default function TableauPrecipitations({
                   className={
                     estClair
                       ? h.statut === "ecoulee"
-                        ? "border-b border-white/10 text-[#8E7F74] bg-[#120F0D]"
-                        : "border-b border-white/10 text-[#F5EFEA] hover:bg-[#120F0D]"
+                        ? "border-b border-[#3f3f46] text-[#a1a1aa] bg-[#27272a]"
+                        : "border-b border-[#3f3f46] text-[#F5EFEA] hover:bg-[#27272a]"
                       : h.statut === "ecoulee"
-                      ? "border-b border-white/5 text-gray-500"
-                      : "border-b border-white/5 text-gray-300"
+                      ? "border-b border-[#27272a] text-gray-500"
+                      : "border-b border-[#27272a] text-gray-300"
                   }
                 >
                   <td
                     className={`px-2.5 py-2 sticky left-0 whitespace-nowrap font-medium ${
                       estClair
                         ? h.statut === "ecoulee"
-                          ? "bg-[#120F0D] text-[#8E7F74]"
-                          : "bg-[#1B1511] text-[#F5EFEA]"
+                          ? "bg-[#27272a] text-[#a1a1aa]"
+                          : "bg-[#18181b] text-[#F5EFEA]"
                         : "bg-[#0b0f1a]"
                     }`}
                   >
@@ -178,7 +178,7 @@ export default function TableauPrecipitations({
                       sinon tiret, jamais une supposition. */}
                   <td
                     className={`px-2.5 py-2 whitespace-nowrap ${
-                      estClair ? "text-[#8E7F74]" : "text-gray-500"
+                      estClair ? "text-[#a1a1aa]" : "text-gray-500"
                     }`}
                   >
                     {texteNature(h.nature)}
@@ -189,7 +189,7 @@ export default function TableauPrecipitations({
           </table>
           <p
             className={`px-2.5 py-2 text-2xs ${
-              estClair ? "text-[#8E7F74]" : "text-[#B8A99E]"
+              estClair ? "text-[#a1a1aa]" : "text-[#a1a1aa]"
             }`}
           >
             Heure suivie de « · » = heure déjà écoulée. Tiret « — » = donnée non
@@ -199,7 +199,7 @@ export default function TableauPrecipitations({
           {couverture && (
             <p
               className={`px-2.5 pb-2 text-2xs ${
-                estClair ? "text-[#8E7F74]" : "text-[#B8A99E]"
+                estClair ? "text-[#a1a1aa]" : "text-[#a1a1aa]"
               }`}
             >
               Période couverte : {couverture.periode}

@@ -158,7 +158,7 @@ export default function ClotureCardNavigation({
       case "bleu":
         return "border-sky-200 bg-sky-50 text-sky-700";
       default:
-        return "border-white/10 bg-[#221B17] text-[#B8A99E]";
+        return "border-[#3f3f46] bg-[#27272a] text-[#a1a1aa]";
     }
   };
 
@@ -171,26 +171,26 @@ export default function ClotureCardNavigation({
             key={m.cle}
             type="button"
             onClick={() => onSelectionnerModule(m.cle)}
-            className="group text-left flex flex-col justify-between rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511] p-5 shadow-[0_10px_30px_rgba(0,0,0,0.03)] transition-all duration-200 hover:-translate-y-1 hover:border-[#D96B27]/60 hover:shadow-[0_15px_35px_rgba(184,91,43,0.08)]"
+            className="group text-left flex flex-col justify-between rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b] p-5 shadow-[0_10px_30px_rgba(0,0,0,0.03)] transition-all duration-200 hover:-translate-y-1 hover:border-[#D96B27]/60 hover:shadow-[0_15px_35px_rgba(184,91,43,0.08)]"
           >
             <div>
               <div className="flex items-start justify-between gap-2 mb-4">
                 <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#D96B27]/20 bg-[#D96B27]/10 text-[#D96B27] transition-colors group-hover:bg-[#D96B27] group-hover:text-white">
                   <Icon className="h-5 w-5" />
                 </div>
-                <ArrowRight className="h-4 w-4 text-[#8E7F74] transition-transform group-hover:translate-x-1 group-hover:text-[#D96B27]" />
+                <ArrowRight className="h-4 w-4 text-[#a1a1aa] transition-transform group-hover:translate-x-1 group-hover:text-[#D96B27]" />
               </div>
 
               <h3 className="text-sm font-extrabold text-[#F5EFEA]">{m.titre}</h3>
               <p className="text-[11px] font-semibold text-[#D96B27] mt-0.5">
                 {m.sousTitre}
               </p>
-              <p className="mt-2 text-xs leading-relaxed text-[#B8A99E]">
+              <p className="mt-2 text-xs leading-relaxed text-[#a1a1aa]">
                 {m.description}
               </p>
             </div>
 
-            <div className="mt-4 pt-3 border-t border-white/10">
+            <div className="mt-4 pt-3 border-t border-[#27272a]">
               <span
                 className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-bold ${badgeCouleur(m.indicateur.couleur)}`}
               >

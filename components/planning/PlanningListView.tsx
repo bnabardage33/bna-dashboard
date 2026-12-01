@@ -48,7 +48,7 @@ export function PlanningListView({
 
   if (items.length === 0) {
     return (
-      <div className="rounded-2xl border border-white/10 bg-[#1B1511] p-10 text-center">
+      <div className="rounded-2xl border border-[#27272a] bg-[#18181b] p-10 text-center">
         <p className="text-sm font-semibold text-white/80">
           Aucun élément ne correspond aux filtres actifs.
         </p>
@@ -105,10 +105,10 @@ export function PlanningListView({
                 onSelectItem(item);
               }
             }}
-            className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#1B1511] p-4 hover:border-[#D96B27]/50 transition-colors cursor-pointer"
+            className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-[#27272a] bg-[#18181b] p-4 hover:border-[#D96B27]/50 transition-colors cursor-pointer"
           >
             <div className="flex items-start gap-3 min-w-0">
-              <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#120F0D]">
+              <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#3f3f46] bg-[#27272a]">
                 <Icon className="h-4 w-4 text-[#D96B27]" />
               </div>
 
@@ -123,7 +123,7 @@ export function PlanningListView({
                     {cfg.label}
                   </span>
                   {item.metier && (
-                    <span className="rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-[10px] font-semibold text-white/75">
+                    <span className="rounded-full border border-[#27272a] bg-white/5 px-2 py-0.5 text-[10px] font-semibold text-white/75">
                       {item.metier}
                     </span>
                   )}
@@ -153,7 +153,7 @@ export function PlanningListView({
             </div>
 
             <div className="flex items-center justify-end gap-2 shrink-0">
-              <span className="rounded-lg border border-white/10 bg-[#120F0D] px-2.5 py-1 text-[11px] font-semibold text-amber-200/80">
+              <span className="rounded-lg border border-[#3f3f46] bg-[#27272a] px-2.5 py-1 text-[11px] font-semibold text-amber-200/80">
                 {item.statutLabel}
               </span>
 
@@ -202,7 +202,7 @@ export function PlanningListView({
                   <button
                     type="button"
                     onClick={() => setConfirmId(null)}
-                    className="h-8 px-2 rounded-lg border border-white/15 text-[11px] text-white/70 hover:text-white cursor-pointer"
+                    className="h-8 px-2 rounded-lg border border-[#3f3f46] text-[11px] text-white/70 hover:text-white cursor-pointer"
                   >
                     Non
                   </button>

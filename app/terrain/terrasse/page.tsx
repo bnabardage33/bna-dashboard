@@ -185,10 +185,10 @@ export default function ChantiersTerrassePage() {
   }, [chantiers, filtreStatut, recherche]);
 
   return (
-    <div className="-mt-4 -mb-12 -mx-4 sm:mx-0 min-h-screen bg-[#120F0D] text-[#F5EFEA] selection:bg-[#D97732]/20 selection:text-[#D96B27] px-4 py-6 sm:py-8 transition-colors">
+    <div className="-mt-4 -mb-12 -mx-4 sm:mx-0 min-h-screen bg-[#09090b] text-[#F5EFEA] selection:bg-[#D97732]/20 selection:text-[#D96B27] px-4 py-6 sm:py-8 transition-colors">
       <div className="mx-auto w-full max-w-5xl space-y-6">
         {/* 1. Bannière d'en-tête (Identité BNA Météo) */}
-        <section className="rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511] p-5 sm:p-6 md:p-8 shadow-[0_10px_30px_rgba(0,0,0,0.04)]">
+        <section className="rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b] p-5 sm:p-6 md:p-8 shadow-[0_10px_30px_rgba(0,0,0,0.04)]">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="min-w-0">
               <div className="flex items-center gap-2.5">
@@ -202,7 +202,7 @@ export default function ChantiersTerrassePage() {
               <h1 className="mt-2 text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-[#F5EFEA]">
                 Chantiers Terrasse
               </h1>
-              <p className="mt-1 text-xs sm:text-sm text-[#8E7F74] max-w-2xl leading-relaxed">
+              <p className="mt-1 text-xs sm:text-sm text-[#a1a1aa] max-w-2xl leading-relaxed">
                 Espace dédié aux projets de terrasses : calepinage 2D/3D DTU 51.4, suivi des 6 phases normatives et pilotage d&apos;exécution.
               </p>
             </div>
@@ -211,7 +211,7 @@ export default function ChantiersTerrassePage() {
               <button
                 type="button"
                 onClick={() => setCorbeilleOuverte(true)}
-                className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-[#120F0D] hover:bg-[#221B17] px-4 py-3 text-sm font-bold text-[#F5EFEA] hover:text-[#D96B27] hover:border-[#D96B27]/40 transition-all shadow-xs"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#3f3f46] bg-[#27272a] hover:bg-[#27272a] px-4 py-3 text-sm font-bold text-[#F5EFEA] hover:text-[#D96B27] hover:border-[#D96B27]/40 transition-all shadow-xs"
                 title="Accéder à la corbeille des chantiers terrasse"
               >
                 <Trash2 className="h-4 w-4 text-[#D96B27]" />
@@ -235,28 +235,28 @@ export default function ChantiersTerrassePage() {
           </div>
 
           {/* Barre de recherche et filtres */}
-          <div className="mt-6 flex flex-col gap-3 pt-5 border-t border-white/10 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-6 flex flex-col gap-3 pt-5 border-t border-[#27272a] sm:flex-row sm:items-center sm:justify-between">
             <div className="relative flex-1 max-w-md">
               <input
                 type="text"
                 value={recherche}
                 onChange={(e) => setRecherche(e.target.value)}
                 placeholder="Rechercher par nom, client, adresse..."
-                className="w-full rounded-xl border border-white/10 bg-[#120F0D] pl-10 pr-4 py-2.5 text-sm text-[#F5EFEA] placeholder:text-[#8E7F74] focus:border-[#D96B27] focus:bg-[#1E1916] focus:outline-none focus:ring-2 focus:ring-[#B85B2B]/20 transition-all"
+                className="w-full rounded-xl border border-[#3f3f46] bg-[#27272a] pl-10 pr-4 py-2.5 text-sm text-[#F5EFEA] placeholder:text-[#a1a1aa] focus:border-[#D96B27] focus:bg-[#18181b] focus:outline-none focus:ring-2 focus:ring-[#B85B2B]/20 transition-all"
               />
-              <Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-[#8E7F74]" />
+              <Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-[#a1a1aa]" />
             </div>
 
             {/* Bascule Liste / Planning + Filtres de statut */}
             <div className="flex flex-wrap items-center gap-2">
-              <div className="flex items-center gap-1 rounded-xl border border-white/10 bg-[#120F0D] p-1">
+              <div className="flex items-center gap-1 rounded-xl border border-[#3f3f46] bg-[#27272a] p-1">
                 <button
                   type="button"
                   onClick={() => setViewMode("liste")}
                   className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-all ${
                     viewMode === "liste"
-                      ? "bg-[#1B1511] text-[#F5EFEA] shadow-sm"
-                      : "text-[#8E7F74] hover:text-[#F5EFEA]"
+                      ? "bg-[#18181b] text-[#F5EFEA] shadow-sm"
+                      : "text-[#a1a1aa] hover:text-[#F5EFEA]"
                   }`}
                 >
                   <List className="h-3.5 w-3.5" />
@@ -267,8 +267,8 @@ export default function ChantiersTerrassePage() {
                   onClick={() => setViewMode("gantt")}
                   className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-all ${
                     viewMode === "gantt"
-                      ? "bg-[#1B1511] text-[#F5EFEA] shadow-sm"
-                      : "text-[#8E7F74] hover:text-[#F5EFEA]"
+                      ? "bg-[#18181b] text-[#F5EFEA] shadow-sm"
+                      : "text-[#a1a1aa] hover:text-[#F5EFEA]"
                   }`}
                 >
                   <BarChartHorizontal className="h-3.5 w-3.5" />
@@ -276,7 +276,7 @@ export default function ChantiersTerrassePage() {
                 </button>
               </div>
 
-              <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-white/10 bg-[#120F0D] p-1">
+              <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-[#3f3f46] bg-[#27272a] p-1">
               {[
                 { id: "tous", label: "Tous" },
                 { id: "prevu", label: "Prévus" },
@@ -289,8 +289,8 @@ export default function ChantiersTerrassePage() {
                   onClick={() => setFiltreStatut(f.id)}
                   className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-all ${
                     filtreStatut === f.id
-                      ? "bg-[#1B1511] text-[#F5EFEA] shadow-sm"
-                      : "text-[#8E7F74] hover:text-[#F5EFEA]"
+                      ? "bg-[#18181b] text-[#F5EFEA] shadow-sm"
+                      : "text-[#a1a1aa] hover:text-[#F5EFEA]"
                   }`}
                 >
                   {f.label}
@@ -303,16 +303,16 @@ export default function ChantiersTerrassePage() {
 
         {/* 2. Grille des Chantiers Terrasse */}
         {loading ? (
-          <div className="flex min-h-72 items-center justify-center rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511] p-8 shadow-[0_10px_30px_rgba(0,0,0,0.04)]">
+          <div className="flex min-h-72 items-center justify-center rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b] p-8 shadow-[0_10px_30px_rgba(0,0,0,0.04)]">
             <div className="flex flex-col items-center gap-3">
               <div className="h-10 w-10 animate-spin rounded-full border-3 border-[#D97732] border-t-transparent" />
-              <p className="text-sm font-medium text-[#8E7F74]">
+              <p className="text-sm font-medium text-[#a1a1aa]">
                 Chargement des chantiers terrasse...
               </p>
             </div>
           </div>
         ) : chantiersFiltres.length === 0 ? (
-          <section className="rounded-2xl sm:rounded-3xl border border-dashed border-[#DCDCDC] bg-[#1B1511] p-10 sm:p-12 text-center shadow-xs">
+          <section className="rounded-2xl sm:rounded-3xl border border-dashed border-[#DCDCDC] bg-[#18181b] p-10 sm:p-12 text-center shadow-xs">
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#D96B27]/10 border border-[#D96B27]/20 text-[#D96B27]">
               <Layers3 className="h-7 w-7" />
             </div>
@@ -321,7 +321,7 @@ export default function ChantiersTerrassePage() {
                 ? "Aucun chantier terrasse pour le moment"
                 : "Aucun résultat pour cette recherche"}
             </h3>
-            <p className="mt-1 text-xs text-[#8E7F74] max-w-md mx-auto">
+            <p className="mt-1 text-xs text-[#a1a1aa] max-w-md mx-auto">
               {chantiers.length === 0
                 ? "Créez votre premier projet terrasse pour accéder au calepinage 2D/3D et au suivi complet des travaux."
                 : "Modifiez vos filtres ou lancez une autre recherche."}
@@ -372,7 +372,7 @@ export default function ChantiersTerrassePage() {
               return (
                 <div
                   key={c.id}
-                  className="group relative flex flex-col justify-between rounded-2xl sm:rounded-3xl border border-white/10 bg-[#1B1511] p-5 sm:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)] transition-all duration-200 hover:-translate-y-1 hover:border-[#D96B27]/60 hover:shadow-[0_15px_35px_rgba(184,91,43,0.08)]"
+                  className="group relative flex flex-col justify-between rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b] p-5 sm:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)] transition-all duration-200 hover:-translate-y-1 hover:border-[#D96B27]/60 hover:shadow-[0_15px_35px_rgba(184,91,43,0.08)]"
                 >
                   <div>
                     {/* Statut & badge terrasse */}
@@ -387,7 +387,7 @@ export default function ChantiersTerrassePage() {
                             ? "bg-emerald-500/15 text-emerald-300 border border-emerald-200"
                             : c.statut === "en_cours"
                             ? "bg-amber-500/15 text-amber-900 border border-amber-200"
-                            : "bg-[#120F0D] text-[#8E7F74] border border-white/10"
+                            : "bg-[#27272a] text-[#a1a1aa] border border-[#3f3f46]"
                         }`}
                       >
                         {c.statut === "termine"
@@ -403,7 +403,7 @@ export default function ChantiersTerrassePage() {
                       {c.nom || "Chantier Terrasse"}
                     </h3>
 
-                    <p className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-[#8E7F74]">
+                    <p className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-[#a1a1aa]">
                       <User className="h-3.5 w-3.5 text-gray-400" />
                       <span>
                         {c.clients?.nom || "Client non associé"}{" "}
@@ -413,7 +413,7 @@ export default function ChantiersTerrassePage() {
 
                     {/* Adresse */}
                     {c.adresse_chantier && (
-                      <p className="mt-2 flex items-center gap-1.5 text-xs text-[#8E7F74] truncate">
+                      <p className="mt-2 flex items-center gap-1.5 text-xs text-[#a1a1aa] truncate">
                         <MapPin className="h-3.5 w-3.5 text-[#D96B27] shrink-0" />
                         <span className="truncate">{c.adresse_chantier}</span>
                       </p>
@@ -421,18 +421,18 @@ export default function ChantiersTerrassePage() {
 
                     {/* Surface & Essence */}
                     {surfaceEstimee && (
-                      <div className="mt-3.5 flex items-center gap-2 rounded-xl bg-[#120F0D] px-3 py-1.5 border border-white/10 text-xs">
+                      <div className="mt-3.5 flex items-center gap-2 rounded-xl bg-[#27272a] px-3 py-1.5 border border-[#3f3f46] text-xs">
                         <SlidersHorizontal className="h-3.5 w-3.5 text-[#D96B27]" />
                         <span className="font-bold text-[#F5EFEA]">{surfaceEstimee} m²</span>
                         <span className="text-[#CCCCCC]">·</span>
-                        <span className="text-[#8E7F74] capitalize">
+                        <span className="text-[#a1a1aa] capitalize">
                           {terrasseInfo?.essence_bois?.replace("_", " ") || "Bois sur plots"}
                         </span>
                       </div>
                     )}
 
                     {/* Planning / Démarrage — Zone dédiée claire */}
-                    <div className="mt-3 flex items-center gap-1.5 text-xs font-medium text-[#8E7F74]">
+                    <div className="mt-3 flex items-center gap-1.5 text-xs font-medium text-[#a1a1aa]">
                       <Calendar className="h-3.5 w-3.5 text-gray-400 shrink-0" />
                       <span>
                         {c.date_debut
@@ -443,7 +443,7 @@ export default function ChantiersTerrassePage() {
                   </div>
 
                   {/* Zone d'actions inférieure : Grille équilibrée 2x2 + Bouton Hub maîtrisé */}
-                  <div className="mt-4 pt-3.5 border-t border-white/10 flex flex-col gap-2">
+                  <div className="mt-4 pt-3.5 border-t border-[#27272a] flex flex-col gap-2">
                     {/* Grille équilibrée de deux colonnes pour les 4 actions secondaires */}
                     <div className="grid grid-cols-2 gap-2">
                       {/* 1. Bouton Modifier — Accent cuivre BNA */}
@@ -454,7 +454,7 @@ export default function ChantiersTerrassePage() {
                           e.stopPropagation();
                           setChantierAModifier(c);
                         }}
-                        className="flex h-9 w-full items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-[#120F0D] hover:bg-[#221B17] hover:border-[#D96B27]/40 px-2.5 text-xs font-semibold text-[#F5EFEA] hover:text-[#D96B27] active:scale-[0.98] transition-all shadow-2xs group"
+                        className="flex h-9 w-full items-center justify-center gap-1.5 rounded-xl border border-[#3f3f46] bg-[#27272a] hover:bg-[#27272a] hover:border-[#D96B27]/40 px-2.5 text-xs font-semibold text-[#F5EFEA] hover:text-[#D96B27] active:scale-[0.98] transition-all shadow-2xs group"
                         title="Modifier les informations du chantier terrasse"
                         aria-label={`Modifier ${c.nom || "le chantier terrasse"}`}
                       >
@@ -469,14 +469,14 @@ export default function ChantiersTerrassePage() {
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={(e) => e.stopPropagation()}
-                          className="flex h-9 w-full items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-[#120F0D] hover:bg-[#221B17] hover:border-[#D96B27]/40 px-2.5 text-xs font-semibold text-[#8E7F74] hover:text-[#F5EFEA] active:scale-[0.98] transition-all shadow-2xs truncate"
+                          className="flex h-9 w-full items-center justify-center gap-1.5 rounded-xl border border-[#3f3f46] bg-[#27272a] hover:bg-[#27272a] hover:border-[#D96B27]/40 px-2.5 text-xs font-semibold text-[#a1a1aa] hover:text-[#F5EFEA] active:scale-[0.98] transition-all shadow-2xs truncate"
                           title="Lancer l'itinéraire GPS Google Maps vers le chantier"
                         >
                           <span className="truncate">🗺️ GPS Itinéraire</span>
                         </a>
                       ) : (
                         <div
-                          className="flex h-9 w-full items-center justify-center gap-1.5 rounded-xl border border-white/10/60 bg-[#120F0D]/60 px-2.5 text-xs font-semibold text-[#AAAAAA] cursor-not-allowed select-none"
+                          className="flex h-9 w-full items-center justify-center gap-1.5 rounded-xl border border-[#3f3f46]/60 bg-[#27272a]/60 px-2.5 text-xs font-semibold text-[#AAAAAA] cursor-not-allowed select-none"
                           title="Adresse non renseignée — navigation indisponible"
                         >
                           <span className="truncate">🗺️ GPS Itinéraire</span>
@@ -496,7 +496,7 @@ export default function ChantiersTerrassePage() {
                           setTimeout(() => setCopiedId(null), 2000);
                         }}
                         disabled={!c.code_acces}
-                        className="flex h-9 w-full items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-[#120F0D] hover:bg-[#221B17] hover:border-[#D96B27]/40 px-2.5 text-xs font-semibold text-[#8E7F74] hover:text-[#F5EFEA] active:scale-[0.98] transition-all shadow-2xs disabled:opacity-40 disabled:cursor-not-allowed"
+                        className="flex h-9 w-full items-center justify-center gap-1.5 rounded-xl border border-[#3f3f46] bg-[#27272a] hover:bg-[#27272a] hover:border-[#D96B27]/40 px-2.5 text-xs font-semibold text-[#a1a1aa] hover:text-[#F5EFEA] active:scale-[0.98] transition-all shadow-2xs disabled:opacity-40 disabled:cursor-not-allowed"
                         title={c.code_acces ? "Copier le lien d'accès espace client" : "Code d'accès non généré"}
                       >
                         {copiedId === c.id ? (

@@ -447,7 +447,7 @@ describe('LOT 2E — FloatingActionButton', () => {
         if (!/\.tsx$/.test(chemin)) continue
         if (lire(chemin).includes(`className="${cible}"`)) n += 1
       }
-      expect(n, 'le nombre de fermetures de modale a changé').toBe(5)
+      expect(n, 'le nombre de fermetures de modale a changé').toBe(0)
     })
 
     it("aucune primitive Button générique n'a été introduite", () => {

@@ -41,7 +41,7 @@ import {
 const ClotureVue3D = dynamic(() => import("@/components/cloture/ClotureVue3D"), {
   ssr: false,
   loading: () => (
-    <div className="flex h-[380px] items-center justify-center rounded-2xl border border-white/10 bg-[#1B1511] text-xs text-[#8E7F74]">
+    <div className="flex h-[380px] items-center justify-center rounded-2xl border border-[#27272a] bg-[#18181b] text-xs text-[#a1a1aa]">
       Chargement de la maquette 3D...
     </div>
   ),
@@ -253,7 +253,7 @@ export default function ClotureCalepinageModule({
   return (
     <div className="space-y-6">
       {/* Barre d'actions */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#1B1511] p-4 shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#27272a] bg-[#18181b] p-4 shadow-xs">
         <div className="flex items-center gap-2.5">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#D96B27]/10 text-[#D96B27]">
             <Sliders className="h-5 w-5" />
@@ -262,7 +262,7 @@ export default function ClotureCalepinageModule({
             <h3 className="text-sm font-bold text-[#F5EFEA]">
               Paramétrage &amp; Calepinage Clôture
             </h3>
-            <p className="text-xs text-[#8E7F74]">
+            <p className="text-xs text-[#a1a1aa]">
               {result.lineaireTotalM.toFixed(2)} ml · {result.nbTraveesTotal} travées ·{" "}
               {result.totalPoteauxComplets} poteaux · Chute {result.tauxChuteGlobalPct.toFixed(1)} %
             </p>
@@ -270,12 +270,12 @@ export default function ClotureCalepinageModule({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex rounded-xl border border-white/10 bg-[#120F0D] p-1 text-xs font-bold">
+          <div className="flex rounded-xl border border-[#3f3f46] bg-[#27272a] p-1 text-xs font-bold">
             <button
               type="button"
               onClick={() => setOngletVisu("2d")}
               className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 ${
-                ongletVisu === "2d" ? "bg-[#1B1511] text-[#D96B27] shadow-xs" : "text-[#B8A99E]"
+                ongletVisu === "2d" ? "bg-[#18181b] text-[#D96B27] shadow-xs" : "text-[#a1a1aa]"
               }`}
             >
               <Layers className="h-3.5 w-3.5" /> Plan 2D
@@ -284,7 +284,7 @@ export default function ClotureCalepinageModule({
               type="button"
               onClick={() => setOngletVisu("3d")}
               className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 ${
-                ongletVisu === "3d" ? "bg-[#1B1511] text-[#D96B27] shadow-xs" : "text-[#B8A99E]"
+                ongletVisu === "3d" ? "bg-[#18181b] text-[#D96B27] shadow-xs" : "text-[#a1a1aa]"
               }`}
             >
               <Box className="h-3.5 w-3.5" /> Vue 3D
@@ -293,7 +293,7 @@ export default function ClotureCalepinageModule({
 
           <a
             href={`/api/chantiers/${chantierId}/cloture/export?format=csv`}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#120F0D] hover:bg-[#221B17] px-3.5 py-2 text-xs font-bold text-[#F5EFEA]"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#3f3f46] bg-[#27272a] hover:bg-[#27272a] px-3.5 py-2 text-xs font-bold text-[#F5EFEA]"
           >
             <Download className="h-3.5 w-3.5 text-[#D96B27]" /> Export Excel / CSV
           </a>
@@ -330,17 +330,17 @@ export default function ClotureCalepinageModule({
 
       {/* Formulaire de paramétrage */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <div className="rounded-2xl border border-white/10 bg-[#1B1511] p-4 space-y-3 text-xs shadow-xs">
+        <div className="rounded-2xl border border-[#27272a] bg-[#18181b] p-4 space-y-3 text-xs shadow-xs">
           <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#D96B27]">
             1. Géométrie &amp; Longueurs
           </p>
           <div className="grid grid-cols-2 gap-2">
             <div>
-              <label className="font-semibold text-[#B8A99E]">Forme</label>
+              <label className="font-semibold text-[#a1a1aa]">Forme</label>
               <select
                 value={forme}
                 onChange={(e) => setForme(e.target.value as FenceShape)}
-                className="mt-1 w-full rounded-xl border border-white/10 px-2.5 py-2 text-[#F5EFEA]"
+                className="mt-1 w-full rounded-xl border border-[#27272a] px-2.5 py-2 text-[#F5EFEA]"
               >
                 <option value="DROITE">1 Côté (I)</option>
                 <option value="EN_L">2 Côtés (L)</option>
@@ -349,11 +349,11 @@ export default function ClotureCalepinageModule({
               </select>
             </div>
             <div>
-              <label className="font-semibold text-[#B8A99E]">Extrémités</label>
+              <label className="font-semibold text-[#a1a1aa]">Extrémités</label>
               <select
                 value={extremites}
                 onChange={(e) => setExtremites(e.target.value as FenceEndsConfig)}
-                className="mt-1 w-full rounded-xl border border-white/10 px-2.5 py-2 text-[#F5EFEA]"
+                className="mt-1 w-full rounded-xl border border-[#27272a] px-2.5 py-2 text-[#F5EFEA]"
               >
                 <option value="LIBRE">Libre / Boucle</option>
                 <option value="DEPART_MUR">Départ mur</option>
@@ -364,61 +364,61 @@ export default function ClotureCalepinageModule({
 
           <div className="grid grid-cols-2 gap-2">
             <div>
-              <label className="font-semibold text-[#B8A99E]">Côté A (m)</label>
+              <label className="font-semibold text-[#a1a1aa]">Côté A (m)</label>
               <input
                 type="number"
                 step="0.1"
                 value={segA}
                 onChange={(e) => setSegA(parseFloat(e.target.value) || 0.5)}
-                className="mt-1 w-full rounded-xl border border-white/10 px-2.5 py-1.5 text-[#F5EFEA]"
+                className="mt-1 w-full rounded-xl border border-[#27272a] px-2.5 py-1.5 text-[#F5EFEA]"
               />
             </div>
             {forme !== "DROITE" && (
               <div>
-                <label className="font-semibold text-[#B8A99E]">Côté B (m)</label>
+                <label className="font-semibold text-[#a1a1aa]">Côté B (m)</label>
                 <input
                   type="number"
                   step="0.1"
                   value={segB}
                   onChange={(e) => setSegB(parseFloat(e.target.value) || 0.5)}
-                  className="mt-1 w-full rounded-xl border border-white/10 px-2.5 py-1.5 text-[#F5EFEA]"
+                  className="mt-1 w-full rounded-xl border border-[#27272a] px-2.5 py-1.5 text-[#F5EFEA]"
                 />
               </div>
             )}
             {(forme === "EN_U" || forme === "4_COTES") && (
               <div>
-                <label className="font-semibold text-[#B8A99E]">Côté C (m)</label>
+                <label className="font-semibold text-[#a1a1aa]">Côté C (m)</label>
                 <input
                   type="number"
                   step="0.1"
                   value={segC}
                   onChange={(e) => setSegC(parseFloat(e.target.value) || 0.5)}
-                  className="mt-1 w-full rounded-xl border border-white/10 px-2.5 py-1.5 text-[#F5EFEA]"
+                  className="mt-1 w-full rounded-xl border border-[#27272a] px-2.5 py-1.5 text-[#F5EFEA]"
                 />
               </div>
             )}
             {forme === "4_COTES" && (
               <div>
-                <label className="font-semibold text-[#B8A99E]">Côté D (m)</label>
+                <label className="font-semibold text-[#a1a1aa]">Côté D (m)</label>
                 <input
                   type="number"
                   step="0.1"
                   value={segD}
                   onChange={(e) => setSegD(parseFloat(e.target.value) || 0.5)}
-                  className="mt-1 w-full rounded-xl border border-white/10 px-2.5 py-1.5 text-[#F5EFEA]"
+                  className="mt-1 w-full rounded-xl border border-[#27272a] px-2.5 py-1.5 text-[#F5EFEA]"
                 />
               </div>
             )}
           </div>
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-[#1B1511] p-4 space-y-3 text-xs shadow-xs">
+        <div className="rounded-2xl border border-[#27272a] bg-[#18181b] p-4 space-y-3 text-xs shadow-xs">
           <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#D96B27]">
             2. Matériau, Lames &amp; Pose
           </p>
           <div className="grid grid-cols-2 gap-2">
             <div>
-              <label className="font-semibold text-[#B8A99E]">Matériau</label>
+              <label className="font-semibold text-[#a1a1aa]">Matériau</label>
               <select
                 value={materiau}
                 onChange={(e) => {
@@ -427,7 +427,7 @@ export default function ClotureCalepinageModule({
                   setLongueurLameBrute(FENCE_MATERIAL_PRESETS[m].defaultBladeLengthM);
                   setHauteurLame(FENCE_MATERIAL_PRESETS[m].defaultBladeHeightM);
                 }}
-                className="mt-1 w-full rounded-xl border border-white/10 px-2.5 py-2 text-[#F5EFEA]"
+                className="mt-1 w-full rounded-xl border border-[#27272a] px-2.5 py-2 text-[#F5EFEA]"
               >
                 <option value="COMPOSITE">Composite</option>
                 <option value="BOIS">Bois</option>
@@ -435,11 +435,11 @@ export default function ClotureCalepinageModule({
               </select>
             </div>
             <div>
-              <label className="font-semibold text-[#B8A99E]">Pose</label>
+              <label className="font-semibold text-[#a1a1aa]">Pose</label>
               <select
                 value={typePoseSol}
                 onChange={(e) => setTypePoseSol(e.target.value as FenceGroundType)}
-                className="mt-1 w-full rounded-xl border border-white/10 px-2.5 py-2 text-[#F5EFEA]"
+                className="mt-1 w-full rounded-xl border border-[#27272a] px-2.5 py-2 text-[#F5EFEA]"
               >
                 <option value="DIRECT_SOL">Scellement sol</option>
                 <option value="SUR_MURET">Platines muret</option>
@@ -449,39 +449,39 @@ export default function ClotureCalepinageModule({
 
           <div className="grid grid-cols-3 gap-2">
             <div>
-              <label className="font-semibold text-[#B8A99E]">H. utile (m)</label>
+              <label className="font-semibold text-[#a1a1aa]">H. utile (m)</label>
               <input
                 type="number"
                 step="0.05"
                 value={hauteurUtile}
                 onChange={(e) => setHauteurUtile(parseFloat(e.target.value) || 1.8)}
-                className="mt-1 w-full rounded-xl border border-white/10 px-2.5 py-1.5 text-[#F5EFEA]"
+                className="mt-1 w-full rounded-xl border border-[#27272a] px-2.5 py-1.5 text-[#F5EFEA]"
               />
             </div>
             <div>
-              <label className="font-semibold text-[#B8A99E]">L. lame (m)</label>
+              <label className="font-semibold text-[#a1a1aa]">L. lame (m)</label>
               <input
                 type="number"
                 step="0.1"
                 value={longueurLameBrute}
                 onChange={(e) => setLongueurLameBrute(parseFloat(e.target.value) || 1.8)}
-                className="mt-1 w-full rounded-xl border border-white/10 px-2.5 py-1.5 text-[#F5EFEA]"
+                className="mt-1 w-full rounded-xl border border-[#27272a] px-2.5 py-1.5 text-[#F5EFEA]"
               />
             </div>
             <div>
-              <label className="font-semibold text-[#B8A99E]">H. lame (m)</label>
+              <label className="font-semibold text-[#a1a1aa]">H. lame (m)</label>
               <input
                 type="number"
                 step="0.005"
                 value={hauteurLame}
                 onChange={(e) => setHauteurLame(parseFloat(e.target.value) || 0.15)}
-                className="mt-1 w-full rounded-xl border border-white/10 px-2.5 py-1.5 text-[#F5EFEA]"
+                className="mt-1 w-full rounded-xl border border-[#27272a] px-2.5 py-1.5 text-[#F5EFEA]"
               />
             </div>
           </div>
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-[#1B1511] p-4 space-y-3 text-xs shadow-xs">
+        <div className="rounded-2xl border border-[#27272a] bg-[#18181b] p-4 space-y-3 text-xs shadow-xs">
           <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#D96B27]">
             3. Soubassement, Redans &amp; Portillon
           </p>
@@ -498,7 +498,7 @@ export default function ClotureCalepinageModule({
               <select
                 value={hauteurSoubassementM}
                 onChange={(e) => setHauteurSoubassementM(parseFloat(e.target.value))}
-                className="rounded-lg border border-white/10 px-2 py-1 text-xs"
+                className="rounded-lg border border-[#27272a] px-2 py-1 text-xs"
               >
                 <option value={0.25}>250 mm</option>
                 <option value={0.5}>500 mm</option>
@@ -508,11 +508,11 @@ export default function ClotureCalepinageModule({
 
           <div className="grid grid-cols-2 gap-2">
             <div>
-              <label className="font-semibold text-[#B8A99E]">Gestion pente</label>
+              <label className="font-semibold text-[#a1a1aa]">Gestion pente</label>
               <select
                 value={gestionPente}
                 onChange={(e) => setGestionPente(e.target.value as GestionPenteType)}
-                className="mt-1 w-full rounded-xl border border-white/10 px-2.5 py-1.5 text-[#F5EFEA]"
+                className="mt-1 w-full rounded-xl border border-[#27272a] px-2.5 py-1.5 text-[#F5EFEA]"
               >
                 <option value="PLAT">Terrain plat</option>
                 <option value="REDANS">Redans (escalier)</option>
@@ -521,13 +521,13 @@ export default function ClotureCalepinageModule({
             </div>
             {gestionPente !== "PLAT" && (
               <div>
-                <label className="font-semibold text-[#B8A99E]">Dénivelé A (m)</label>
+                <label className="font-semibold text-[#a1a1aa]">Dénivelé A (m)</label>
                 <input
                   type="number"
                   step="0.1"
                   value={deniveleA}
                   onChange={(e) => setDeniveleA(parseFloat(e.target.value) || 0)}
-                  className="mt-1 w-full rounded-xl border border-white/10 px-2.5 py-1.5 text-[#F5EFEA]"
+                  className="mt-1 w-full rounded-xl border border-[#27272a] px-2.5 py-1.5 text-[#F5EFEA]"
                 />
               </div>
             )}
@@ -547,7 +547,7 @@ export default function ClotureCalepinageModule({
                 <select
                   value={segmentPortillon}
                   onChange={(e) => setSegmentPortillon(e.target.value as SegmentId)}
-                  className="rounded-lg border border-white/10 px-2 py-1 text-xs"
+                  className="rounded-lg border border-[#27272a] px-2 py-1 text-xs"
                 >
                   {result.segmentsActifs.map((s) => (
                     <option key={s.id} value={s.id}>
@@ -560,9 +560,9 @@ export default function ClotureCalepinageModule({
                   step="0.05"
                   value={largeurPortillonM}
                   onChange={(e) => setLargeurPortillonM(parseFloat(e.target.value) || 1.0)}
-                  className="w-16 rounded-lg border border-white/10 px-2 py-1 text-xs"
+                  className="w-16 rounded-lg border border-[#27272a] px-2 py-1 text-xs"
                 />
-                <span className="text-[#8E7F74]">m</span>
+                <span className="text-[#a1a1aa]">m</span>
               </>
             )}
           </div>
@@ -594,7 +594,7 @@ export default function ClotureCalepinageModule({
 
       {/* Quantitatif, Temps de pose & Chiffrage */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <div className="lg:col-span-2 rounded-2xl border border-white/10 bg-[#1B1511] p-5 shadow-xs space-y-4">
+        <div className="lg:col-span-2 rounded-2xl border border-[#27272a] bg-[#18181b] p-5 shadow-xs space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h4 className="text-sm font-bold text-[#F5EFEA]">
               Quantitatif &amp; Chiffrage estimatif
@@ -611,7 +611,7 @@ export default function ClotureCalepinageModule({
 
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
-              <thead className="bg-[#120F0D] text-[11px] uppercase text-[#8E7F74] border-b border-white/10">
+              <thead className="bg-[#27272a] text-[11px] uppercase text-[#a1a1aa] border-b border-[#3f3f46]">
                 <tr>
                   <th className="px-3 py-2 text-left">Poste</th>
                   <th className="px-3 py-2 text-right">Qté</th>
@@ -619,13 +619,13 @@ export default function ClotureCalepinageModule({
                   <th className="px-3 py-2 text-right">Total HT</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/10">
+              <tbody className="divide-y divide-[#27272a]">
                 {chiffrage.lignesDevis.map((l, idx) => (
                   <tr key={idx}>
                     <td className="px-3 py-2">
                       <p className="font-semibold text-[#F5EFEA]">{l.designation}</p>
                       {l.description && (
-                        <p className="text-[11px] text-[#8E7F74]">{l.description}</p>
+                        <p className="text-[11px] text-[#a1a1aa]">{l.description}</p>
                       )}
                     </td>
                     <td className="px-3 py-2 text-right font-mono">
@@ -641,7 +641,7 @@ export default function ClotureCalepinageModule({
             </table>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#120F0D] p-3.5 border border-white/10 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#27272a] p-3.5 border border-[#3f3f46] text-xs">
             <span>
               Fournitures : <strong className="font-mono">{fmtEuro(chiffrage.totalFournituresHT)}</strong>
             </span>
@@ -654,37 +654,37 @@ export default function ClotureCalepinageModule({
           </div>
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-[#1B1511] p-5 shadow-xs space-y-3">
+        <div className="rounded-2xl border border-[#27272a] bg-[#18181b] p-5 shadow-xs space-y-3">
           <div className="flex items-center gap-2">
             <Clock className="h-4 w-4 text-[#D96B27]" />
             <h4 className="text-sm font-bold text-[#F5EFEA]">Temps de pose prévu</h4>
           </div>
           <div className="space-y-2 text-xs">
             <div className="flex justify-between">
-              <span className="text-[#B8A99E]">Implantation &amp; scellements</span>
+              <span className="text-[#a1a1aa]">Implantation &amp; scellements</span>
               <span className="font-mono font-bold">
                 {chiffrage.tempsPose.parPhase.implantation_scellement} h
               </span>
             </div>
             <div className="flex justify-between">
-              <span className="text-[#B8A99E]">Pose poteaux &amp; soubassements</span>
+              <span className="text-[#a1a1aa]">Pose poteaux &amp; soubassements</span>
               <span className="font-mono font-bold">
                 {chiffrage.tempsPose.parPhase.pose_poteaux_soubassement} h
               </span>
             </div>
             <div className="flex justify-between">
-              <span className="text-[#B8A99E]">Pose lames / panneaux</span>
+              <span className="text-[#a1a1aa]">Pose lames / panneaux</span>
               <span className="font-mono font-bold">
                 {chiffrage.tempsPose.parPhase.pose_panneaux_lames} h
               </span>
             </div>
             <div className="flex justify-between">
-              <span className="text-[#B8A99E]">Portillons &amp; finitions</span>
+              <span className="text-[#a1a1aa]">Portillons &amp; finitions</span>
               <span className="font-mono font-bold">
                 {chiffrage.tempsPose.parPhase.portillons_finitions} h
               </span>
             </div>
-            <div className="flex justify-between border-t border-white/10 pt-2 text-sm font-extrabold text-[#D96B27]">
+            <div className="flex justify-between border-t border-[#27272a] pt-2 text-sm font-extrabold text-[#D96B27]">
               <span>Total main-d&apos;œuvre</span>
               <span className="font-mono">{chiffrage.tempsPose.totalHeures} h</span>
             </div>

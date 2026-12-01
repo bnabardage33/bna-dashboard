@@ -30,7 +30,7 @@ export default function ZoneListCard({
     <Link
       href={href}
       onClick={onClick}
-      className="group relative block rounded-xl border border-[#333] bg-[#1E1E1E] p-4 transition-all hover:border-[#444] active:bg-[#252525]"
+      className="group relative block rounded-xl border border-[#333] bg-[#18181b] p-4 transition-all hover:border-[#444] active:bg-[#27272a]"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
